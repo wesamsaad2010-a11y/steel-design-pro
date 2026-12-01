@@ -8,8 +8,8 @@ their top-chord joints, because truss elements carry axial force only.
 
 Roof live load: ASCE 7-22 Section 4.8 (Lr = Lo R1 R2, Eq. 4.8-1 with R1 and
 R2 per Eqs. 4.8-2 and 4.8-3) with Lo from Table 4.3-1 (ordinary flat, pitched
-and curved roofs: 20 psf). Status NOT_VALIDATED until the values are checked
-against the standard (``ROOF_LIVE_VERIFIED``).
+and curved roofs: 20 psf). Values checked against ASCE 7-22
+(``ROOF_LIVE_VERIFIED``). Special-purpose and occupiable roofs are not covered.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from steel_engine.core.units import MM_PER_FOOT, psf_to_kpa
 from steel_engine.model.elements import Member, MemberRole, Node
 from steel_engine.model.loads import LoadCase, LoadType, MemberLoad, NodalLoad
 
-ROOF_LIVE_VERIFIED = False
+ROOF_LIVE_VERIFIED = True
 ROOF_LIVE_LO_PSF = 20.0  # Table 4.3-1, ordinary flat, pitched and curved roofs
 ROOF_LIVE_MIN_PSF = 12.0  # Eq. 4.8-1 lower limit
 ROOF_ROLES = (MemberRole.RAFTER, MemberRole.BEAM)

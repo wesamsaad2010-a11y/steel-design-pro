@@ -80,7 +80,7 @@ def test_refusals_and_status():
     with pytest.raises(CombinationError, match="Snow"):
         generate([case("D", LoadType.DEAD), case("S", LoadType.SNOW)], CombinationOptions())
     combos = generate(PEMB, CombinationOptions())
-    assert all(c.status == "NOT_VALIDATED" for c in combos)
+    assert all(c.status == "VALIDATED" for c in combos)
     assert [c.id for c in combos if c.method == "ASD"][:3] == ["A1", "A2", "A3"]
     assert len({c.id for c in combos}) == len(combos)
     assert all(c.clause.startswith("ASCE 7-22 2.") for c in combos)

@@ -37,7 +37,7 @@ def test_area_and_roof_live(client):
     assert r.json()["member_loads"][0]["w1"] == pytest.approx(-0.9)
     r = client.post("/api/v1/loads/roof-live", json={"model": model, "single_width": 6000})
     assert r.status_code == 200
-    assert r.json()["status"] == "NOT_VALIDATED"
+    assert r.json()["status"] == "VALIDATED"
     r = client.post(
         "/api/v1/loads/area", json={"model": model, "case_id": "D", "type": "D", "q_kPa": 0.15}
     )
@@ -71,7 +71,7 @@ def test_seismic_and_combinations(client):
     e = r.json()
     assert sum(n["fx"] for n in e["nodal_loads"]) == pytest.approx(e["generated_by"]["V_N"])
     c = client.post("/api/v1/loads/combinations", json={"load_cases": [d, e], "sds": 0.5}).json()
-    assert any(x["clause"] == "ASCE 7-22 2.3.6(6)" for x in c)
+    assert any(x["clause"] == "ASCE 7-22 2.3.6 (6)" for x in c)
     bad = client.post("/api/v1/loads/combinations", json={"load_cases": [e]})
     assert bad.status_code == 422
 
@@ -82,3 +82,28 @@ def test_wind_velocity_pressure(client):
     )
     assert r.status_code == 200
     assert r.json()["kz"] == pytest.approx(0.85, abs=0.01)
+
+
+def test_wind_low_rise(client):
+    model = _portal(client)
+    body = {"model": model, "v": 45, "exposure": "C", "enclosure": "enclosed"}
+    r = client.post("/api/v1/loads/wind/low-rise", json=body)
+    assert r.status_code == 422 and "building length" in r.json()["detail"]
+    body |= {"single_width": 6000, "building_length": 36000}
+    r = client.post("/api/v1/loads/wind/low-rise", json=body)
+    assert r.status_code == 200, r.text
+    cases = r.json()
+    assert len(cases) == 18  # 16 Figure 28.3-1 cases + 2 minimum-load cases
+    assert all(c["type"] == "W" for c in cases)
+    assert cases[0]["status"] == "NOT_VALIDATED"
+    r = client.post("/api/v1/loads/wind/low-rise", json=body | {"enclosure": "open"})
+    assert r.status_code == 422
+
+
+def test_rain_area_load_is_deferred(client):
+    model = _portal(client)
+    r = client.post(
+        "/api/v1/loads/area",
+        json={"model": model, "case_id": "R", "type": "R", "q_kPa": 0.5, "single_width": 6000},
+    )
+    assert r.status_code == 422

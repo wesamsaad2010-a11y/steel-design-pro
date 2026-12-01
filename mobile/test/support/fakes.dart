@@ -396,7 +396,7 @@ class FakeApiClient implements ApiClient {
           'sds': body['sds'],
         },
         'status': 'NOT_VALIDATED',
-        'notes': ['Cs = 0.1 (Eq. 12.8-2)'],
+        'notes': ['Cs = 0.1 (Eq. 12.8-3)'],
       },
       _ => {
         'id': id,

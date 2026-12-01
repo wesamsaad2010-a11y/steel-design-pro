@@ -73,7 +73,7 @@ def test_roof_live_on_building_is_projected_and_reduced():
     # At = 24 m x 3 m end frame = 72 m2 = 775 ft2 -> R1 = 0.6; slope 1.2/12 = 1.2 in/ft
     assert case.generated_by["Lr_psf"] == pytest.approx(12.0)
     assert all(ld.projected for ld in case.member_loads)
-    assert case.status == "NOT_VALIDATED"
+    assert case.status == "VALIDATED"
     assert "Eq. 4.8-1" in case.notes[0]
 
 

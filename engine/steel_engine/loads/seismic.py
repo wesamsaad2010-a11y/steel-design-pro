@@ -5,17 +5,22 @@ Hazard Tool for US sites, or the local code where the project is located);
 they are never assumed. Equations used:
 
 * Ta = Ct hn^x (Eq. 12.8-8), Ct and x per Table 12.8-2.
-* T = Cu Ta upper limit (Table 12.8-1) until an analysed period exists.
-* Cs = SDS / (R/Ie) (Eq. 12.8-2), not more than SD1 / (T (R/Ie)) for T <= TL
-  (Eq. 12.8-3) or SD1 TL / (T^2 (R/Ie)) for T > TL (Eq. 12.8-4), not less than
-  max(0.044 SDS Ie, 0.01) (Eq. 12.8-5) and, where S1 >= 0.6, not less than
-  0.5 S1 / (R/Ie) (Eq. 12.8-6).
+* T = Ta, which Section 12.8.2 permits directly as an alternative to an
+  analysis. Cu Ta (Table 12.8-1) is only the upper limit on an analysed
+  period; it is reported but not used until the analysis phase.
+* Method 2 of Section 12.8.1.1: Cs = SDS / (R/Ie) (Eq. 12.8-3), not more than
+  SD1 / (T (R/Ie)) for T <= TL (Eq. 12.8-4) or SD1 TL / (T^2 (R/Ie)) for
+  T > TL (Eq. 12.8-5), not less than max(0.044 SDS Ie, 0.01) (Eq. 12.8-6)
+  and, where S1 >= 0.6, not less than 0.5 S1 / (R/Ie) (Eq. 12.8-7).
+  Method 1 (Eq. 12.8-2, from the spectrum Sa) and the Section 12.8.1.3
+  maximum-SDS option are not implemented.
 * V = Cs W (Eq. 12.8-1); Fx = Cvx V with Cvx = wx hx^k / sum(wi hi^k)
-  (Eqs. 12.8-11, 12.8-12), k = 1 for T <= 0.5 s, 2 for T >= 2.5 s, linear
+  (Eqs. 12.8-12, 12.8-13), k = 1 for T <= 0.5 s, 2 for T >= 2.5 s, linear
   between.
 * Ie per Table 1.5-2 from the risk category.
 
-Status NOT_VALIDATED until checked against the standard (``SEISMIC_VERIFIED``).
+Equation numbers, tables and factors were checked against ASCE 7-22
+(``SEISMIC_VERIFIED``). SDS, SD1, S1, TL and R are the user's inputs.
 """
 
 from __future__ import annotations
@@ -28,7 +33,7 @@ from typing import Literal
 from steel_engine.core.units import MM_PER_FOOT
 from steel_engine.model.loads import LoadCase, LoadType, NodalLoad
 
-SEISMIC_VERIFIED = False
+SEISMIC_VERIFIED = True
 
 PeriodType = Literal["steel_moment_frame", "steel_ebf_brbf", "other"]
 
@@ -61,6 +66,7 @@ def cu(sd1: float) -> float:
 class ElfResult:
     ta: float
     t: float
+    t_upper: float
     cs: float
     cs_governing: str
     k: float
@@ -83,20 +89,21 @@ def elf_coefficient(
     ie = IE[risk_category]
     ct, x = CT_X[period_type]
     ta = ct * (hn_mm / MM_PER_FOOT) ** x
-    t = cu(sd1) * ta
+    t = ta  # Section 12.8.2: Ta used directly
+    t_upper = cu(sd1) * ta
     ri = r / ie
     cs = sds / ri
-    gov = "Eq. 12.8-2"
+    gov = "Eq. 12.8-3"
     cap = sd1 / (t * ri) if t <= tl else sd1 * tl / (t * t * ri)
     if cs > cap:
-        cs, gov = cap, "Eq. 12.8-3" if t <= tl else "Eq. 12.8-4"
+        cs, gov = cap, "Eq. 12.8-4" if t <= tl else "Eq. 12.8-5"
     floor = max(0.044 * sds * ie, 0.01)
     if cs < floor:
-        cs, gov = floor, "Eq. 12.8-5"
+        cs, gov = floor, "Eq. 12.8-6"
     if s1 >= 0.6 and cs < 0.5 * s1 / ri:
-        cs, gov = 0.5 * s1 / ri, "Eq. 12.8-6"
+        cs, gov = 0.5 * s1 / ri, "Eq. 12.8-7"
     k = 1.0 if t <= 0.5 else 2.0 if t >= 2.5 else 1.0 + (t - 0.5) / 2.0
-    return ElfResult(ta, t, cs, gov, k, ie)
+    return ElfResult(ta, t, t_upper, cs, gov, k, ie)
 
 
 def elf_case(
@@ -145,11 +152,14 @@ def elf_case(
         },
         status="VALIDATED" if SEISMIC_VERIFIED else "NOT_VALIDATED",
         notes=[
-            f"Ta = {result.ta:.3f} s (Eq. 12.8-8); T = Cu Ta = {result.t:.3f} s",
+            (
+                f"Ta = {result.ta:.3f} s (Eq. 12.8-8); T = Ta (Section 12.8.2); "
+                f"Cu Ta = {result.t_upper:.3f} s is the limit for an analysed period"
+            ),
             (
                 f"Cs = {result.cs:.4f} ({result.cs_governing}); V = Cs W = {v / 1000:.2f} kN "
                 f"with W = {w_total / 1000:.2f} kN"
             ),
-            f"Vertical distribution k = {result.k:.2f} (Eqs. 12.8-11, 12.8-12)",
+            f"Vertical distribution k = {result.k:.2f} (Eqs. 12.8-12, 12.8-13)",
         ],
     )

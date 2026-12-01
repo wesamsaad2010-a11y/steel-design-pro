@@ -2,6 +2,7 @@
 
 Each generator returns a LoadCase that the app stores in the project's model.
 Units: mm, N, kPa for area loads, m/s for wind speed, g for SDS/SD1/S1.
+Rain (Chapter 8) and snow (Chapter 7) loads are deferred.
 """
 
 from __future__ import annotations
@@ -16,6 +17,11 @@ from steel_engine.loads.gravity import LoadGenerationError, area_load_case, roof
 from steel_engine.loads.seismic import SeismicInputError, elf_case, elf_coefficient
 from steel_engine.loads.service import LoadServiceError, node_heights, seismic_weight_nodes
 from steel_engine.loads.wind import VelocityPressure, WindInputError, velocity_pressure
+from steel_engine.loads.wind_low_rise import (
+    WindLowRiseInput,
+    low_rise_wind_cases,
+    minimum_wind_cases,
+)
 from steel_engine.model.loads import Combination, LoadCase, LoadType
 
 router = APIRouter(prefix="/api/v1/loads", tags=["loads"])
@@ -37,7 +43,7 @@ class AreaLoadIn(_In):
     model: ModelData
     case_id: str
     name: str = ""
-    type: Literal[LoadType.DEAD, LoadType.LIVE, LoadType.ROOF_LIVE, LoadType.RAIN]
+    type: Literal[LoadType.DEAD, LoadType.LIVE, LoadType.ROOF_LIVE]
     q_kPa: float = Field(gt=0, le=100)
     projected: bool = False
     single_width: float | None = Field(default=None, gt=0)
@@ -72,6 +78,20 @@ class WindVelocityIn(_In):
     exposure: Literal["B", "C", "D"]
     kzt: float = Field(default=1.0, ge=1.0)
     ground_elevation_m: float | None = None
+
+
+class WindLowRiseIn(_In):
+    model: ModelData
+    v: float = Field(gt=0, le=150, description="Basic wind speed V, m/s")
+    exposure: Literal["B", "C", "D"]
+    enclosure: Literal["enclosed", "partially_enclosed", "partially_open", "open"]
+    kzt: float = Field(default=1.0, ge=1.0)
+    ground_elevation_m: float | None = None
+    single_width: float | None = Field(default=None, gt=0)
+    building_length: float | None = Field(default=None, gt=0)
+    end_frame: bool = False
+    case_prefix: str = Field(default="W", pattern=r"^[A-Za-z]{1,6}$")
+    include_minimum: bool = True
 
 
 class CombinationsIn(_In):
@@ -144,6 +164,28 @@ def seismic(body: SeismicIn) -> LoadCase:
 def wind_velocity(body: WindVelocityIn) -> VelocityPressure:
     try:
         return velocity_pressure(body.z, body.v, body.exposure, body.kzt, body.ground_elevation_m)
+    except _ERRORS as exc:
+        raise _fail(exc) from None
+
+
+@router.post("/wind/low-rise", response_model=list[LoadCase])
+def wind_low_rise(body: WindLowRiseIn) -> list[LoadCase]:
+    try:
+        inp = WindLowRiseInput(
+            v_mps=body.v,
+            exposure=body.exposure,
+            enclosure=body.enclosure,
+            kzt=body.kzt,
+            ground_elevation_m=body.ground_elevation_m,
+            single_width=body.single_width,
+            building_length=body.building_length,
+            end_frame=body.end_frame,
+            case_prefix=body.case_prefix,
+        )
+        cases = low_rise_wind_cases(body.model.nodes, body.model.members, inp)
+        if body.include_minimum:
+            cases += minimum_wind_cases(body.model.nodes, body.model.members, inp)
+        return cases
     except _ERRORS as exc:
         raise _fail(exc) from None
 

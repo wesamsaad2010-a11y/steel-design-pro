@@ -4,14 +4,14 @@ qz = 0.00256 Kz Kzt Ke V^2 (psf, V in mi/h), Eq. 26.10-1. In ASCE 7-22 the
 directionality factor Kd is applied in the pressure equations of Chapters
 27-30 rather than inside qz; ``design_pressure`` below does that.
 
-Kz (Table 26.10-1): Kz = 2.41 (z/zg)^(2/alpha) for 15 ft <= z <= zg and
-Kz = 2.41 (15/zg)^(2/alpha) for z < 15 ft, with the ASCE 7-22 terrain
-constants of Table 26.11-1. Ke (Table 26.9-1 note): Ke = exp(-0.0000362 zg_e)
+Kz (Table 26.10-1, note 1): Kz = 2.41 (15/zg)^(2/alpha) for z < 15 ft,
+2.41 (z/zg)^(2/alpha) for 15 ft <= z <= zg and 2.41 for zg < z <= 3,280 ft,
+with the terrain constants of Table 26.11-1. Table footnote: use 0.70 in
+Chapter 28, Exposure B, when z < 30 ft. Ke (Table 26.9-1 note): Ke = exp(-0.0000362 zg_e)
 with ground elevation zg_e in ft (Ke = 1.0 may be used). Kd = 0.85 for
 building MWFRS and C&C (Table 26.6-1). GCpi per Table 26.13-1.
 
-Status NOT_VALIDATED until these constants are checked against the standard
-(``WIND_VERIFIED``). The basic wind speed V is always an input: it must come
+These constants were checked against ASCE 7-22 (``WIND_VERIFIED``). The basic wind speed V is always an input: it must come
 from the ASCE 7-22 maps / ASCE Hazard Tool for the site, or from the local
 code where the project is located; the engine never assumes it.
 """
@@ -24,7 +24,7 @@ from typing import Literal
 
 from steel_engine.core.units import MM_PER_FOOT, psf_to_kpa
 
-WIND_VERIFIED = False
+WIND_VERIFIED = True
 
 Exposure = Literal["B", "C", "D"]
 Enclosure = Literal["enclosed", "partially_enclosed", "partially_open", "open"]
@@ -48,12 +48,20 @@ class WindInputError(ValueError):
     pass
 
 
-def kz(z_mm: float, exposure: Exposure) -> float:
+KZ_MAX_HEIGHT_FT = 3280.0  # Table 26.10-1 note 1 upper limit
+KZ_MIN_CH28_B = 0.70  # Table 26.10-1 footnote, Chapter 28 Exposure B, z < 30 ft
+
+
+def kz(z_mm: float, exposure: Exposure, *, chapter28: bool = False) -> float:
     alpha, zg = TERRAIN[exposure]
-    z = max(z_mm / MM_PER_FOOT, 15.0)
-    if z > zg:
-        raise WindInputError(f"Height {z:.0f} ft is above the gradient height zg = {zg:g} ft")
-    return 2.41 * (z / zg) ** (2.0 / alpha)
+    z_ft = z_mm / MM_PER_FOOT
+    if z_ft > KZ_MAX_HEIGHT_FT:
+        raise WindInputError(f"Height {z_ft:.0f} ft is above {KZ_MAX_HEIGHT_FT:g} ft")
+    if chapter28 and exposure == "B" and z_ft < 30.0:
+        return KZ_MIN_CH28_B
+    if z_ft > zg:
+        return 2.41
+    return 2.41 * (max(z_ft, 15.0) / zg) ** (2.0 / alpha)
 
 
 def ke(ground_elevation_m: float) -> float:
@@ -78,6 +86,8 @@ def velocity_pressure(
     exposure: Exposure,
     kzt: float = 1.0,
     ground_elevation_m: float | None = None,
+    *,
+    chapter28: bool = False,
 ) -> VelocityPressure:
     """qz at height z. ``ground_elevation_m`` None means Ke = 1.0."""
     if v_mps <= 0:
@@ -85,7 +95,7 @@ def velocity_pressure(
     if kzt < 1.0:
         raise WindInputError("Kzt is not less than 1.0")
     v_mph = v_mps / 0.44704
-    k = kz(z_mm, exposure)
+    k = kz(z_mm, exposure, chapter28=chapter28)
     e = 1.0 if ground_elevation_m is None else ke(ground_elevation_m)
     q = 0.00256 * k * kzt * e * v_mph**2
     return VelocityPressure(z_mm, k, kzt, e, v_mph, q, psf_to_kpa(q))

@@ -13,9 +13,9 @@ Scope and status:
   Snow load cases are refused rather than combined with unverified factors.
 * Overstrength (Omega0) combinations, Section 2.3.6 / 12.4.3, are not
   generated here; they are needed only for specific elements (Phase 5-6).
-* Every generated combination carries status NOT_VALIDATED until the factors
-  have been checked line by line against the person's copy of ASCE 7-22
-  (``FACTORS_VERIFIED``).
+* The factors and the combination numbers (1a-7a, 6, 7 for strength design;
+  1a-7a, 8-10 for ASD) were checked line by line against ASCE 7-22 Sections
+  2.3.1, 2.3.6, 2.4.1 and 2.4.5 (``FACTORS_VERIFIED``).
 """
 
 from __future__ import annotations
@@ -26,9 +26,8 @@ from typing import Literal
 
 from steel_engine.model.loads import Combination, LoadCase, LoadType
 
-# Set to True only after each factor below has been checked against the
-# standard; tests assert the factors themselves either way.
-FACTORS_VERIFIED = False
+# Checked against ASCE 7-22 Chapter 2; tests assert the factors themselves.
+FACTORS_VERIFIED = True
 
 
 class CombinationError(ValueError):
@@ -119,54 +118,54 @@ def generate(cases: Sequence[LoadCase], options: CombinationOptions) -> list[Com
     combos: list[Combination] = []
     if options.lrfd:
         b = _Builder("LRFD")
-        b.add("2.3.1(1)", _f(d, 1.4))
+        b.add("2.3.1 (1a)", _f(d, 1.4))
         for r in roof:
-            b.add("2.3.1(2)", _sum(_f(d, 1.2), _f(live, 1.6), _f(r, 0.5)))
+            b.add("2.3.1 (2a)", _sum(_f(d, 1.2), _f(live, 1.6), _f(r, 0.5)))
         for r in roof:
             if r:
-                b.add("2.3.1(3)", _sum(_f(d, 1.2), _f(r, 1.6), _f(live, l3)))
+                b.add("2.3.1 (3a)", _sum(_f(d, 1.2), _f(r, 1.6), _f(live, l3)))
                 for w in winds:
-                    b.add("2.3.1(3)", _sum(_f(d, 1.2), _f(r, 1.6), _f(w, 0.5)))
+                    b.add("2.3.1 (3a)", _sum(_f(d, 1.2), _f(r, 1.6), _f(w, 0.5)))
         for w in winds:
             for r in roof:
-                b.add("2.3.1(4)", _sum(_f(d, 1.2), _f(w, 1.0), _f(live, l3), _f(r, 0.5)))
+                b.add("2.3.1 (4a)", _sum(_f(d, 1.2), _f(w, 1.0), _f(live, l3), _f(r, 0.5)))
         for w in winds:
-            b.add("2.3.1(5)", _sum(_f(d, 0.9), _f(w, 1.0)))
+            b.add("2.3.1 (5a)", _sum(_f(d, 0.9), _f(w, 1.0)))
         for q in quakes:
             for s in signs:
                 eh = {q: s * options.rho}
-                b.add("2.3.6(6)", _sum(_f(d, 1.2 + ev), eh, _f(live, l3)))
-                b.add("2.3.6(7)", _sum(_f(d, 0.9 - ev), eh))
+                b.add("2.3.6 (6)", _sum(_f(d, 1.2 + ev), eh, _f(live, l3)))
+                b.add("2.3.6 (7)", _sum(_f(d, 0.9 - ev), eh))
         combos += b.out
     if options.asd:
         b = _Builder("ASD")
-        b.add("2.4.1(1)", _f(d, 1.0))
+        b.add("2.4.1 (1a)", _f(d, 1.0))
         if live:
-            b.add("2.4.1(2)", _sum(_f(d, 1.0), _f(live, 1.0)))
+            b.add("2.4.1 (2a)", _sum(_f(d, 1.0), _f(live, 1.0)))
         for r in roof:
             if r:
-                b.add("2.4.1(3)", _sum(_f(d, 1.0), _f(r, 1.0)))
+                b.add("2.4.1 (3a)", _sum(_f(d, 1.0), _f(r, 1.0)))
         for r in roof:
             if live and r:
-                b.add("2.4.1(4)", _sum(_f(d, 1.0), _f(live, 0.75), _f(r, 0.75)))
+                b.add("2.4.1 (4a)", _sum(_f(d, 1.0), _f(live, 0.75), _f(r, 0.75)))
         for w in winds:
-            b.add("2.4.1(5)", _sum(_f(d, 1.0), _f(w, 0.6)))
+            b.add("2.4.1 (5a)", _sum(_f(d, 1.0), _f(w, 0.6)))
         for w in winds:
             for r in roof:
                 b.add(
-                    "2.4.1(6)",
+                    "2.4.1 (6a)",
                     _sum(_f(d, 1.0), _f(live, 0.75), _f(w, 0.75 * 0.6), _f(r, 0.75)),
                 )
         for w in winds:
-            b.add("2.4.1(7)", _sum(_f(d, 0.6), _f(w, 0.6)))
+            b.add("2.4.1 (7a)", _sum(_f(d, 0.6), _f(w, 0.6)))
         for q in quakes:
             for s in signs:
-                b.add("2.4.5(8)", _sum(_f(d, 1.0 + 0.7 * ev), {q: s * 0.7 * options.rho}))
+                b.add("2.4.5 (8)", _sum(_f(d, 1.0 + 0.7 * ev), {q: s * 0.7 * options.rho}))
                 b.add(
-                    "2.4.5(9)",
+                    "2.4.5 (9)",
                     _sum(_f(d, 1.0 + 0.525 * ev), {q: s * 0.525 * options.rho}, _f(live, 0.75)),
                 )
-                b.add("2.4.5(10)", _sum(_f(d, 0.6 - 0.7 * ev), {q: s * 0.7 * options.rho}))
+                b.add("2.4.5 (10)", _sum(_f(d, 0.6 - 0.7 * ev), {q: s * 0.7 * options.rho}))
         combos += b.out
     excluded = set(options.exclude)
     return [c for c in _dedupe(combos) if c.id not in excluded]

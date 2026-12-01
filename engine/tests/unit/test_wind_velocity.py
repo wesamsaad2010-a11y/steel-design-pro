@@ -22,10 +22,20 @@ def test_kz_table_values(z_ft, exposure, expected):
     assert kz(z_ft * FT, exposure) == pytest.approx(expected, abs=0.006)
 
 
-def test_kz_increases_with_height_and_refuses_above_gradient():
+def test_kz_increases_with_height_and_caps_above_gradient():
     assert kz(30 * FT, "C") > kz(20 * FT, "C")
+    assert kz(500 * FT, "C") == pytest.approx(1.74, abs=0.006)  # Table 26.10-1
+    assert kz(3000 * FT, "C") == 2.41  # zg < z <= 3,280 ft
     with pytest.raises(WindInputError):
         kz(4000 * FT, "C")
+
+
+def test_kz_chapter28_exposure_b_footnote():
+    assert kz(20 * FT, "B") == pytest.approx(0.62, abs=0.006)
+    assert kz(20 * FT, "B", chapter28=True) == 0.70
+    assert kz(29 * FT, "B", chapter28=True) == 0.70
+    assert kz(40 * FT, "B", chapter28=True) == pytest.approx(0.74, abs=0.006)
+    assert kz(20 * FT, "C", chapter28=True) == pytest.approx(0.90, abs=0.006)
 
 
 def test_ke_sea_level_and_elevation():
