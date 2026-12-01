@@ -1,7 +1,9 @@
+import 'dart:math' as math;
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:steel_design_pro/core/api_client.dart';
+import 'package:steel_design_pro/data/analysis.dart';
 import 'package:steel_design_pro/data/models.dart';
 import 'package:steel_design_pro/data/structural.dart';
 
@@ -413,6 +415,7 @@ class FakeApiClient implements ApiClient {
                 'projected': generator == 'roof-live',
               },
         ],
+        'self_weight': body['self_weight'] == true,
         'status': generator == 'roof-live' ? 'NOT_VALIDATED' : 'VALIDATED',
         'notes': <String>[],
       },
@@ -470,5 +473,98 @@ class FakeApiClient implements ApiClient {
         'status': 'NOT_VALIDATED',
       },
     ];
+  }
+
+  // ---------------------------------------------------------------- Phase 4
+
+  final List<(Map<String, dynamic>, bool)> analysisRequests = [];
+
+  /// A small, self-consistent result: each member carries N = -10 kN,
+  /// a parabolic My up to 20 kN·m and a 5 mm sway at mid-length.
+  @override
+  Future<AnalysisResults> runAnalysis(
+    Map<String, dynamic> model, {
+    bool secondOrder = false,
+  }) async {
+    _check();
+    analysisRequests.add((model, secondOrder));
+    final nodes = {
+      for (final n in (model['nodes'] as List).cast<Map<String, dynamic>>())
+        n['id'] as int: n,
+    };
+    final members = (model['members'] as List).cast<Map<String, dynamic>>();
+    final supports = (model['supports'] as List).cast<Map<String, dynamic>>();
+    double len(Map<String, dynamic> m) {
+      final a = nodes[m['node_i']]!, b = nodes[m['node_j']]!;
+      double d(String k) => (b[k] as num).toDouble() - (a[k] as num).toDouble();
+      return math.sqrt(d('x') * d('x') + d('y') * d('y') + d('z') * d('z'));
+    }
+
+    Map<String, dynamic> set(String id, String kind, [Object? factors]) => {
+      'id': id,
+      'name': '',
+      'kind': kind,
+      'factors': factors,
+      'displacements': [
+        for (final n in nodes.keys) [n.toDouble(), 1.0, 0, -2.0, 0, 0.001, 0],
+      ],
+      'reactions': [
+        for (final s in supports)
+          [(s['node'] as int).toDouble(), 5e3, 0, 2e4, 0, 1e7, 0],
+      ],
+      'members': [
+        for (final m in members)
+          {
+            'member': m['id'],
+            'forces': [
+              for (final f in [0.0, 0.5, 1.0])
+                [-1e4, 0, 3e3, 0, 2e7 * 4 * f * (1 - f), 0],
+            ],
+            'deflection': [
+              for (final f in [0.0, 0.5, 1.0]) [0, 0, 5.0 * 4 * f * (1 - f)],
+            ],
+          },
+      ],
+      'equilibrium': {
+        'applied': [0, 0, -4e4, 0, 0, 0],
+        'reactions': [0, 0, 4e4, 0, 0, 0],
+        'residual_ratio': 1e-12,
+        'ok': true,
+      },
+      'max_displacement': [nodes.keys.first.toDouble(), 5.0],
+      'second_order': kind == 'combination' && secondOrder,
+      'iterations': kind == 'combination' && secondOrder ? 3 : null,
+      'amplification': kind == 'combination' && secondOrder ? 1.12 : null,
+    };
+
+    final cases = (model['load_cases'] as List).cast<Map<String, dynamic>>();
+    final combos = (model['combinations'] as List).cast<Map<String, dynamic>>();
+    return AnalysisResults.fromJson({
+      'analysis': secondOrder ? 'second_order_elastic' : 'first_order_linear',
+      'label': secondOrder
+          ? 'Second-order elastic analysis (fake)'
+          : 'First-order linear elastic analysis (fake)',
+      'status': 'VALIDATED',
+      'warnings': <String>[],
+      'auto_restrained': <String>[],
+      'members': [
+        for (final m in members)
+          {
+            'member': m['id'],
+            'length': len(m),
+            'stations': [0.0, len(m) / 2, len(m)],
+            'local_axes': [
+              [1.0, 0.0, 0.0],
+              [0.0, 1.0, 0.0],
+              [0.0, 0.0, 1.0],
+            ],
+          },
+      ],
+      'cases': [for (final c in cases) set(c['id'] as String, 'case')],
+      'combinations': [
+        for (final c in combos)
+          set(c['id'] as String, 'combination', c['factors']),
+      ],
+    });
   }
 }

@@ -7,8 +7,10 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from steel_engine import __version__ as engine_version
 
+from app.api.v1.analysis import router as analysis_router
 from app.api.v1.loads import router as loads_router
 from app.api.v1.modelling import router as modelling_router
 from app.api.v1.routes import router
@@ -22,8 +24,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title="Steel Design Pro API",
         version=engine_version,
         description=(
-            "Engineering API for Steel Design Pro. Phase 1: project management. "
-            "Analysis and design endpoints arrive in later phases."
+            "Engineering API for Steel Design Pro: projects, structural model, loads "
+            "(ASCE 7-22) and analysis. Design endpoints arrive in later phases."
         ),
     )
     application.add_middleware(
@@ -32,11 +34,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+    # Analysis results are large JSON documents; compress them.
+    application.add_middleware(GZipMiddleware, minimum_size=2000)
     engine = make_engine(settings.database_url)
     application.state.session_factory = session_factory(engine)
     application.include_router(router)
     application.include_router(modelling_router)
     application.include_router(loads_router)
+    application.include_router(analysis_router)
     return application
 
 

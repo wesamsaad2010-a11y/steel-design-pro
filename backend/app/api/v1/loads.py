@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from steel_engine.io.schema import ModelData
 from steel_engine.loads.combinations import CombinationError, CombinationOptions, generate
 from steel_engine.loads.gravity import LoadGenerationError, area_load_case, roof_live_case
@@ -47,6 +47,15 @@ class AreaLoadIn(_In):
     q_kPa: float = Field(gt=0, le=100)
     projected: bool = False
     single_width: float | None = Field(default=None, gt=0)
+    self_weight: bool = Field(
+        default=False, description="Also include member self-weight (dead load cases only)"
+    )
+
+    @model_validator(mode="after")
+    def _self_weight_on_dead(self) -> AreaLoadIn:
+        if self.self_weight and self.type != LoadType.DEAD:
+            raise ValueError("Self-weight can only be added to a dead load case")
+        return self
 
 
 class RoofLiveIn(_In):
@@ -110,7 +119,7 @@ def _fail(exc: Exception) -> HTTPException:
 @router.post("/area", response_model=LoadCase)
 def area_load(body: AreaLoadIn) -> LoadCase:
     try:
-        return area_load_case(
+        case = area_load_case(
             body.case_id,
             body.type,
             body.q_kPa,
@@ -120,6 +129,9 @@ def area_load(body: AreaLoadIn) -> LoadCase:
             name=body.name,
             single_width=body.single_width,
         )
+        if body.self_weight:
+            case = case.model_copy(update={"self_weight": True})
+        return case
     except _ERRORS as exc:
         raise _fail(exc) from None
 

@@ -1747,6 +1747,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The existing wind load cases are replaced, and the load combinations must be generated again.'**
   String get replaceWindBody;
+
+  /// No description provided for @includeMemberSelfWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Include member self-weight'**
+  String get includeMemberSelfWeight;
+
+  /// No description provided for @includeMemberSelfWeightHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The analysis adds the weight of every member with a section and material to this dead load case.'**
+  String get includeMemberSelfWeightHelp;
+
+  /// No description provided for @analysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get analysis;
+
+  /// No description provided for @analysisIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Linear elastic analysis of the load cases and combinations. Results are calculated on demand and are not saved in the project file.'**
+  String get analysisIntro;
+
+  /// No description provided for @analysisNeedsLoads.
+  ///
+  /// In en, this message translates to:
+  /// **'Add load cases (and combinations) before running the analysis.'**
+  String get analysisNeedsLoads;
+
+  /// No description provided for @secondOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Second-order analysis (P-Δ and P-δ)'**
+  String get secondOrder;
+
+  /// No description provided for @secondOrderHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Solves each combination on its own, so it is slower. The stiffness reductions and notional loads of the AISC Direct Analysis Method are not applied yet (Phase 5).'**
+  String get secondOrderHelp;
+
+  /// No description provided for @runAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Run analysis'**
+  String get runAnalysis;
+
+  /// No description provided for @analysisRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running the analysis…'**
+  String get analysisRunning;
+
+  /// No description provided for @resultSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Result set'**
+  String get resultSet;
+
+  /// No description provided for @combinationsGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Combination'**
+  String get combinationsGroup;
+
+  /// No description provided for @caseGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Load case'**
+  String get caseGroup;
+
+  /// No description provided for @modeDeformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Deformed'**
+  String get modeDeformed;
+
+  /// No description provided for @maxDisplacementAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Max. displacement {value} at node {node}'**
+  String maxDisplacementAt(String value, int node);
+
+  /// No description provided for @equilibriumOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Equilibrium check passed (residual {ratio})'**
+  String equilibriumOk(String ratio);
+
+  /// No description provided for @equilibriumFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Equilibrium check FAILED (residual {ratio})'**
+  String equilibriumFailed(String ratio);
+
+  /// No description provided for @secondOrderInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Second-order: {iterations} iterations, displacement amplification {amp}'**
+  String secondOrderInfo(int iterations, String amp);
+
+  /// No description provided for @reactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions'**
+  String get reactions;
+
+  /// No description provided for @node.
+  ///
+  /// In en, this message translates to:
+  /// **'Node'**
+  String get node;
+
+  /// No description provided for @memberValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Member {id}: internal forces'**
+  String memberValues(int id);
+
+  /// No description provided for @tapMemberForValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a member on the model to see its internal forces.'**
+  String get tapMemberForValues;
+
+  /// No description provided for @resultSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'N > 0 is tension. Forces are in member local axes; moment diagrams are drawn on the tension side. The deformed shape is exaggerated.'**
+  String get resultSigns;
+
+  /// No description provided for @stationX.
+  ///
+  /// In en, this message translates to:
+  /// **'x ({unit})'**
+  String stationX(String unit);
+
+  /// No description provided for @resultsUseUnvalidated.
+  ///
+  /// In en, this message translates to:
+  /// **'Some load cases used here are NOT VALIDATED, so these results are NOT VALIDATED either: {cases}'**
+  String resultsUseUnvalidated(String cases);
 }
 
 class _AppLocalizationsDelegate

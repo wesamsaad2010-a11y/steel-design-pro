@@ -31,7 +31,7 @@ void main() {
       );
       expect(
         h.modules.firstWhere((m) => m.key == 'analysis').available,
-        isFalse,
+        isTrue,
       );
       expect(
         h.modules.firstWhere((m) => m.key == 'modelling').available,
@@ -128,6 +128,7 @@ void main() {
         'type': 'D',
         'q_kPa': 0.15,
         'single_width': 6000,
+        'self_weight': true,
       });
       var withLoads = upsertLoadCase(saved.document.model.json, dead);
       final quake = await api.generateLoadCase('seismic-elf', {
@@ -169,6 +170,20 @@ void main() {
       );
       expect(again.document.model.loadCases, hasLength(20));
       expect(again.document.model.combinations, hasLength(combos.length));
+
+      // Phase 4: analysis of the saved frame, first- and second-order
+      final first = await api.runAnalysis(again.document.model.json);
+      expect(first.analysis, 'first_order_linear');
+      expect(first.cases, hasLength(20));
+      expect(first.combinations, hasLength(combos.length));
+      expect(first.all.every((s) => s.equilibrium.ok), isTrue);
+      final second = await api.runAnalysis(
+        again.document.model.json,
+        secondOrder: true,
+      );
+      expect(second.secondOrder, isTrue);
+      expect(second.label, contains('Direct Analysis Method'));
+      expect(second.combinations.first.iterations, greaterThan(0));
     });
 
     test(

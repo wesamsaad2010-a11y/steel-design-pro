@@ -42,6 +42,11 @@ def test_area_and_roof_live(client):
         "/api/v1/loads/area", json={"model": model, "case_id": "D", "type": "D", "q_kPa": 0.15}
     )
     assert r.status_code == 422 and "tributary" in r.json()["detail"]
+    body = {"model": model, "case_id": "D", "q_kPa": 0.15, "single_width": 6000}
+    r = client.post("/api/v1/loads/area", json={**body, "type": "D", "self_weight": True})
+    assert r.status_code == 200 and r.json()["self_weight"] is True
+    r = client.post("/api/v1/loads/area", json={**body, "type": "L", "self_weight": True})
+    assert r.status_code == 422
 
 
 def test_seismic_and_combinations(client):

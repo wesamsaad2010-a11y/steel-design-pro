@@ -53,6 +53,12 @@ String forceUnit(String units) => isUs(units) ? 'kip' : 'kN';
 double toDisplayForce(double newtons, String units) =>
     newtons / (isUs(units) ? 4448.2216152605 : 1000.0);
 
+/// Moment unit for results: kN·m (SI) or kip·ft (US).
+String momentUnit(String units) => isUs(units) ? 'kip·ft' : 'kN·m';
+
+double toDisplayMoment(double nmm, String units) =>
+    nmm / (isUs(units) ? 4448.2216152605 * mmPerFoot : 1e6);
+
 String stressUnit(String units) => isUs(units) ? 'ksi' : 'MPa';
 
 double toDisplayStress(double mpa, String units) =>
