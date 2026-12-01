@@ -19,7 +19,8 @@ def test_health_reports_codes_and_module_status(client):
     assert data["supported_codes"] == [{"steel": "AISC 360-22", "loads": "ASCE 7-22"}]
     statuses = {m["key"]: m["status"] for m in data["modules"]}
     assert statuses["projects"] == "AVAILABLE"
-    assert statuses["analysis"] == "NOT_IMPLEMENTED"
+    assert statuses["analysis"] == "AVAILABLE"
+    assert statuses["design"] == "NOT_IMPLEMENTED"
 
 
 def test_create_and_get(client):

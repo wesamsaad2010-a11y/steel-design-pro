@@ -161,6 +161,8 @@ def build(model: ModelData) -> StructureModel:
         raise AnalysisError("; ".join(errors))
     n = len(node_ids) * 6
     kg = assemble(members, [mp.k_local for mp in members], n)
+    if not any(s.node in index for s in model.supports):
+        raise AnalysisError("The model has no supports")
     restrained = np.zeros(n, dtype=bool)
     for s in model.supports:
         if s.node not in index:
@@ -172,8 +174,6 @@ def build(model: ModelData) -> StructureModel:
         for ni in range(len(node_ids)):
             for d in (1, 3, 5):  # uy, rx, rz: out of the XZ plane
                 restrained[6 * ni + d] = True
-    if not restrained.any():
-        raise AnalysisError("The model has no supports")
     auto: list[str] = []
     diag = kg.diagonal()
     scale = float(np.max(np.abs(diag)))
