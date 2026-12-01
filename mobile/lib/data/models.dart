@@ -9,13 +9,14 @@ import 'dart:convert';
 
 class ProjectDocument {
   ProjectDocument(Map<String, dynamic> json)
-      : json = Map.unmodifiable(jsonDecode(jsonEncode(json)) as Map);
+    : json = Map.unmodifiable(jsonDecode(jsonEncode(json)) as Map);
 
   final Map<String, dynamic> json;
 
   Map<String, dynamic> get _project => json['project'] as Map<String, dynamic>;
   Map<String, dynamic> get _codes => json['codes'] as Map<String, dynamic>;
-  Map<String, dynamic> get _settings => json['settings'] as Map<String, dynamic>;
+  Map<String, dynamic> get _settings =>
+      json['settings'] as Map<String, dynamic>;
 
   String get schemaVersion => json['schema_version'] as String;
   String get id => _project['id'] as String;
@@ -43,7 +44,9 @@ class ProjectDocument {
 
   ProjectDocument withCodes({String? method}) {
     final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
-    if (method != null) (copy['codes'] as Map<String, dynamic>)['method'] = method;
+    if (method != null) {
+      (copy['codes'] as Map<String, dynamic>)['method'] = method;
+    }
     return ProjectDocument(copy);
   }
 
@@ -62,11 +65,13 @@ class ProjectEnvelope {
     this.migrationsApplied = const [],
   });
 
-  factory ProjectEnvelope.fromJson(Map<String, dynamic> json) => ProjectEnvelope(
+  factory ProjectEnvelope.fromJson(Map<String, dynamic> json) =>
+      ProjectEnvelope(
         version: json['version'] as int,
         contentHash: json['content_hash'] as String,
         migrationsApplied:
-            (json['migrations_applied'] as List<dynamic>? ?? const []).cast<String>(),
+            (json['migrations_applied'] as List<dynamic>? ?? const [])
+                .cast<String>(),
         document: ProjectDocument(json['document'] as Map<String, dynamic>),
       );
 
@@ -76,11 +81,11 @@ class ProjectEnvelope {
   final ProjectDocument document;
 
   Map<String, dynamic> toJson() => {
-        'version': version,
-        'content_hash': contentHash,
-        'migrations_applied': migrationsApplied,
-        'document': document.json,
-      };
+    'version': version,
+    'content_hash': contentHash,
+    'migrations_applied': migrationsApplied,
+    'document': document.json,
+  };
 }
 
 class ProjectSummary {
@@ -94,22 +99,22 @@ class ProjectSummary {
   });
 
   factory ProjectSummary.fromJson(Map<String, dynamic> json) => ProjectSummary(
-        id: json['id'] as String,
-        name: json['name'] as String,
-        buildingType: json['building_type'] as String,
-        archived: json['archived'] as bool,
-        version: json['version'] as int,
-        updatedAt: DateTime.parse(json['updated_at'] as String),
-      );
+    id: json['id'] as String,
+    name: json['name'] as String,
+    buildingType: json['building_type'] as String,
+    archived: json['archived'] as bool,
+    version: json['version'] as int,
+    updatedAt: DateTime.parse(json['updated_at'] as String),
+  );
 
   factory ProjectSummary.fromEnvelope(ProjectEnvelope env) => ProjectSummary(
-        id: env.document.id,
-        name: env.document.name,
-        buildingType: env.document.buildingType,
-        archived: env.document.archived,
-        version: env.version,
-        updatedAt: env.document.updatedAt,
-      );
+    id: env.document.id,
+    name: env.document.name,
+    buildingType: env.document.buildingType,
+    archived: env.document.archived,
+    version: env.version,
+    updatedAt: env.document.updatedAt,
+  );
 
   final String id;
   final String name;
@@ -127,7 +132,8 @@ class EngineModuleInfo {
     required this.status,
   });
 
-  factory EngineModuleInfo.fromJson(Map<String, dynamic> json) => EngineModuleInfo(
+  factory EngineModuleInfo.fromJson(Map<String, dynamic> json) =>
+      EngineModuleInfo(
         key: json['key'] as String,
         name: json['name'] as String,
         phase: json['phase'] as int,
@@ -151,15 +157,15 @@ class EngineHealth {
   });
 
   factory EngineHealth.fromJson(Map<String, dynamic> json) => EngineHealth(
-        engineVersion: json['engine_version'] as String,
-        schemaVersion: json['schema_version'] as String,
-        codeSets: (json['supported_codes'] as List<dynamic>)
-            .map((e) => '${e['steel']} + ${e['loads']}')
-            .toList(),
-        modules: (json['modules'] as List<dynamic>)
-            .map((e) => EngineModuleInfo.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
+    engineVersion: json['engine_version'] as String,
+    schemaVersion: json['schema_version'] as String,
+    codeSets: (json['supported_codes'] as List<dynamic>)
+        .map((e) => '${e['steel']} + ${e['loads']}')
+        .toList(),
+    modules: (json['modules'] as List<dynamic>)
+        .map((e) => EngineModuleInfo.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 
   final String engineVersion;
   final String schemaVersion;
@@ -192,14 +198,14 @@ class NewProjectRequest {
   final String units;
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'location': location,
-        'client': client,
-        'engineer': engineer,
-        'description': description,
-        'building_type': buildingType,
-        'risk_category': riskCategory,
-        'method': method,
-        'units': units,
-      };
+    'name': name,
+    'location': location,
+    'client': client,
+    'engineer': engineer,
+    'description': description,
+    'building_type': buildingType,
+    'risk_category': riskCategory,
+    'method': method,
+    'units': units,
+  };
 }

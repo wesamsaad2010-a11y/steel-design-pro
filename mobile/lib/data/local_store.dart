@@ -28,7 +28,9 @@ class LocalProjectStore {
     for (final key in keys) {
       final raw = await _prefs.getString(key);
       if (raw != null) {
-        items.add(ProjectEnvelope.fromJson(jsonDecode(raw) as Map<String, dynamic>));
+        items.add(
+          ProjectEnvelope.fromJson(jsonDecode(raw) as Map<String, dynamic>),
+        );
       }
     }
     items.sort((a, b) => b.document.updatedAt.compareTo(a.document.updatedAt));

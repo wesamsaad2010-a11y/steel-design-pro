@@ -27,11 +27,19 @@ class ModuleStatusPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(children: [
-                    const Icon(Icons.block, color: StatusColors.notImplemented),
-                    const SizedBox(width: 8),
-                    Text(t.notImplemented, style: Theme.of(context).textTheme.titleMedium),
-                  ]),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.block,
+                        color: StatusColors.notImplemented,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        t.notImplemented,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 12),
                   Text(t.notImplementedBody),
                   if (entry != null) ...[

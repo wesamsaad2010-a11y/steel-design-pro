@@ -14,8 +14,18 @@ class ModuleEntry {
 }
 
 final moduleEntries = <ModuleEntry>[
-  ModuleEntry('templates', Icons.view_quilt_outlined, 2, (t) => t.structuralTemplates),
-  ModuleEntry('sections', Icons.table_chart_outlined, 2, (t) => t.sectionDatabase),
+  ModuleEntry(
+    'templates',
+    Icons.view_quilt_outlined,
+    2,
+    (t) => t.structuralTemplates,
+  ),
+  ModuleEntry(
+    'sections',
+    Icons.table_chart_outlined,
+    2,
+    (t) => t.sectionDatabase,
+  ),
   ModuleEntry('loads', Icons.air, 3, (t) => t.loadCalculator),
   ModuleEntry('analysis', Icons.timeline, 4, (t) => t.structuralAnalysis),
   ModuleEntry('design', Icons.straighten, 5, (t) => t.steelDesign),

@@ -30,7 +30,12 @@ class ProjectFormValues {
 
 /// Client-side validation mirrors the engine's limits so errors appear while
 /// typing. The engine validates again and has the final word.
-String? validateText(AppLocalizations t, String? value, {required int max, bool required = false}) {
+String? validateText(
+  AppLocalizations t,
+  String? value, {
+  required int max,
+  bool required = false,
+}) {
   final v = value?.trim() ?? '';
   if (required && v.isEmpty) return t.requiredField;
   if (v.length > max) return t.tooLong(max);
@@ -63,17 +68,23 @@ class _ProjectFormState extends State<ProjectForm> {
     final v = widget.values;
     const gap = SizedBox(height: 12);
 
-    Widget text(String label, String initial, int max, void Function(String) onSaved,
-            {bool required = false, int lines = 1, Key? key}) =>
-        TextFormField(
-          key: key,
-          enabled: widget.enabled,
-          initialValue: initial,
-          maxLines: lines,
-          decoration: InputDecoration(labelText: required ? '$label *' : label),
-          validator: (s) => validateText(t, s, max: max, required: required),
-          onSaved: (s) => onSaved(s?.trim() ?? ''),
-        );
+    Widget text(
+      String label,
+      String initial,
+      int max,
+      void Function(String) onSaved, {
+      bool required = false,
+      int lines = 1,
+      Key? key,
+    }) => TextFormField(
+      key: key,
+      enabled: widget.enabled,
+      initialValue: initial,
+      maxLines: lines,
+      decoration: InputDecoration(labelText: required ? '$label *' : label),
+      validator: (s) => validateText(t, s, max: max, required: required),
+      onSaved: (s) => onSaved(s?.trim() ?? ''),
+    );
 
     return Form(
       key: widget.formKey,
@@ -81,8 +92,14 @@ class _ProjectFormState extends State<ProjectForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          text(t.projectName, v.name, 200, (s) => v.name = s,
-              required: true, key: const Key('field-name')),
+          text(
+            t.projectName,
+            v.name,
+            200,
+            (s) => v.name = s,
+            required: true,
+            key: const Key('field-name'),
+          ),
           gap,
           text(t.location, v.location, 300, (s) => v.location = s),
           gap,
@@ -96,18 +113,26 @@ class _ProjectFormState extends State<ProjectForm> {
             decoration: InputDecoration(labelText: t.buildingType),
             items: [
               for (final b in buildingTypes)
-                DropdownMenuItem(value: b, child: Text(buildingTypeLabel(b, lang))),
+                DropdownMenuItem(
+                  value: b,
+                  child: Text(buildingTypeLabel(b, lang)),
+                ),
             ],
-            onChanged: widget.enabled ? (s) => setState(() => v.buildingType = s!) : null,
+            onChanged: widget.enabled
+                ? (s) => setState(() => v.buildingType = s!)
+                : null,
           ),
           gap,
           DropdownButtonFormField<String>(
             initialValue: v.riskCategory,
             decoration: InputDecoration(labelText: t.riskCategory),
             items: [
-              for (final r in riskCategories) DropdownMenuItem(value: r, child: Text(r)),
+              for (final r in riskCategories)
+                DropdownMenuItem(value: r, child: Text(r)),
             ],
-            onChanged: widget.enabled ? (s) => setState(() => v.riskCategory = s!) : null,
+            onChanged: widget.enabled
+                ? (s) => setState(() => v.riskCategory = s!)
+                : null,
           ),
           gap,
           InputDecorator(
@@ -119,11 +144,13 @@ class _ProjectFormState extends State<ProjectForm> {
           const SizedBox(height: 4),
           SegmentedButton<String>(
             segments: [
-              for (final m in designMethods) ButtonSegment(value: m, label: Text(m)),
+              for (final m in designMethods)
+                ButtonSegment(value: m, label: Text(m)),
             ],
             selected: {v.method},
-            onSelectionChanged:
-                widget.enabled ? (s) => setState(() => v.method = s.first) : null,
+            onSelectionChanged: widget.enabled
+                ? (s) => setState(() => v.method = s.first)
+                : null,
           ),
           gap,
           Text(t.unitSystem, style: Theme.of(context).textTheme.labelLarge),
@@ -134,11 +161,18 @@ class _ProjectFormState extends State<ProjectForm> {
               ButtonSegment(value: 'US', label: Text(t.unitsUS)),
             ],
             selected: {v.units},
-            onSelectionChanged:
-                widget.enabled ? (s) => setState(() => v.units = s.first) : null,
+            onSelectionChanged: widget.enabled
+                ? (s) => setState(() => v.units = s.first)
+                : null,
           ),
           gap,
-          text(t.description, v.description, 2000, (s) => v.description = s, lines: 3),
+          text(
+            t.description,
+            v.description,
+            2000,
+            (s) => v.description = s,
+            lines: 3,
+          ),
         ],
       ),
     );

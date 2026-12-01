@@ -20,7 +20,9 @@ class ProjectRepository {
   final ApiClient _api;
   final LocalProjectStore _cache;
 
-  Future<Loaded<List<ProjectSummary>>> list({bool includeArchived = false}) async {
+  Future<Loaded<List<ProjectSummary>>> list({
+    bool includeArchived = false,
+  }) async {
     try {
       return Loaded(await _api.listProjects(includeArchived: includeArchived));
     } on ApiException catch (e) {
@@ -46,8 +48,10 @@ class ProjectRepository {
   Future<ProjectEnvelope> create(NewProjectRequest request) =>
       _remember(_api.createProject(request));
 
-  Future<ProjectEnvelope> save(ProjectDocument doc, {required int expectedVersion}) =>
-      _remember(_api.saveProject(doc, expectedVersion: expectedVersion));
+  Future<ProjectEnvelope> save(
+    ProjectDocument doc, {
+    required int expectedVersion,
+  }) => _remember(_api.saveProject(doc, expectedVersion: expectedVersion));
 
   Future<ProjectEnvelope> duplicate(String id, {String? name}) =>
       _remember(_api.duplicateProject(id, name: name));
@@ -57,7 +61,8 @@ class ProjectRepository {
 
   Future<Uint8List> export(String id) => _api.exportProject(id);
 
-  Future<ProjectEnvelope> import(Uint8List bytes) => _remember(_api.importProject(bytes));
+  Future<ProjectEnvelope> import(Uint8List bytes) =>
+      _remember(_api.importProject(bytes));
 
   Future<ProjectEnvelope> _remember(Future<ProjectEnvelope> call) async {
     final env = await call;

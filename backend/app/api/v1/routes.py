@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from typing import Annotated, Any
+from urllib.parse import quote
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, Response
 from pydantic import ValidationError
@@ -172,11 +173,21 @@ def unarchive(project_id: str, session: SessionDep) -> ProjectEnvelope:
 @router.get("/projects/{project_id}/export", tags=["projects"])
 def export(project_id: str, session: SessionDep) -> Response:
     record = _get_or_404(session, project_id)
-    safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in record.name)[:60] or "project"
+    # HTTP headers are Latin-1: send an ASCII fallback name plus the UTF-8 name
+    # (RFC 6266 / RFC 5987) so Arabic project names survive.
+    ascii_name = "".join(
+        c if (c.isascii() and c.isalnum()) or c in "-_" else "_" for c in record.name
+    )[:60].strip("_") or "project"
+    utf8_name = quote(f"{record.name[:60]}{FILE_EXTENSION}", safe="")
     return Response(
         content=record.document.encode("utf-8"),
         media_type="application/json",
-        headers={"Content-Disposition": f'attachment; filename="{safe}{FILE_EXTENSION}"'},
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="{ascii_name}{FILE_EXTENSION}"; '
+                f"filename*=UTF-8''{utf8_name}"
+            )
+        },
     )
 
 

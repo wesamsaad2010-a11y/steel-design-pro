@@ -58,13 +58,18 @@ class ProjectsPage extends ConsumerWidget {
               ],
               data: (loaded) => [
                 if (loaded.fromCache)
-                  ListTile(leading: const Icon(Icons.cloud_off), title: Text(t.offlineCached)),
+                  ListTile(
+                    leading: const Icon(Icons.cloud_off),
+                    title: Text(t.offlineCached),
+                  ),
                 if (loaded.value.isEmpty) ListTile(title: Text(t.noProjects)),
                 for (final p in loaded.value)
                   Card(
                     child: ListTile(
                       key: Key('project-${p.id}'),
-                      leading: Icon(p.archived ? Icons.archive_outlined : Icons.apartment),
+                      leading: Icon(
+                        p.archived ? Icons.archive_outlined : Icons.apartment,
+                      ),
                       title: Text(p.name),
                       subtitle: Text(
                         '${buildingTypeLabel(p.buildingType, lang)}\n'
@@ -76,16 +81,38 @@ class ProjectsPage extends ConsumerWidget {
                           ? null
                           : PopupMenuButton<String>(
                               onSelected: (action) => switch (action) {
-                                'duplicate' => duplicateProjectFlow(context, ref, p.id),
-                                'export' => exportProjectFlow(context, ref, p.id, p.name),
-                                _ => archiveProjectFlow(context, ref, p.id, !p.archived),
+                                'duplicate' => duplicateProjectFlow(
+                                  context,
+                                  ref,
+                                  p.id,
+                                ),
+                                'export' => exportProjectFlow(
+                                  context,
+                                  ref,
+                                  p.id,
+                                  p.name,
+                                ),
+                                _ => archiveProjectFlow(
+                                  context,
+                                  ref,
+                                  p.id,
+                                  !p.archived,
+                                ),
                               },
                               itemBuilder: (_) => [
-                                PopupMenuItem(value: 'duplicate', child: Text(t.duplicate)),
-                                PopupMenuItem(value: 'export', child: Text(t.export)),
+                                PopupMenuItem(
+                                  value: 'duplicate',
+                                  child: Text(t.duplicate),
+                                ),
+                                PopupMenuItem(
+                                  value: 'export',
+                                  child: Text(t.export),
+                                ),
                                 PopupMenuItem(
                                   value: 'archive',
-                                  child: Text(p.archived ? t.unarchive : t.archive),
+                                  child: Text(
+                                    p.archived ? t.unarchive : t.archive,
+                                  ),
                                 ),
                               ],
                             ),

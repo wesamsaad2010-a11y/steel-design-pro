@@ -25,21 +25,23 @@ class AppSettings {
     String? languageCode,
     String? serverUrl,
     String? defaultUnits,
-  }) =>
-      AppSettings(
-        themeMode: themeMode ?? this.themeMode,
-        languageCode: languageCode ?? this.languageCode,
-        serverUrl: serverUrl ?? this.serverUrl,
-        defaultUnits: defaultUnits ?? this.defaultUnits,
-      );
+  }) => AppSettings(
+    themeMode: themeMode ?? this.themeMode,
+    languageCode: languageCode ?? this.languageCode,
+    serverUrl: serverUrl ?? this.serverUrl,
+    defaultUnits: defaultUnits ?? this.defaultUnits,
+  );
 }
 
-final sharedPreferencesProvider =
-    Provider<SharedPreferencesAsync>((ref) => SharedPreferencesAsync());
+final sharedPreferencesProvider = Provider<SharedPreferencesAsync>(
+  (ref) => SharedPreferencesAsync(),
+);
 
 /// Settings loaded before the app starts (see main.dart) so the first frame
 /// already has the right theme and language.
-final initialSettingsProvider = Provider<AppSettings>((ref) => const AppSettings());
+final initialSettingsProvider = Provider<AppSettings>(
+  (ref) => const AppSettings(),
+);
 
 class SettingsController extends Notifier<AppSettings> {
   static const _theme = 'settings.theme';
@@ -50,7 +52,8 @@ class SettingsController extends Notifier<AppSettings> {
   @override
   AppSettings build() => ref.watch(initialSettingsProvider);
 
-  static Future<AppSettings> load(SharedPreferencesAsync prefs) async => AppSettings(
+  static Future<AppSettings> load(SharedPreferencesAsync prefs) async =>
+      AppSettings(
         themeMode: await prefs.getString(_theme) ?? 'system',
         languageCode: await prefs.getString(_lang) ?? 'en',
         serverUrl: await prefs.getString(_url) ?? defaultServerUrl,
@@ -80,5 +83,6 @@ class SettingsController extends Notifier<AppSettings> {
   }
 }
 
-final settingsProvider =
-    NotifierProvider<SettingsController, AppSettings>(SettingsController.new);
+final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
+  SettingsController.new,
+);

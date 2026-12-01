@@ -43,7 +43,11 @@ class ProjectDetailPage extends ConsumerWidget {
 }
 
 class _ProjectView extends ConsumerStatefulWidget {
-  const _ProjectView({super.key, required this.envelope, required this.fromCache});
+  const _ProjectView({
+    super.key,
+    required this.envelope,
+    required this.fromCache,
+  });
 
   final ProjectEnvelope envelope;
   final bool fromCache;
@@ -101,7 +105,11 @@ class _ProjectViewState extends ConsumerState<_ProjectView> {
       if (mounted) showMessage(context, t.projectSaved);
     } on ApiException catch (e) {
       if (mounted) {
-        showMessage(context, e.isConflict ? t.conflict : t.errorPrefix(e.message), error: true);
+        showMessage(
+          context,
+          e.isConflict ? t.conflict : t.errorPrefix(e.message),
+          error: true,
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -112,8 +120,19 @@ class _ProjectViewState extends ConsumerState<_ProjectView> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final steps = [
-      t.step1, t.step2, t.step3, t.step4, t.step5, t.step6, t.step7,
-      t.step8, t.step9, t.step10, t.step11, t.step12, t.step13,
+      t.step1,
+      t.step2,
+      t.step3,
+      t.step4,
+      t.step5,
+      t.step6,
+      t.step7,
+      t.step8,
+      t.step9,
+      t.step10,
+      t.step11,
+      t.step12,
+      t.step13,
     ];
     final editable = !widget.fromCache;
     return Scaffold(
@@ -131,7 +150,9 @@ class _ProjectViewState extends ConsumerState<_ProjectView> {
                 PopupMenuItem(value: 'duplicate', child: Text(t.duplicate)),
                 PopupMenuItem(value: 'export', child: Text(t.export)),
                 PopupMenuItem(
-                    value: 'archive', child: Text(_doc.archived ? t.unarchive : t.archive)),
+                  value: 'archive',
+                  child: Text(_doc.archived ? t.unarchive : t.archive),
+                ),
               ],
             ),
         ],
@@ -143,11 +164,23 @@ class _ProjectViewState extends ConsumerState<_ProjectView> {
             padding: const EdgeInsets.all(16),
             children: [
               if (widget.fromCache)
-                Card(child: ListTile(leading: const Icon(Icons.cloud_off), title: Text(t.offlineCached))),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.cloud_off),
+                    title: Text(t.offlineCached),
+                  ),
+                ),
               if (_doc.archived)
-                Card(child: ListTile(leading: const Icon(Icons.archive), title: Text(t.archived))),
-              Text('${t.revision} ${_doc.revision} · schema ${_doc.schemaVersion}',
-                  style: Theme.of(context).textTheme.bodySmall),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.archive),
+                    title: Text(t.archived),
+                  ),
+                ),
+              Text(
+                '${t.revision} ${_doc.revision} · schema ${_doc.schemaVersion}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
               const SizedBox(height: 12),
               ProjectForm(
                 formKey: _formKey,

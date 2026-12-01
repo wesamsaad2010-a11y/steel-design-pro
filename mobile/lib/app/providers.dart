@@ -7,7 +7,9 @@ import '../data/project_repository.dart';
 import 'settings.dart';
 
 final apiClientProvider = Provider<ApiClient>(
-  (ref) => ApiClient(baseUrl: ref.watch(settingsProvider.select((s) => s.serverUrl))),
+  (ref) => ApiClient(
+    baseUrl: ref.watch(settingsProvider.select((s) => s.serverUrl)),
+  ),
 );
 
 final projectRepositoryProvider = Provider<ProjectRepository>(
@@ -17,8 +19,9 @@ final projectRepositoryProvider = Provider<ProjectRepository>(
   ),
 );
 
-final engineHealthProvider =
-    FutureProvider<EngineHealth>((ref) => ref.watch(apiClientProvider).health());
+final engineHealthProvider = FutureProvider<EngineHealth>(
+  (ref) => ref.watch(apiClientProvider).health(),
+);
 
 class ShowArchived extends Notifier<bool> {
   @override
@@ -26,7 +29,9 @@ class ShowArchived extends Notifier<bool> {
   void set(bool value) => state = value;
 }
 
-final showArchivedProvider = NotifierProvider<ShowArchived, bool>(ShowArchived.new);
+final showArchivedProvider = NotifierProvider<ShowArchived, bool>(
+  ShowArchived.new,
+);
 
 final projectListProvider = FutureProvider<Loaded<List<ProjectSummary>>>((ref) {
   return ref

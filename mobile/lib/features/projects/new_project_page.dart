@@ -19,7 +19,9 @@ class NewProjectPage extends ConsumerStatefulWidget {
 
 class _NewProjectPageState extends ConsumerState<NewProjectPage> {
   final _formKey = GlobalKey<FormState>();
-  late final _values = ProjectFormValues(units: ref.read(settingsProvider).defaultUnits);
+  late final _values = ProjectFormValues(
+    units: ref.read(settingsProvider).defaultUnits,
+  );
   bool _busy = false;
 
   Future<void> _submit() async {
@@ -28,17 +30,21 @@ class _NewProjectPageState extends ConsumerState<NewProjectPage> {
     _formKey.currentState!.save();
     setState(() => _busy = true);
     try {
-      final env = await ref.read(projectRepositoryProvider).create(NewProjectRequest(
-            name: _values.name,
-            location: _values.location,
-            client: _values.client,
-            engineer: _values.engineer,
-            description: _values.description,
-            buildingType: _values.buildingType,
-            riskCategory: _values.riskCategory,
-            method: _values.method,
-            units: _values.units,
-          ));
+      final env = await ref
+          .read(projectRepositoryProvider)
+          .create(
+            NewProjectRequest(
+              name: _values.name,
+              location: _values.location,
+              client: _values.client,
+              engineer: _values.engineer,
+              description: _values.description,
+              buildingType: _values.buildingType,
+              riskCategory: _values.riskCategory,
+              method: _values.method,
+              units: _values.units,
+            ),
+          );
       ref.invalidate(projectListProvider);
       if (!mounted) return;
       showMessage(context, t.projectCreated);
@@ -53,7 +59,8 @@ class _NewProjectPageState extends ConsumerState<NewProjectPage> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final codes = ref.watch(engineHealthProvider).value?.codeSets.join(', ') ??
+    final codes =
+        ref.watch(engineHealthProvider).value?.codeSets.join(', ') ??
         'AISC 360-22 + ASCE 7-22';
     return Scaffold(
       appBar: AppBar(title: Text(t.newProject)),
@@ -63,14 +70,20 @@ class _NewProjectPageState extends ConsumerState<NewProjectPage> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              ProjectForm(formKey: _formKey, values: _values, codesLabel: codes),
+              ProjectForm(
+                formKey: _formKey,
+                values: _values,
+                codesLabel: codes,
+              ),
               const SizedBox(height: 24),
               FilledButton.icon(
                 key: const Key('btn-create'),
                 onPressed: _busy ? null : _submit,
                 icon: _busy
                     ? const SizedBox.square(
-                        dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                        dimension: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
                     : const Icon(Icons.check),
                 label: Text(t.create),
               ),

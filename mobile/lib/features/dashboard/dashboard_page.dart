@@ -16,7 +16,13 @@ class DashboardPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
     final width = MediaQuery.sizeOf(context).width;
-    final columns = width >= 1000 ? 6 : width >= 700 ? 4 : width >= 420 ? 3 : 2;
+    final columns = width >= 1000
+        ? 6
+        : width >= 700
+        ? 4
+        : width >= 340
+        ? 3
+        : 2;
 
     final tiles = <Widget>[
       _Tile(
@@ -65,11 +71,14 @@ class DashboardPage extends ConsumerWidget {
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,
-            childAspectRatio: 1.15,
+            childAspectRatio: 0.95,
             children: tiles,
           ),
           const SizedBox(height: 24),
-          Text(t.recentProjects, style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            t.recentProjects,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 8),
           const _RecentProjects(),
         ],
@@ -107,10 +116,19 @@ class _Tile extends StatelessWidget {
             children: [
               Icon(icon, size: 32, color: color),
               const SizedBox(height: 8),
-              Text(label, textAlign: TextAlign.center, maxLines: 2,
-                  overflow: TextOverflow.ellipsis),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: Theme.of(context).textTheme.bodySmall,
+                overflow: TextOverflow.ellipsis,
+              ),
               if (disabled)
-                Icon(Icons.lock_clock, size: 14, color: StatusColors.notImplemented),
+                Icon(
+                  Icons.lock_clock,
+                  size: 14,
+                  color: StatusColors.notImplemented,
+                ),
             ],
           ),
         ),
@@ -131,18 +149,22 @@ class _RecentProjects extends ConsumerWidget {
       error: (e, _) => Text(t.errorPrefix(e.toString())),
       data: (loaded) {
         if (loaded.value.isEmpty) return Text(t.noProjects);
-        return Column(children: [
-          if (loaded.fromCache) Text(t.offlineCached),
-          for (final p in loaded.value.take(5))
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.apartment),
-                title: Text(p.name),
-                subtitle: Text('${t.updated}: ${p.updatedAt.toLocal()}'.split('.').first),
-                onTap: () => context.go('/projects/${p.id}'),
+        return Column(
+          children: [
+            if (loaded.fromCache) Text(t.offlineCached),
+            for (final p in loaded.value.take(5))
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.apartment),
+                  title: Text(p.name),
+                  subtitle: Text(
+                    '${t.updated}: ${p.updatedAt.toLocal()}'.split('.').first,
+                  ),
+                  onTap: () => context.go('/projects/${p.id}'),
+                ),
               ),
-            ),
-        ]);
+          ],
+        );
       },
     );
   }

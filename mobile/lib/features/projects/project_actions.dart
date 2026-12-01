@@ -30,11 +30,18 @@ Future<void> importProjectFlow(BuildContext context, WidgetRef ref) async {
     );
     context.go('/projects/${env.document.id}');
   } on ApiException catch (e) {
-    if (context.mounted) showMessage(context, t.errorPrefix(e.message), error: true);
+    if (context.mounted) {
+      showMessage(context, t.errorPrefix(e.message), error: true);
+    }
   }
 }
 
-Future<void> exportProjectFlow(BuildContext context, WidgetRef ref, String id, String name) async {
+Future<void> exportProjectFlow(
+  BuildContext context,
+  WidgetRef ref,
+  String id,
+  String name,
+) async {
   final t = AppLocalizations.of(context);
   try {
     final bytes = await ref.read(projectRepositoryProvider).export(id);
@@ -44,13 +51,21 @@ Future<void> exportProjectFlow(BuildContext context, WidgetRef ref, String id, S
       bytes: bytes,
       mimeType: 'application/json',
     );
-    if (saved != null && context.mounted) showMessage(context, t.projectExported);
+    if (saved != null && context.mounted) {
+      showMessage(context, t.projectExported);
+    }
   } on ApiException catch (e) {
-    if (context.mounted) showMessage(context, t.errorPrefix(e.message), error: true);
+    if (context.mounted) {
+      showMessage(context, t.errorPrefix(e.message), error: true);
+    }
   }
 }
 
-Future<void> duplicateProjectFlow(BuildContext context, WidgetRef ref, String id) async {
+Future<void> duplicateProjectFlow(
+  BuildContext context,
+  WidgetRef ref,
+  String id,
+) async {
   final t = AppLocalizations.of(context);
   try {
     final env = await ref.read(projectRepositoryProvider).duplicate(id);
@@ -59,19 +74,29 @@ Future<void> duplicateProjectFlow(BuildContext context, WidgetRef ref, String id
     showMessage(context, t.projectDuplicated);
     context.go('/projects/${env.document.id}');
   } on ApiException catch (e) {
-    if (context.mounted) showMessage(context, t.errorPrefix(e.message), error: true);
+    if (context.mounted) {
+      showMessage(context, t.errorPrefix(e.message), error: true);
+    }
   }
 }
 
 Future<void> archiveProjectFlow(
-    BuildContext context, WidgetRef ref, String id, bool archive) async {
+  BuildContext context,
+  WidgetRef ref,
+  String id,
+  bool archive,
+) async {
   final t = AppLocalizations.of(context);
   try {
     await ref.read(projectRepositoryProvider).setArchived(id, archive);
     _refreshLists(ref);
     ref.invalidate(projectProvider(id));
-    if (context.mounted) showMessage(context, archive ? t.projectArchived : t.projectRestored);
+    if (context.mounted) {
+      showMessage(context, archive ? t.projectArchived : t.projectRestored);
+    }
   } on ApiException catch (e) {
-    if (context.mounted) showMessage(context, t.errorPrefix(e.message), error: true);
+    if (context.mounted) {
+      showMessage(context, t.errorPrefix(e.message), error: true);
+    }
   }
 }

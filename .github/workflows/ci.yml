@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e "engine[dev]" -e "backend[dev]"
+      - run: ruff check engine backend tools
+      - run: mypy engine/steel_engine
+      - name: Engine tests
+        run: pytest -q
+        working-directory: engine
+      - name: Backend tests
+        run: pytest -q
+        working-directory: backend
+
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+      - run: flutter pub get
+        working-directory: mobile
+      - run: flutter analyze
+        working-directory: mobile
+      - name: Unit and widget tests
+        run: flutter test test/unit test/widget
+        working-directory: mobile
+      - name: Contract tests against a live engine server
+        run: |
+          pip install -e "engine" -e "backend"
+          (cd backend && SDP_DATABASE_URL=sqlite:///$RUNNER_TEMP/ci.db uvicorn app.main:app --port 8000 &)
+          sleep 5
+          cd mobile && SDP_TEST_SERVER=http://127.0.0.1:8000 flutter test test/contract

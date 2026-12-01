@@ -14,15 +14,26 @@ class EngineStatusCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
     final health = ref.watch(engineHealthProvider);
-    final (Color color, IconData icon, String title, String? subtitle) = health.when(
+    final (
+      Color color,
+      IconData icon,
+      String title,
+      String? subtitle,
+    ) = health.when(
       data: (h) => (
         StatusColors.pass,
         Icons.check_circle,
         t.serverOnline(h.engineVersion),
         t.codesInUse(h.codeSets.join(', ')),
       ),
-      error: (e, _) => (StatusColors.fail, Icons.cloud_off, t.serverOffline, e.toString()),
-      loading: () => (StatusColors.notImplemented, Icons.hourglass_empty, t.serverChecking, null),
+      error: (e, _) =>
+          (StatusColors.fail, Icons.cloud_off, t.serverOffline, e.toString()),
+      loading: () => (
+        StatusColors.notImplemented,
+        Icons.hourglass_empty,
+        t.serverChecking,
+        null,
+      ),
     );
     return Card(
       child: ListTile(
@@ -50,7 +61,11 @@ class NotImplementedChip extends StatelessWidget {
     final t = AppLocalizations.of(context);
     return Chip(
       visualDensity: VisualDensity.compact,
-      avatar: const Icon(Icons.block, size: 16, color: StatusColors.notImplemented),
+      avatar: const Icon(
+        Icons.block,
+        size: 16,
+        color: StatusColors.notImplemented,
+      ),
       label: Text(t.plannedForPhase(phase)),
     );
   }

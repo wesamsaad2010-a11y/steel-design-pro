@@ -14,7 +14,9 @@ class SettingsPage extends ConsumerStatefulWidget {
 }
 
 class _SettingsPageState extends ConsumerState<SettingsPage> {
-  late final _url = TextEditingController(text: ref.read(settingsProvider).serverUrl);
+  late final _url = TextEditingController(
+    text: ref.read(settingsProvider).serverUrl,
+  );
 
   @override
   void dispose() {

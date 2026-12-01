@@ -120,3 +120,14 @@ def test_import_rejects_invalid(client):
     r = client.post("/api/v1/projects/import", json=raw)
     assert r.status_code == 422
     assert "newer" in r.json()["detail"]
+
+
+def test_export_arabic_name(client):
+    env = create(client, name="مستودع الرياض")
+    pid = env["document"]["project"]["id"]
+    r = client.get(f"/api/v1/projects/{pid}/export")
+    assert r.status_code == 200
+    disposition = r.headers["content-disposition"]
+    assert 'filename="project.sdp.json"' in disposition
+    assert "filename*=UTF-8''%D9%85" in disposition
+    assert r.json()["project"]["name"] == "مستودع الرياض"

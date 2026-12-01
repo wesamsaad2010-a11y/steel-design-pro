@@ -9,13 +9,15 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = SharedPreferencesAsync();
   final settings = await SettingsController.load(prefs);
-  runApp(ProviderScope(
-    // Engineering calls must fail visibly, not retry silently in the background.
-    retry: (_, _) => null,
-    overrides: [
-      sharedPreferencesProvider.overrideWithValue(prefs),
-      initialSettingsProvider.overrideWithValue(settings),
-    ],
-    child: const SteelDesignProApp(),
-  ));
+  runApp(
+    ProviderScope(
+      // Engineering calls must fail visibly, not retry silently in the background.
+      retry: (_, _) => null,
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        initialSettingsProvider.overrideWithValue(settings),
+      ],
+      child: const SteelDesignProApp(),
+    ),
+  );
 }
