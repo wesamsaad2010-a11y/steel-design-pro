@@ -13,10 +13,10 @@ import 'project_actions.dart';
 import 'project_form.dart';
 
 /// Workflow steps (section 13 of the product brief) with the phase that
-/// implements each one. Steps 1-4 exist after Phase 2. Step 5: base supports
+/// implements each one. Steps 1-4 exist after Phase 2, steps 6-7 after Phase 3. Step 5: base supports
 /// are set by the geometry templates; connections arrive in Phase 6.
 const _workflowPhases = <int>[1, 2, 2, 2, 6, 3, 3, 4, 4, 5, 6, 7, 8];
-const _implementedPhase = 2;
+const _implementedPhase = 3;
 
 class ProjectDetailPage extends ConsumerWidget {
   const ProjectDetailPage({super.key, required this.projectId});

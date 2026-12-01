@@ -648,4 +648,204 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewSide => 'واجهة جانبية (YZ)';
+
+  @override
+  String get addAreaLoad => 'حمل مساحي (ميت / حي)';
+
+  @override
+  String get addRoofLive => 'الحمل الحي للسقف';
+
+  @override
+  String get addSeismic => 'الزلازل (القوة الجانبية المكافئة)';
+
+  @override
+  String get applyReduction => 'تطبيق التخفيض حسب البند 4.8 (R1, R2)';
+
+  @override
+  String get areaLoad => 'الحمل المساحي';
+
+  @override
+  String get areaLoadHelp =>
+      'حمل لأسفل على السقف، مثل الصاج والمدادات أو الأحمال الإضافية (Collateral)';
+
+  @override
+  String get combinationsHelp =>
+      'التركيبات حسب ASCE 7-22 البند 2.3 (LRFD) أو 2.4 (ASD) حسب طريقة التصميم في المشروع. تركيبات الثلج غير منفذة بعد.';
+
+  @override
+  String combinationsSaved(int count) {
+    return 'تم حفظ $count تركيبة';
+  }
+
+  @override
+  String combinationsTitle(String method) {
+    return 'تركيبات الأحمال ($method)';
+  }
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get deleteLoadCaseBody =>
+      'ستُحذف أحماله، ويجب إعادة إنشاء تركيبات الأحمال.';
+
+  @override
+  String deleteLoadCaseTitle(String id) {
+    return 'حذف حالة التحميل $id؟';
+  }
+
+  @override
+  String get generateCombinations => 'إنشاء التركيبات';
+
+  @override
+  String get includeSelfWeight => 'تضمين الوزن الذاتي للعناصر';
+
+  @override
+  String get invalidCaseId => 'استخدم من 1 إلى 20 حرفًا أو رقمًا أو _ . + -';
+
+  @override
+  String get liveFactorReduced => 'استخدام 0.5L في التركيبات 3 و4 و6';
+
+  @override
+  String get liveFactorReducedHelp =>
+      'ASCE 7-22 البند 2.3.1 الاستثناء 1: فقط إذا كان Lo ≤ 100 psf، وليس للجراجات أو أماكن التجمعات';
+
+  @override
+  String get loadCaseDeleted => 'تم حذف حالة التحميل';
+
+  @override
+  String get loadCaseId => 'اسم حالة التحميل (ID)';
+
+  @override
+  String get loadCaseName => 'الوصف';
+
+  @override
+  String get loadCaseNameHelp => 'مثل: الصاج والمدادات، الأحمال الإضافية';
+
+  @override
+  String get loadCaseSaved => 'تم حفظ حالة التحميل';
+
+  @override
+  String get loadCases => 'حالات التحميل';
+
+  @override
+  String loadCounts(int members, int nodes) {
+    return '$members حمل على العناصر · $nodes حمل على العقد';
+  }
+
+  @override
+  String loadDiagram(String id) {
+    return 'أحمال الحالة $id';
+  }
+
+  @override
+  String get loadType => 'نوع الحمل (ASCE 7-22 البند 2.2)';
+
+  @override
+  String get loads => 'الأحمال';
+
+  @override
+  String loadsCount(int count) {
+    return 'الأحمال ($count)';
+  }
+
+  @override
+  String get loadsIntro =>
+      'كل أداة تنشئ حالة تحميل واحدة من مدخلاتك وتسجل المدخلات ومعادلات الكود المستخدمة. القيم المعلّمة \"غير متحقق منه\" ما زالت تحتاج مراجعة على الكود.';
+
+  @override
+  String get loadsNeedGeometry => 'أنشئ الشكل الهندسي أولًا.';
+
+  @override
+  String get noCombinations => 'لا توجد تركيبات بعد';
+
+  @override
+  String get noLoadCases => 'لا توجد حالات تحميل بعد';
+
+  @override
+  String get perHorizontalArea => 'لكل مساحة أفقية (مسقط)';
+
+  @override
+  String get perHorizontalAreaHelp =>
+      'مغلق: لكل مساحة السقف المائل (الأحمال الميتة). مفتوح: لكل مساحة المسقط (الحي، المطر).';
+
+  @override
+  String get periodEbf => 'إطار مربوط لا مركزي أو مقيد الانبعاج (فولاذ)';
+
+  @override
+  String get periodMomentFrame => 'إطار مقاوم للعزوم (فولاذ)';
+
+  @override
+  String get periodOther => 'كل الأنظمة الأخرى (مثل التربيط المركزي)';
+
+  @override
+  String get periodType => 'نوع المنشأ لحساب Ta (جدول 12.8-2)';
+
+  @override
+  String get redundancyFactor => 'معامل الوفرة ρ (البند 12.3.4)';
+
+  @override
+  String get replaceLoadCaseBody =>
+      'ستُستبدل أحمال هذه الحالة، ويجب إعادة إنشاء التركيبات.';
+
+  @override
+  String replaceLoadCaseTitle(String id) {
+    return 'استبدال حالة التحميل $id؟';
+  }
+
+  @override
+  String get responseFactor => 'معامل تعديل الاستجابة R';
+
+  @override
+  String get responseFactorHelp =>
+      'من جدول 12.2-1 لنظام مقاومة الزلازل (مثل 3.5 للإطارات العادية المقاومة للعزوم؛ راجع حدود الارتفاع)';
+
+  @override
+  String riskCategoryUsed(String cat) {
+    return 'معامل الأهمية Ie من فئة المخاطر للمشروع $cat (جدول 1.5-2)';
+  }
+
+  @override
+  String get roofLiveHelp =>
+      'Lo = 20 psf (0.96 kPa) للأسقف العادية المسطحة أو المائلة أو المنحنية (جدول 4.3-1)، لكل مساحة المسقط.';
+
+  @override
+  String get seismicHelp =>
+      'أدخل SDS وSD1 وS1 وTL للموقع من أداة ASCE Hazard Tool أو الكود المحلي. البرنامج لا يفترضها أبدًا. الزمن الدوري يُحسب من Ta وCu (لا يوجد تحليل بعد).';
+
+  @override
+  String get seismicWeight => 'الوزن الزلزالي الفعال W';
+
+  @override
+  String get showOnModel => 'عرض على النموذج';
+
+  @override
+  String get tributaryWidth => 'عرض التحميل';
+
+  @override
+  String get tributaryWidthHelp => 'إطار واحد: المسافة بين الإطارات المجاورة';
+
+  @override
+  String get typeDead => 'ميت (D)';
+
+  @override
+  String get typeLive => 'حي (L)';
+
+  @override
+  String get typeRain => 'مطر (R)';
+
+  @override
+  String get typeRoofLive => 'حي للسقف (Lr)';
+
+  @override
+  String get typeSeismic => 'زلازل (E)';
+
+  @override
+  String get typeSnow => 'ثلج (S)';
+
+  @override
+  String get typeWind => 'رياح (W)';
+
+  @override
+  String get windPending => 'الرياح (تحتاج مراجعة ASCE 7-22)';
 }

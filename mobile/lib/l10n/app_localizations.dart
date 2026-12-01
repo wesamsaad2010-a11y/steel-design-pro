@@ -1303,6 +1303,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Side view (YZ)'**
   String get viewSide;
+
+  /// No description provided for @addAreaLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead / live area load'**
+  String get addAreaLoad;
+
+  /// No description provided for @addRoofLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof live load'**
+  String get addRoofLive;
+
+  /// No description provided for @addSeismic.
+  ///
+  /// In en, this message translates to:
+  /// **'Seismic (ELF)'**
+  String get addSeismic;
+
+  /// No description provided for @applyReduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the reduction of Section 4.8 (R1, R2)'**
+  String get applyReduction;
+
+  /// No description provided for @areaLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Area load'**
+  String get areaLoad;
+
+  /// No description provided for @areaLoadHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Downward load on the roof, e.g. sheeting and purlins, or collateral'**
+  String get areaLoadHelp;
+
+  /// No description provided for @combinationsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Combinations follow ASCE 7-22 Sections 2.3 (LRFD) or 2.4 (ASD), for the project\'s design method. Snow combinations are not implemented yet.'**
+  String get combinationsHelp;
+
+  /// No description provided for @combinationsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} combinations saved'**
+  String combinationsSaved(int count);
+
+  /// No description provided for @combinationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Load combinations ({method})'**
+  String combinationsTitle(String method);
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteLoadCaseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its loads are removed, and the load combinations must be generated again.'**
+  String get deleteLoadCaseBody;
+
+  /// No description provided for @deleteLoadCaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete load case {id}?'**
+  String deleteLoadCaseTitle(String id);
+
+  /// No description provided for @generateCombinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate combinations'**
+  String get generateCombinations;
+
+  /// No description provided for @includeSelfWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Include member self-weight'**
+  String get includeSelfWeight;
+
+  /// No description provided for @invalidCaseId.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 1-20 letters, digits or _ . + -'**
+  String get invalidCaseId;
+
+  /// No description provided for @liveFactorReduced.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 0.5L in combinations 3, 4 and 6'**
+  String get liveFactorReduced;
+
+  /// No description provided for @liveFactorReducedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'ASCE 7-22 2.3.1 Exception 1: only where Lo ≤ 100 psf, not for garages or public assembly'**
+  String get liveFactorReducedHelp;
+
+  /// No description provided for @loadCaseDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Load case deleted'**
+  String get loadCaseDeleted;
+
+  /// No description provided for @loadCaseId.
+  ///
+  /// In en, this message translates to:
+  /// **'Load case name (ID)'**
+  String get loadCaseId;
+
+  /// No description provided for @loadCaseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get loadCaseName;
+
+  /// No description provided for @loadCaseNameHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Sheeting and purlins, Collateral'**
+  String get loadCaseNameHelp;
+
+  /// No description provided for @loadCaseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Load case saved'**
+  String get loadCaseSaved;
+
+  /// No description provided for @loadCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Load cases'**
+  String get loadCases;
+
+  /// No description provided for @loadCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{members} member loads · {nodes} nodal loads'**
+  String loadCounts(int members, int nodes);
+
+  /// No description provided for @loadDiagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Loads of case {id}'**
+  String loadDiagram(String id);
+
+  /// No description provided for @loadType.
+  ///
+  /// In en, this message translates to:
+  /// **'Load type (ASCE 7-22 2.2)'**
+  String get loadType;
+
+  /// No description provided for @loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loads'**
+  String get loads;
+
+  /// No description provided for @loadsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Loads ({count})'**
+  String loadsCount(int count);
+
+  /// No description provided for @loadsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each generator creates one load case from your inputs and records the inputs and code equations used. Values marked NOT VALIDATED still need checking against the standard.'**
+  String get loadsIntro;
+
+  /// No description provided for @loadsNeedGeometry.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate the geometry first.'**
+  String get loadsNeedGeometry;
+
+  /// No description provided for @noCombinations.
+  ///
+  /// In en, this message translates to:
+  /// **'No combinations yet'**
+  String get noCombinations;
+
+  /// No description provided for @noLoadCases.
+  ///
+  /// In en, this message translates to:
+  /// **'No load cases yet'**
+  String get noLoadCases;
+
+  /// No description provided for @perHorizontalArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Per horizontal (plan) area'**
+  String get perHorizontalArea;
+
+  /// No description provided for @perHorizontalAreaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: per sloped roof area (dead loads). On: per plan area (live, rain).'**
+  String get perHorizontalAreaHelp;
+
+  /// No description provided for @periodEbf.
+  ///
+  /// In en, this message translates to:
+  /// **'Steel eccentrically or buckling-restrained braced frame'**
+  String get periodEbf;
+
+  /// No description provided for @periodMomentFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Steel moment-resisting frame'**
+  String get periodMomentFrame;
+
+  /// No description provided for @periodOther.
+  ///
+  /// In en, this message translates to:
+  /// **'All other systems (e.g. concentric bracing)'**
+  String get periodOther;
+
+  /// No description provided for @periodType.
+  ///
+  /// In en, this message translates to:
+  /// **'Structure type for Ta (Table 12.8-2)'**
+  String get periodType;
+
+  /// No description provided for @redundancyFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Redundancy factor ρ (Section 12.3.4)'**
+  String get redundancyFactor;
+
+  /// No description provided for @replaceLoadCaseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The existing loads of this case are replaced, and the combinations must be generated again.'**
+  String get replaceLoadCaseBody;
+
+  /// No description provided for @replaceLoadCaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace load case {id}?'**
+  String replaceLoadCaseTitle(String id);
+
+  /// No description provided for @responseFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Response modification coefficient R'**
+  String get responseFactor;
+
+  /// No description provided for @responseFactorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'From Table 12.2-1 for your seismic force-resisting system (e.g. 3.5 for steel ordinary moment frames; check the height limits)'**
+  String get responseFactorHelp;
+
+  /// No description provided for @riskCategoryUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Importance factor Ie from the project\'s risk category {cat} (Table 1.5-2)'**
+  String riskCategoryUsed(String cat);
+
+  /// No description provided for @roofLiveHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Lo = 20 psf (0.96 kPa), ordinary flat, pitched or curved roofs (Table 4.3-1), applied per plan area.'**
+  String get roofLiveHelp;
+
+  /// No description provided for @seismicHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter SDS, SD1, S1 and TL for the site from the ASCE Hazard Tool or your local code. The software never assumes them. The period uses Ta and Cu (no analysis yet).'**
+  String get seismicHelp;
+
+  /// No description provided for @seismicWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective seismic weight W'**
+  String get seismicWeight;
+
+  /// No description provided for @showOnModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on the model'**
+  String get showOnModel;
+
+  /// No description provided for @tributaryWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Tributary width'**
+  String get tributaryWidth;
+
+  /// No description provided for @tributaryWidthHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Single frame: the spacing to the neighbouring frames'**
+  String get tributaryWidthHelp;
+
+  /// No description provided for @typeDead.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead (D)'**
+  String get typeDead;
+
+  /// No description provided for @typeLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live (L)'**
+  String get typeLive;
+
+  /// No description provided for @typeRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain (R)'**
+  String get typeRain;
+
+  /// No description provided for @typeRoofLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof live (Lr)'**
+  String get typeRoofLive;
+
+  /// No description provided for @typeSeismic.
+  ///
+  /// In en, this message translates to:
+  /// **'Seismic (E)'**
+  String get typeSeismic;
+
+  /// No description provided for @typeSnow.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow (S)'**
+  String get typeSnow;
+
+  /// No description provided for @typeWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind (W)'**
+  String get typeWind;
+
+  /// No description provided for @windPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind (needs ASCE 7-22 check)'**
+  String get windPending;
 }
 
 class _AppLocalizationsDelegate

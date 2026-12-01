@@ -114,6 +114,16 @@ class StructuralModel {
     );
   }
 
+  List<LoadCaseView> get loadCases =>
+      (json['load_cases'] as List<dynamic>? ?? const [])
+          .map((e) => LoadCaseView(e as Map<String, dynamic>))
+          .toList();
+
+  List<CombinationView> get combinations =>
+      (json['combinations'] as List<dynamic>? ?? const [])
+          .map((e) => CombinationView(e as Map<String, dynamic>))
+          .toList();
+
   Map<String, dynamic>? sectionById(String? id) {
     for (final s in sections) {
       if (s['id'] == id) return s;
@@ -243,3 +253,42 @@ class TemplateResult {
 
 /// Template names accepted by POST /templates/{name}.
 const templateNames = <String>['frame-building', 'canopy', 'truss'];
+
+/// Load case as stored in the project (engine JSON), with typed getters.
+class LoadCaseView {
+  LoadCaseView(this.json);
+
+  final Map<String, dynamic> json;
+
+  String get id => json['id'] as String;
+  String get name => json['name'] as String? ?? '';
+  String get type => json['type'] as String;
+  String get status => json['status'] as String? ?? 'VALIDATED';
+  bool get validated => status == 'VALIDATED';
+  List<String> get notes =>
+      (json['notes'] as List<dynamic>? ?? const []).cast<String>();
+  List<Map<String, dynamic>> get memberLoads =>
+      (json['member_loads'] as List<dynamic>? ?? const [])
+          .cast<Map<String, dynamic>>();
+  List<Map<String, dynamic>> get nodalLoads =>
+      (json['nodal_loads'] as List<dynamic>? ?? const [])
+          .cast<Map<String, dynamic>>();
+  Map<String, dynamic>? get generatedBy =>
+      json['generated_by'] as Map<String, dynamic>?;
+}
+
+class CombinationView {
+  CombinationView(this.json);
+
+  final Map<String, dynamic> json;
+
+  String get id => json['id'] as String;
+  String get name => json['name'] as String? ?? '';
+  String get method => json['method'] as String;
+  String get clause => json['clause'] as String? ?? '';
+  bool get validated =>
+      (json['status'] as String? ?? 'VALIDATED') == 'VALIDATED';
+}
+
+/// ASCE 7-22 load types used by the engine (LoadType values).
+const loadTypes = <String>['D', 'L', 'Lr', 'S', 'R', 'W', 'E'];

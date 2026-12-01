@@ -120,6 +120,44 @@ void main() {
       expect(saved.document.model.sections, hasLength(1));
       final issues = await api.checkModel(saved.document.model.json);
       expect(issues, isEmpty);
+
+      // Phase 3: loads on the saved frame, then combinations, saved back
+      final dead = await api.generateLoadCase('area', {
+        'model': saved.document.model.json,
+        'case_id': 'D',
+        'type': 'D',
+        'q_kPa': 0.15,
+        'single_width': 6000,
+      });
+      var withLoads = upsertLoadCase(saved.document.model.json, dead);
+      final quake = await api.generateLoadCase('seismic-elf', {
+        'model': withLoads,
+        'case_id': 'EX',
+        'direction': 'X',
+        'sds': 0.5,
+        'sd1': 0.3,
+        's1': 0.2,
+        'tl': 8,
+        'r': 3.5,
+        'risk_category': 'II',
+        'period_type': 'steel_moment_frame',
+        'dead_cases': ['D'],
+      });
+      expect(quake['status'], 'NOT_VALIDATED');
+      withLoads = upsertLoadCase(withLoads, quake);
+      final combos = await api.loadCombinations({
+        'load_cases': withLoads['load_cases'],
+        'asd': false,
+        'sds': 0.5,
+      });
+      expect(combos.first['factors'], {'D': 1.4});
+      withLoads = setCombinations(withLoads, combos);
+      final again = await api.saveProject(
+        saved.document.withModel(withLoads),
+        expectedVersion: saved.version,
+      );
+      expect(again.document.model.loadCases, hasLength(2));
+      expect(again.document.model.combinations, hasLength(combos.length));
     });
 
     test(

@@ -303,5 +303,122 @@
   "viewHint2d": "Drag to pan · pinch or scroll to zoom · tap a member",
   "viewHint3d": "Drag to rotate · two fingers to pan · pinch or scroll to zoom · tap a member",
   "viewPlan": "Plan view (XY)",
-  "viewSide": "Side view (YZ)"
+  "viewSide": "Side view (YZ)",
+  "addAreaLoad": "Dead / live area load",
+  "addRoofLive": "Roof live load",
+  "addSeismic": "Seismic (ELF)",
+  "applyReduction": "Apply the reduction of Section 4.8 (R1, R2)",
+  "areaLoad": "Area load",
+  "areaLoadHelp": "Downward load on the roof, e.g. sheeting and purlins, or collateral",
+  "combinationsHelp": "Combinations follow ASCE 7-22 Sections 2.3 (LRFD) or 2.4 (ASD), for the project's design method. Snow combinations are not implemented yet.",
+  "combinationsSaved": "{count} combinations saved",
+  "@combinationsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "combinationsTitle": "Load combinations ({method})",
+  "@combinationsTitle": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "deleteLoadCaseBody": "Its loads are removed, and the load combinations must be generated again.",
+  "deleteLoadCaseTitle": "Delete load case {id}?",
+  "@deleteLoadCaseTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "generateCombinations": "Generate combinations",
+  "includeSelfWeight": "Include member self-weight",
+  "invalidCaseId": "Use 1-20 letters, digits or _ . + -",
+  "liveFactorReduced": "Use 0.5L in combinations 3, 4 and 6",
+  "liveFactorReducedHelp": "ASCE 7-22 2.3.1 Exception 1: only where Lo ≤ 100 psf, not for garages or public assembly",
+  "loadCaseDeleted": "Load case deleted",
+  "loadCaseId": "Load case name (ID)",
+  "loadCaseName": "Description",
+  "loadCaseNameHelp": "e.g. Sheeting and purlins, Collateral",
+  "loadCaseSaved": "Load case saved",
+  "loadCases": "Load cases",
+  "loadCounts": "{members} member loads · {nodes} nodal loads",
+  "@loadCounts": {
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "nodes": {
+        "type": "int"
+      }
+    }
+  },
+  "loadDiagram": "Loads of case {id}",
+  "@loadDiagram": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "loadType": "Load type (ASCE 7-22 2.2)",
+  "loads": "Loads",
+  "loadsCount": "Loads ({count})",
+  "@loadsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loadsIntro": "Each generator creates one load case from your inputs and records the inputs and code equations used. Values marked NOT VALIDATED still need checking against the standard.",
+  "loadsNeedGeometry": "Generate the geometry first.",
+  "noCombinations": "No combinations yet",
+  "noLoadCases": "No load cases yet",
+  "perHorizontalArea": "Per horizontal (plan) area",
+  "perHorizontalAreaHelp": "Off: per sloped roof area (dead loads). On: per plan area (live, rain).",
+  "periodEbf": "Steel eccentrically or buckling-restrained braced frame",
+  "periodMomentFrame": "Steel moment-resisting frame",
+  "periodOther": "All other systems (e.g. concentric bracing)",
+  "periodType": "Structure type for Ta (Table 12.8-2)",
+  "redundancyFactor": "Redundancy factor ρ (Section 12.3.4)",
+  "replaceLoadCaseBody": "The existing loads of this case are replaced, and the combinations must be generated again.",
+  "replaceLoadCaseTitle": "Replace load case {id}?",
+  "@replaceLoadCaseTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "responseFactor": "Response modification coefficient R",
+  "responseFactorHelp": "From Table 12.2-1 for your seismic force-resisting system (e.g. 3.5 for steel ordinary moment frames; check the height limits)",
+  "riskCategoryUsed": "Importance factor Ie from the project's risk category {cat} (Table 1.5-2)",
+  "@riskCategoryUsed": {
+    "placeholders": {
+      "cat": {
+        "type": "String"
+      }
+    }
+  },
+  "roofLiveHelp": "Lo = 20 psf (0.96 kPa), ordinary flat, pitched or curved roofs (Table 4.3-1), applied per plan area.",
+  "seismicHelp": "Enter SDS, SD1, S1 and TL for the site from the ASCE Hazard Tool or your local code. The software never assumes them. The period uses Ta and Cu (no analysis yet).",
+  "seismicWeight": "Effective seismic weight W",
+  "showOnModel": "Show on the model",
+  "tributaryWidth": "Tributary width",
+  "tributaryWidthHelp": "Single frame: the spacing to the neighbouring frames",
+  "typeDead": "Dead (D)",
+  "typeLive": "Live (L)",
+  "typeRain": "Rain (R)",
+  "typeRoofLive": "Roof live (Lr)",
+  "typeSeismic": "Seismic (E)",
+  "typeSnow": "Snow (S)",
+  "typeWind": "Wind (W)",
+  "windPending": "Wind (needs ASCE 7-22 check)"
 }

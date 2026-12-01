@@ -98,3 +98,39 @@ Map<String, dynamic> assignRole(
       : null;
   return (s, mat);
 }
+
+/// Adds [loadCase] or replaces the case with the same id. Stored
+/// combinations are cleared because they may no longer match the cases.
+Map<String, dynamic> upsertLoadCase(
+  Map<String, dynamic> model,
+  Map<String, dynamic> loadCase,
+) {
+  final out = _copy(model);
+  final cases =
+      (out['load_cases'] as List<dynamic>? ?? <dynamic>[])
+          .cast<Map<String, dynamic>>()
+          .where((c) => c['id'] != loadCase['id'])
+          .toList()
+        ..add(_copy(loadCase));
+  out['load_cases'] = cases;
+  out['combinations'] = <dynamic>[];
+  return out;
+}
+
+Map<String, dynamic> removeLoadCase(Map<String, dynamic> model, String id) {
+  final out = _copy(model);
+  out['load_cases'] = (out['load_cases'] as List<dynamic>? ?? <dynamic>[])
+      .where((c) => (c as Map)['id'] != id)
+      .toList();
+  out['combinations'] = <dynamic>[];
+  return out;
+}
+
+Map<String, dynamic> setCombinations(
+  Map<String, dynamic> model,
+  List<Map<String, dynamic>> combos,
+) {
+  final out = _copy(model);
+  out['combinations'] = jsonDecode(jsonEncode(combos));
+  return out;
+}

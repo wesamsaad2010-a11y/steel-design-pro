@@ -213,4 +213,25 @@ class ApiClient {
             .map((e) => ModelIssue.fromJson(e as Map<String, dynamic>))
             .toList();
       });
+
+  // ---------------------------------------------------------------- Phase 3
+
+  /// Runs a load generator: `area`, `roof-live` or `seismic-elf`.
+  Future<Map<String, dynamic>> generateLoadCase(
+    String generator,
+    Map<String, dynamic> body,
+  ) => _call(() async {
+    final r = await _dio.post<Map<String, dynamic>>(
+      '/loads/$generator',
+      data: body,
+    );
+    return r.data!;
+  });
+
+  Future<List<Map<String, dynamic>>> loadCombinations(
+    Map<String, dynamic> body,
+  ) => _call(() async {
+    final r = await _dio.post<List<dynamic>>('/loads/combinations', data: body);
+    return r.data!.cast<Map<String, dynamic>>();
+  });
 }
