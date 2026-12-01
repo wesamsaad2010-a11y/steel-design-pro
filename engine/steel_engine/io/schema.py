@@ -26,8 +26,9 @@ from steel_engine.core.codes import (
 )
 from steel_engine.core.units import UnitSystem
 from steel_engine.model.elements import Material, Member, Node, SectionDef, Support
+from steel_engine.model.loads import Combination, LoadCase
 
-CURRENT_SCHEMA_VERSION = "1.1.0"
+CURRENT_SCHEMA_VERSION = "1.2.0"
 
 
 def _utcnow() -> datetime:
@@ -118,7 +119,7 @@ class TemplateRecord(StrictModel):
 
 
 class ModelData(StrictModel):
-    """Structural model (schema 1.1.0). Units: mm, MPa, kg/m^3, degrees."""
+    """Structural model (schema 1.2.0). Units: mm, N, MPa, kg/m^3, degrees."""
 
     plane: Literal["3D", "XZ"] = "3D"
     template: TemplateRecord | None = None
@@ -127,27 +128,38 @@ class ModelData(StrictModel):
     nodes: list[Node] = Field(default_factory=list)
     members: list[Member] = Field(default_factory=list)
     supports: list[Support] = Field(default_factory=list)
-    # Load items are defined in Phase 3.
-    load_cases: list[dict[str, Any]] = Field(default_factory=list)
-    combinations: list[dict[str, Any]] = Field(default_factory=list)
+    load_cases: list[LoadCase] = Field(default_factory=list)
+    combinations: list[Combination] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _consistency(self) -> ModelData:
-        if self.load_cases or self.combinations:
-            raise ValueError(
-                "Schema 1.1.0 does not yet define load cases or combinations; they must be empty"
-            )
         groups: list[tuple[str, list[str]]] = [
             ("material", [m.id for m in self.materials]),
             ("section", [s.id for s in self.sections]),
             ("node", [str(n.id) for n in self.nodes]),
             ("member", [str(m.id) for m in self.members]),
             ("support node", [str(s.node) for s in self.supports]),
+            ("load case", [c.id for c in self.load_cases]),
+            ("combination", [c.id for c in self.combinations]),
         ]
         for label, ids in groups:
             dupes = sorted({i for i in ids if ids.count(i) > 1})
             if dupes:
                 raise ValueError(f"Duplicate {label} ids: {', '.join(dupes)}")
+        node_ids = {n.id for n in self.nodes}
+        member_ids = {m.id for m in self.members}
+        case_ids = {c.id for c in self.load_cases}
+        for case in self.load_cases:
+            bad_n = sorted({ld.node for ld in case.nodal_loads} - node_ids)
+            bad_m = sorted({ld.member for ld in case.member_loads} - member_ids)
+            if bad_n or bad_m:
+                raise ValueError(
+                    f"Load case {case.id} references missing nodes {bad_n} or members {bad_m}"
+                )
+        for combo in self.combinations:
+            unknown = sorted(set(combo.factors) - case_ids)
+            if unknown:
+                raise ValueError(f"Combination {combo.id} uses unknown load cases {unknown}")
         return self
 
 

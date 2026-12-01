@@ -651,4 +651,261 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewSide => 'Side view (YZ)';
+
+  @override
+  String get addAreaLoad => 'Dead / live area load';
+
+  @override
+  String get addRoofLive => 'Roof live load';
+
+  @override
+  String get addSeismic => 'Seismic (ELF)';
+
+  @override
+  String get applyReduction => 'Apply the reduction of Section 4.8 (R1, R2)';
+
+  @override
+  String get areaLoad => 'Area load';
+
+  @override
+  String get areaLoadHelp =>
+      'Downward load on the roof, e.g. sheeting and purlins, or collateral';
+
+  @override
+  String get combinationsHelp =>
+      'Combinations follow ASCE 7-22 Sections 2.3 (LRFD) or 2.4 (ASD), for the project\'s design method. Snow and rain loads are deferred.';
+
+  @override
+  String combinationsSaved(int count) {
+    return '$count combinations saved';
+  }
+
+  @override
+  String combinationsTitle(String method) {
+    return 'Load combinations ($method)';
+  }
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteLoadCaseBody =>
+      'Its loads are removed, and the load combinations must be generated again.';
+
+  @override
+  String deleteLoadCaseTitle(String id) {
+    return 'Delete load case $id?';
+  }
+
+  @override
+  String get generateCombinations => 'Generate combinations';
+
+  @override
+  String get includeSelfWeight => 'Include member self-weight';
+
+  @override
+  String get invalidCaseId => 'Use 1-20 letters, digits or _ . + -';
+
+  @override
+  String get liveFactorReduced => 'Use 0.5L in combinations 3a, 4a and 6';
+
+  @override
+  String get liveFactorReducedHelp =>
+      'ASCE 7-22 2.3.1 Exception 1: only where Lo ≤ 100 psf, not for garages or public assembly';
+
+  @override
+  String get loadCaseDeleted => 'Load case deleted';
+
+  @override
+  String get loadCaseId => 'Load case name (ID)';
+
+  @override
+  String get loadCaseName => 'Description';
+
+  @override
+  String get loadCaseNameHelp => 'e.g. Sheeting and purlins, Collateral';
+
+  @override
+  String get loadCaseSaved => 'Load case saved';
+
+  @override
+  String get loadCases => 'Load cases';
+
+  @override
+  String loadCounts(int members, int nodes) {
+    return '$members member loads · $nodes nodal loads';
+  }
+
+  @override
+  String loadDiagram(String id) {
+    return 'Loads of case $id';
+  }
+
+  @override
+  String get loadType => 'Load type (ASCE 7-22 2.2)';
+
+  @override
+  String get loads => 'Loads';
+
+  @override
+  String loadsCount(int count) {
+    return 'Loads ($count)';
+  }
+
+  @override
+  String get loadsIntro =>
+      'Each generator creates load cases from your inputs and records the inputs and code equations used. Values marked NOT VALIDATED still need checking against the standard. Tap the eye to draw a case on the model.';
+
+  @override
+  String get loadsNeedGeometry => 'Generate the geometry first.';
+
+  @override
+  String get noCombinations => 'No combinations yet';
+
+  @override
+  String get noLoadCases => 'No load cases yet';
+
+  @override
+  String get perHorizontalArea => 'Per horizontal (plan) area';
+
+  @override
+  String get perHorizontalAreaHelp =>
+      'Off: per sloped roof area (dead loads). On: per plan area (live, rain).';
+
+  @override
+  String get periodEbf =>
+      'Steel eccentrically or buckling-restrained braced frame';
+
+  @override
+  String get periodMomentFrame => 'Steel moment-resisting frame';
+
+  @override
+  String get periodOther => 'All other systems (e.g. concentric bracing)';
+
+  @override
+  String get periodType => 'Structure type for Ta (Table 12.8-2)';
+
+  @override
+  String get redundancyFactor => 'Redundancy factor ρ (Section 12.3.4)';
+
+  @override
+  String get replaceLoadCaseBody =>
+      'The existing loads of this case are replaced, and the combinations must be generated again.';
+
+  @override
+  String replaceLoadCaseTitle(String id) {
+    return 'Replace load case $id?';
+  }
+
+  @override
+  String get responseFactor => 'Response modification coefficient R';
+
+  @override
+  String get responseFactorHelp =>
+      'From Table 12.2-1 for your seismic force-resisting system (e.g. 3.5 for steel ordinary moment frames; check the height limits)';
+
+  @override
+  String riskCategoryUsed(String cat) {
+    return 'Importance factor Ie from the project\'s risk category $cat (Table 1.5-2)';
+  }
+
+  @override
+  String get roofLiveHelp =>
+      'Lo = 20 psf (0.96 kPa), ordinary flat, pitched or curved roofs (Table 4.3-1), applied per plan area.';
+
+  @override
+  String get seismicHelp =>
+      'Enter SDS, SD1, S1 and TL for the site from the ASCE Hazard Tool or your local code. The software never assumes them. The period uses Ta and Cu (no analysis yet).';
+
+  @override
+  String get seismicWeight => 'Effective seismic weight W';
+
+  @override
+  String get showOnModel => 'Show on the model';
+
+  @override
+  String get tributaryWidth => 'Tributary width';
+
+  @override
+  String get tributaryWidthHelp =>
+      'Single frame: the spacing to the neighbouring frames';
+
+  @override
+  String get typeDead => 'Dead (D)';
+
+  @override
+  String get typeLive => 'Live (L)';
+
+  @override
+  String get typeRain => 'Rain (R)';
+
+  @override
+  String get typeRoofLive => 'Roof live (Lr)';
+
+  @override
+  String get typeSeismic => 'Seismic (E)';
+
+  @override
+  String get typeSnow => 'Snow (S)';
+
+  @override
+  String get typeWind => 'Wind (W)';
+
+  @override
+  String get addWind => 'Wind (low-rise, Ch. 28)';
+
+  @override
+  String get windHelp =>
+      'ASCE 7-22 Chapter 28 envelope procedure for the frames: all basic load cases of Figure 28.3-1 with +GCpi and -GCpi. Enter V and the exposure from your site data (for example SBC 301 or the ASCE Hazard Tool); the app never assumes them.';
+
+  @override
+  String windSpeed(String unit) {
+    return 'Basic wind speed V ($unit)';
+  }
+
+  @override
+  String get exposure => 'Exposure category (Section 26.7)';
+
+  @override
+  String get enclosure => 'Enclosure classification (Section 26.12)';
+
+  @override
+  String get enclosed => 'Enclosed (GCpi ±0.18)';
+
+  @override
+  String get partiallyEnclosed => 'Partially enclosed (GCpi ±0.55)';
+
+  @override
+  String get partiallyOpen => 'Partially open (GCpi ±0.18)';
+
+  @override
+  String get kzt => 'Topographic factor Kzt (Section 26.8)';
+
+  @override
+  String get groundElevation =>
+      'Ground elevation above sea level (m), optional';
+
+  @override
+  String get groundElevationHelp => 'Empty means Ke = 1.0 (Section 26.9)';
+
+  @override
+  String get buildingLength => 'Building length';
+
+  @override
+  String get endFrame => 'End frame (next to the end wall)';
+
+  @override
+  String get includeMinimumWind => 'Add the minimum load of Section 28.3.6';
+
+  @override
+  String windCasesSaved(int count) {
+    return '$count wind load cases saved';
+  }
+
+  @override
+  String get replaceWindTitle => 'Replace the wind load cases?';
+
+  @override
+  String get replaceWindBody =>
+      'The existing wind load cases are replaced, and the load combinations must be generated again.';
 }

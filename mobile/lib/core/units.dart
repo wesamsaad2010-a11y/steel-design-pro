@@ -27,6 +27,32 @@ double toDisplayDim(double mm, String units) =>
 double fromDisplayDim(double value, String units) =>
     isUs(units) ? value * mmPerInch : value;
 
+/// Area load unit: kPa (SI) or psf (US). 1 psf = 0.047880259 kPa (exact
+/// from 1 lbf = 4.4482216152605 N and 1 ft = 0.3048 m).
+const kpaPerPsf = 4.4482216152605 / (0.3048 * 0.3048) / 1000;
+
+String pressureUnit(String units) => isUs(units) ? 'psf' : 'kPa';
+
+double toDisplayPressure(double kpa, String units) =>
+    isUs(units) ? kpa / kpaPerPsf : kpa;
+
+double fromDisplayPressure(double value, String units) =>
+    isUs(units) ? value * kpaPerPsf : value;
+
+/// Basic wind speed unit: m/s (SI) or mi/h (US); 1 mi/h = 0.44704 m/s exactly.
+const mpsPerMph = 0.44704;
+
+String speedUnit(String units) => isUs(units) ? 'mph' : 'm/s';
+
+double fromDisplaySpeed(double value, String units) =>
+    isUs(units) ? value * mpsPerMph : value;
+
+/// Force unit for results: kN (SI) or kip (US).
+String forceUnit(String units) => isUs(units) ? 'kip' : 'kN';
+
+double toDisplayForce(double newtons, String units) =>
+    newtons / (isUs(units) ? 4448.2216152605 : 1000.0);
+
 String stressUnit(String units) => isUs(units) ? 'ksi' : 'MPa';
 
 double toDisplayStress(double mpa, String units) =>

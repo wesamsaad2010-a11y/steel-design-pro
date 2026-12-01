@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/dashboard/dashboard_page.dart';
+import '../features/loads/loads_page.dart';
 import '../features/model/assign_page.dart';
 import '../features/model/geometry_wizard_page.dart';
 import '../features/model/model_page.dart';
@@ -37,6 +38,11 @@ GoRouter buildRouter() => GoRouter(
                       builder: (_, state) => GeometryWizardPage(
                         projectId: state.pathParameters['id']!,
                       ),
+                    ),
+                    GoRoute(
+                      path: 'loads',
+                      builder: (_, state) =>
+                          LoadsPage(projectId: state.pathParameters['id']!),
                     ),
                     GoRoute(
                       path: 'assign',

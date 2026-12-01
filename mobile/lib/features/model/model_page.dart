@@ -83,6 +83,13 @@ class _ModelPageState extends ConsumerState<ModelPage> {
                 ),
                 if (!model.isEmpty)
                   FilledButton.tonalIcon(
+                    key: const Key('btn-loads'),
+                    onPressed: () => context.go('$base/loads'),
+                    icon: const Icon(Icons.south),
+                    label: Text(t.loadsCount(model.loadCases.length)),
+                  ),
+                if (!model.isEmpty)
+                  FilledButton.tonalIcon(
                     key: const Key('btn-assign'),
                     onPressed: fromCache
                         ? null

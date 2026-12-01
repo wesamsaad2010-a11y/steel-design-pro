@@ -365,4 +365,110 @@ class FakeApiClient implements ApiClient {
           ),
     ];
   }
+
+  // ---------------------------------------------------------------- Phase 3
+
+  final List<(String, Map<String, dynamic>)> loadRequests = [];
+  Map<String, dynamic>? lastCombinationRequest;
+
+  @override
+  Future<Map<String, dynamic>> generateLoadCase(
+    String generator,
+    Map<String, dynamic> body,
+  ) async {
+    _check();
+    loadRequests.add((generator, body));
+    final members = (body['model']['members'] as List)
+        .cast<Map<String, dynamic>>();
+    final id = body['case_id'] as String;
+    return switch (generator) {
+      'seismic-elf' => {
+        'id': id,
+        'type': 'E',
+        'nodal_loads': [
+          {'node': 2, 'fx': 5000.0},
+          {'node': 4, 'fx': 5000.0},
+        ],
+        'member_loads': <dynamic>[],
+        'generated_by': {
+          'generator': 'seismic_elf',
+          'V_N': 10000.0,
+          'sds': body['sds'],
+        },
+        'status': 'NOT_VALIDATED',
+        'notes': ['Cs = 0.1 (Eq. 12.8-3)'],
+      },
+      _ => {
+        'id': id,
+        'name': body['name'] ?? '',
+        'type': generator == 'roof-live' ? 'Lr' : body['type'],
+        'nodal_loads': <dynamic>[],
+        'member_loads': [
+          for (final m in members)
+            if (m['role'] == 'rafter')
+              {
+                'member': m['id'],
+                'direction': 'GZ',
+                'w1': -1.0,
+                'projected': generator == 'roof-live',
+              },
+        ],
+        'status': generator == 'roof-live' ? 'NOT_VALIDATED' : 'VALIDATED',
+        'notes': <String>[],
+      },
+    };
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> generateLoadCases(
+    String generator,
+    Map<String, dynamic> body,
+  ) async {
+    _check();
+    loadRequests.add((generator, body));
+    final members = (body['model']['members'] as List)
+        .cast<Map<String, dynamic>>();
+    final prefix = body['case_prefix'] as String;
+    return [
+      for (var k = 1; k <= 2; k++)
+        {
+          'id': '$prefix$k',
+          'name': 'Wind LC1 ${k == 1 ? '+X' : '-X'}',
+          'type': 'W',
+          'nodal_loads': <dynamic>[],
+          'member_loads': [
+            for (final m in members)
+              if (m['role'] == 'column')
+                {'member': m['id'], 'direction': 'GX', 'w1': 1.0},
+          ],
+          'generated_by': {'generator': 'wind_low_rise', 'v_mps': body['v']},
+          'status': 'NOT_VALIDATED',
+          'notes': ['qh = 1.0 kPa'],
+        },
+    ];
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> loadCombinations(
+    Map<String, dynamic> body,
+  ) async {
+    _check();
+    lastCombinationRequest = body;
+    final cases = (body['load_cases'] as List).cast<Map<String, dynamic>>();
+    final dead = [
+      for (final c in cases)
+        if (c['type'] == 'D') c['id'] as String,
+    ];
+    return [
+      {
+        'id': 'L1',
+        'name': dead.map((d) => '1.4$d').join(' + '),
+        'method': 'LRFD',
+        'factors': {for (final d in dead) d: 1.4},
+        'clause': 'ASCE 7-22 2.3.1 (1a)',
+        'generated': true,
+        'status': 'NOT_VALIDATED',
+      },
+    ];
+  }
 }

@@ -132,6 +132,40 @@ void main() {
     });
   });
 
+  group('load cases', () {
+    test('upsert replaces by id, remove deletes, both clear combinations', () {
+      var model = applyTemplate({}, 'frame-building', {}, portal);
+      model = setCombinations(model, [
+        {'id': 'L1'},
+      ]);
+      model = upsertLoadCase(model, {'id': 'D', 'type': 'D'});
+      model = upsertLoadCase(model, {'id': 'Lr', 'type': 'Lr'});
+      model = upsertLoadCase(model, {'id': 'D', 'type': 'D', 'name': 'new'});
+      final m = StructuralModel(model);
+      expect(m.loadCases.map((c) => c.id), ['Lr', 'D']);
+      expect(m.loadCases.last.name, 'new');
+      expect(m.combinations, isEmpty);
+      model = setCombinations(model, [
+        {
+          'id': 'L1',
+          'method': 'LRFD',
+          'name': '1.4D',
+          'status': 'NOT_VALIDATED',
+        },
+      ]);
+      expect(StructuralModel(model).combinations.single.validated, isFalse);
+      model = removeLoadCase(model, 'Lr');
+      expect(StructuralModel(model).loadCases.map((c) => c.id), ['D']);
+      expect(StructuralModel(model).combinations, isEmpty);
+    });
+
+    test('pressure units', () {
+      expect(toDisplayPressure(0.9576052, 'US'), closeTo(20, 1e-5));
+      expect(fromDisplayPressure(1, 'SI'), 1);
+      expect(toDisplayForce(4448.2216152605, 'US'), closeTo(1, 1e-12));
+    });
+  });
+
   group('wizard parameters', () {
     test('lengths converted to mm, lists parsed, hidden fields left out', () {
       final p = buildTemplateParams('frame-building', {

@@ -53,6 +53,7 @@ class FittedView {
     if (pts.isEmpty) {
       _scale = 1;
       _origin = Offset(size.width / 2, size.height / 2);
+      _centre = Offset.zero;
       _points = const {};
       return;
     }
@@ -71,20 +72,23 @@ class FittedView {
       math.max(size.height - 2 * margin, 1) / h,
     );
     _scale = fit * view.zoom;
-    final centre = Offset((minX + maxX) / 2, (minY + maxY) / 2);
+    _centre = Offset((minX + maxX) / 2, (minY + maxY) / 2);
     _origin = Offset(size.width / 2, size.height / 2) + view.pan;
-    _points = {
-      for (final e in pts.entries)
-        e.key:
-            _origin +
-            Offset(e.value.dx - centre.dx, -(e.value.dy - centre.dy)) * _scale,
-    };
+    _points = {for (final e in pts.entries) e.key: _toScreen(e.value)};
   }
+
+  Offset _toScreen(Offset v) =>
+      _origin + Offset(v.dx - _centre.dx, -(v.dy - _centre.dy)) * _scale;
+
+  /// Any model point (mm) to screen pixels.
+  Offset project(double x, double y, double z) =>
+      _toScreen(view.rotate(x, y, z));
 
   final StructuralModel model;
   final ViewProjection view;
   late final double _scale;
   late final Offset _origin;
+  late final Offset _centre;
   late final Map<int, Offset> _points;
 
   Offset? node(int id) => _points[id];

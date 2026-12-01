@@ -109,7 +109,7 @@ def test_import_migrates_old_schema(client):
     del raw["settings"]
     r = client.post("/api/v1/projects/import", json=raw)
     assert r.status_code == 201, r.text
-    assert r.json()["migrations_applied"] == ["0.9.0 -> 1.0.0", "1.0.0 -> 1.1.0"]
+    assert r.json()["migrations_applied"] == ["0.9.0 -> 1.0.0", "1.0.0 -> 1.1.0", "1.1.0 -> 1.2.0"]
     assert r.json()["document"]["settings"]["units"] == "US"
 
 

@@ -31,12 +31,16 @@ class ModelView extends StatefulWidget {
     this.selected,
     this.onSelect,
     this.height = 360,
+    this.loadCase,
   });
 
   final StructuralModel model;
   final int? selected;
   final ValueChanged<ModelMember?>? onSelect;
   final double height;
+
+  /// Load case drawn as arrows on the model, if any.
+  final LoadCaseView? loadCase;
 
   @override
   State<ModelView> createState() => _ModelViewState();
@@ -128,6 +132,8 @@ class _ModelViewState extends State<ModelView> {
                           model: widget.model,
                           view: _view,
                           selected: widget.selected,
+                          loadCase: widget.loadCase,
+                          loadColor: scheme.tertiary,
                           background: scheme.surfaceContainerLowest,
                           nodeColor: scheme.onSurface,
                           highlight: scheme.error,
@@ -232,11 +238,15 @@ class ModelPainter extends CustomPainter {
     required this.background,
     required this.nodeColor,
     required this.highlight,
+    this.loadCase,
+    this.loadColor = const Color(0xFF6A1B9A),
   });
 
   final StructuralModel model;
   final ViewProjection view;
   final int? selected;
+  final LoadCaseView? loadCase;
+  final Color loadColor;
   final Color background;
   final Color nodeColor;
   final Color highlight;
@@ -287,6 +297,79 @@ class ModelPainter extends CustomPainter {
         canvas.drawPath(path, paint);
       }
     }
+    if (loadCase != null) _paintLoads(canvas, fit, loadCase!);
+  }
+
+  /// Arrows pointing in the load direction, ending at the loaded point.
+  /// Lengths are scaled to the largest load of the case (max 36 px).
+  void _paintLoads(Canvas canvas, FittedView fit, LoadCaseView lc) {
+    final nodes = {for (final n in model.nodes) n.id: n};
+    final members = {for (final m in model.members) m.id: m};
+    final paint = Paint()
+      ..color = loadColor
+      ..strokeWidth = 1.3;
+    const dirs = {
+      'GX': (1.0, 0.0, 0.0),
+      'GY': (0.0, 1.0, 0.0),
+      'GZ': (0.0, 0.0, 1.0),
+    };
+    final arrows = <(Offset, (double, double, double), double)>[];
+    // (screen point, model direction, signed magnitude)
+    for (final ml in lc.memberLoads) {
+      final m = members[ml['member']];
+      final d = dirs[ml['direction']];
+      if (m == null || d == null) continue;
+      final a = nodes[m.nodeI]!, b = nodes[m.nodeJ]!;
+      final point = ml['kind'] == 'point';
+      final w1 = ((point ? ml['p'] : ml['w1']) as num).toDouble();
+      final w2 = point ? w1 : ((ml['w2'] ?? ml['w1']) as num).toDouble();
+      final x1 = point
+          ? (ml['x'] as num).toDouble()
+          : (ml['x1'] as num? ?? 0).toDouble();
+      final x2 = point ? x1 : (ml['x2'] as num? ?? 1).toDouble();
+      final steps = point ? 1 : 5;
+      for (var k = 0; k < steps; k++) {
+        final f = steps == 1 ? 0.0 : k / (steps - 1);
+        final x = x1 + (x2 - x1) * f;
+        final pt = fit.project(
+          a.x + (b.x - a.x) * x,
+          a.y + (b.y - a.y) * x,
+          a.z + (b.z - a.z) * x,
+        );
+        arrows.add((pt, d, w1 + (w2 - w1) * f));
+      }
+    }
+    for (final nl in lc.nodalLoads) {
+      final n = nodes[nl['node']];
+      if (n == null) continue;
+      final pt = fit.project(n.x, n.y, n.z);
+      for (final (key, d) in [
+        ('fx', (1.0, 0.0, 0.0)),
+        ('fy', (0.0, 1.0, 0.0)),
+        ('fz', (0.0, 0.0, 1.0)),
+      ]) {
+        final v = (nl[key] as num? ?? 0).toDouble();
+        if (v != 0) arrows.add((pt, d, v));
+      }
+    }
+    final maxMag = arrows.fold(0.0, (m, a) => math.max(m, a.$3.abs()));
+    if (maxMag == 0) return;
+    for (final (pt, d, mag) in arrows) {
+      final o = fit.project(0, 0, 0);
+      final tip = fit.project(d.$1 * 1000, d.$2 * 1000, d.$3 * 1000) - o;
+      if (tip.distance < 1e-9) continue;
+      final unit = tip / tip.distance * mag.sign;
+      final len = 8 + 28 * mag.abs() / maxMag;
+      final tail = pt - unit * len;
+      canvas.drawLine(tail, pt, paint);
+      final side = Offset(-unit.dy, unit.dx);
+      final path = Path()
+        ..moveTo(pt.dx, pt.dy)
+        ..lineTo((pt - unit * 6 + side * 3).dx, (pt - unit * 6 + side * 3).dy)
+        ..lineTo((pt - unit * 6 - side * 3).dx, (pt - unit * 6 - side * 3).dy)
+        ..close();
+      canvas.drawPath(path, paint);
+    }
   }
 
   void _dashed(Canvas canvas, Offset a, Offset b, Paint paint) {
@@ -305,6 +388,7 @@ class ModelPainter extends CustomPainter {
       old.model != model ||
       old.view != view ||
       old.selected != selected ||
+      old.loadCase != loadCase ||
       old.background != background;
 }
 

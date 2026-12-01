@@ -48,3 +48,19 @@ def ksi_to_mpa(value: float) -> float:
 
 def mpa_to_ksi(value: float) -> float:
     return value / MPA_PER_KSI
+
+
+# Pressure: 1 psf = 1 lbf/ft^2; 1 kPa = 1 kN/m^2 = 1e-3 N/mm^2.
+KPA_PER_PSF = N_PER_LBF / (MM_PER_FOOT**2) * 1000.0  # N/mm^2 -> kPa
+
+
+def psf_to_kpa(value: float) -> float:
+    return value * KPA_PER_PSF
+
+
+def kpa_to_psf(value: float) -> float:
+    return value / KPA_PER_PSF
+
+
+def mph_to_mps(value: float) -> float:
+    return value * 0.44704  # exact: 1 mi = 1609.344 m

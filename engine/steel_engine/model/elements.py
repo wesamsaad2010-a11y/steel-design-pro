@@ -1,4 +1,4 @@
-"""Structural model items stored in the project file (schema 1.1.0).
+"""Structural model items stored in the project file (schema 1.1.0+).
 
 Internal units: millimetres (mm), newtons (N), megapascals (MPa), kg/m^3,
 degrees for angles. See docs/sign-conventions.md for axes.
