@@ -1,0 +1,329 @@
+{
+  "$defs": {
+    "BuildingType": {
+      "description": "Structure types in the product scope.",
+      "enum": [
+        "pemb",
+        "industrial_factory",
+        "warehouse",
+        "workshop",
+        "hangar",
+        "shed",
+        "portal_single_span",
+        "portal_multi_span",
+        "parking_shade",
+        "carport",
+        "entrance_canopy",
+        "pedestrian_shade",
+        "large_span_roof",
+        "cantilever_canopy",
+        "other"
+      ],
+      "title": "BuildingType",
+      "type": "string"
+    },
+    "CodeSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "loads": {
+          "$ref": "#/$defs/LoadCode",
+          "default": "ASCE 7-22"
+        },
+        "method": {
+          "$ref": "#/$defs/DesignMethod",
+          "default": "LRFD"
+        },
+        "steel": {
+          "$ref": "#/$defs/SteelCode",
+          "default": "AISC 360-22"
+        }
+      },
+      "title": "CodeSelection",
+      "type": "object"
+    },
+    "DesignMethod": {
+      "description": "AISC 360 design basis (AISC 360-22 Section B3.1 and B3.2).",
+      "enum": [
+        "LRFD",
+        "ASD"
+      ],
+      "title": "DesignMethod",
+      "type": "string"
+    },
+    "LoadCode": {
+      "enum": [
+        "ASCE 7-22"
+      ],
+      "title": "LoadCode",
+      "type": "string"
+    },
+    "ModelData": {
+      "additionalProperties": false,
+      "description": "Structural model collections. Item schemas arrive in Phase 2-3.",
+      "properties": {
+        "combinations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Combinations",
+          "type": "array"
+        },
+        "load_cases": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Load Cases",
+          "type": "array"
+        },
+        "materials": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Materials",
+          "type": "array"
+        },
+        "members": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "nodes": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Nodes",
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "supports": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Supports",
+          "type": "array"
+        }
+      },
+      "title": "ModelData",
+      "type": "object"
+    },
+    "OutputsData": {
+      "additionalProperties": false,
+      "properties": {
+        "drawings": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Drawings",
+          "type": "array"
+        },
+        "reports": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Reports",
+          "type": "array"
+        }
+      },
+      "title": "OutputsData",
+      "type": "object"
+    },
+    "ProjectInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "archived": {
+          "default": false,
+          "title": "Archived",
+          "type": "boolean"
+        },
+        "building_type": {
+          "$ref": "#/$defs/BuildingType",
+          "default": "pemb"
+        },
+        "client": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Client",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Description",
+          "type": "string"
+        },
+        "engineer": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Engineer",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "location": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Location",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "revision": {
+          "default": "A",
+          "maxLength": 10,
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "risk_category": {
+          "$ref": "#/$defs/RiskCategory",
+          "default": "II"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ProjectInfo",
+      "type": "object"
+    },
+    "ProjectSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis": {
+          "additionalProperties": true,
+          "title": "Analysis",
+          "type": "object"
+        },
+        "serviceability": {
+          "additionalProperties": true,
+          "title": "Serviceability",
+          "type": "object"
+        },
+        "units": {
+          "$ref": "#/$defs/UnitSystem",
+          "default": "SI"
+        }
+      },
+      "title": "ProjectSettings",
+      "type": "object"
+    },
+    "ResultsData": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Analysis",
+          "type": "array"
+        },
+        "design": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Design",
+          "type": "array"
+        }
+      },
+      "title": "ResultsData",
+      "type": "object"
+    },
+    "RiskCategory": {
+      "description": "ASCE/SEI 7-22 Table 1.5-1 risk categories.",
+      "enum": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "title": "RiskCategory",
+      "type": "string"
+    },
+    "SteelCode": {
+      "enum": [
+        "AISC 360-22"
+      ],
+      "title": "SteelCode",
+      "type": "string"
+    },
+    "UnitSystem": {
+      "enum": [
+        "SI",
+        "US"
+      ],
+      "title": "UnitSystem",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Root of a ``.sdp.json`` project document.",
+  "properties": {
+    "codes": {
+      "$ref": "#/$defs/CodeSelection"
+    },
+    "engine_version": {
+      "default": "",
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "model": {
+      "$ref": "#/$defs/ModelData"
+    },
+    "outputs": {
+      "$ref": "#/$defs/OutputsData"
+    },
+    "project": {
+      "$ref": "#/$defs/ProjectInfo"
+    },
+    "results": {
+      "$ref": "#/$defs/ResultsData"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "settings": {
+      "$ref": "#/$defs/ProjectSettings"
+    }
+  },
+  "required": [
+    "project"
+  ],
+  "title": "ProjectFile",
+  "type": "object"
+}

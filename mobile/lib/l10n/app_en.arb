@@ -1,0 +1,131 @@
+{
+  "@@locale": "en",
+  "appTitle": "Steel Design Pro",
+  "dashboard": "Dashboard",
+  "newProject": "New Project",
+  "openProject": "Open Project",
+  "recentProjects": "Recent Projects",
+  "structuralTemplates": "Structural Templates",
+  "sectionDatabase": "Section Database",
+  "loadCalculator": "Load Calculator",
+  "structuralAnalysis": "Structural Analysis",
+  "steelDesign": "Steel Design",
+  "connectionDesign": "Connection Design",
+  "drawings": "Drawings",
+  "reports": "Reports",
+  "settings": "Settings",
+  "serverOnline": "Engine online · v{version}",
+  "@serverOnline": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "serverOffline": "Engine offline",
+  "serverChecking": "Checking engine…",
+  "codesInUse": "Codes: {codes}",
+  "@codesInUse": {
+    "placeholders": {
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "notImplemented": "Not implemented yet",
+  "plannedForPhase": "Planned for Phase {phase}",
+  "@plannedForPhase": {
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
+  "notImplementedBody": "This module has no calculations yet. Nothing here produces engineering results until it is implemented and validated.",
+  "noProjects": "No projects yet",
+  "showArchived": "Show archived",
+  "projectName": "Project name",
+  "location": "Location",
+  "client": "Client",
+  "engineer": "Engineer",
+  "description": "Description",
+  "buildingType": "Building type",
+  "riskCategory": "Risk category (ASCE 7-22 Table 1.5-1)",
+  "designMethod": "Design method",
+  "unitSystem": "Unit system",
+  "unitsSI": "Metric (SI)",
+  "unitsUS": "Imperial (US)",
+  "designCodes": "Design codes",
+  "create": "Create",
+  "save": "Save",
+  "cancel": "Cancel",
+  "retry": "Retry",
+  "duplicate": "Duplicate",
+  "archive": "Archive",
+  "unarchive": "Restore",
+  "export": "Export",
+  "import": "Import",
+  "requiredField": "Required",
+  "tooLong": "Maximum {max} characters",
+  "@tooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "projectSaved": "Project saved",
+  "projectCreated": "Project created",
+  "projectImported": "Project imported",
+  "projectExported": "Project exported",
+  "projectDuplicated": "Project duplicated",
+  "projectArchived": "Project archived",
+  "projectRestored": "Project restored",
+  "migrated": "Upgraded from an older file format: {steps}",
+  "@migrated": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "conflict": "This project was changed elsewhere. Reload it before saving.",
+  "offlineCached": "Engine offline. Showing the last copy saved on this device.",
+  "errorPrefix": "Error: {message}",
+  "@errorPrefix": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "workflow": "Workflow",
+  "archived": "Archived",
+  "revision": "Revision",
+  "updated": "Updated",
+  "theme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "serverUrl": "Engine server URL",
+  "serverUrlHelp": "Android emulator: http://10.0.2.2:8000 · same PC: http://localhost:8000",
+  "defaultUnits": "Default units for new projects",
+  "about": "About",
+  "disclaimer": "Steel Design Pro is an engineering aid. Results must be reviewed by a qualified engineer. Reports are not sealed or approved by a licensed engineer.",
+  "step1": "Create project",
+  "step2": "Select structural system",
+  "step3": "Define geometry",
+  "step4": "Materials and sections",
+  "step5": "Supports and connections",
+  "step6": "Define loads",
+  "step7": "Load combinations",
+  "step8": "Run analysis",
+  "step9": "Review analysis results",
+  "step10": "Steel design",
+  "step11": "Connection design",
+  "step12": "Generate drawings",
+  "step13": "PDF report",
+  "done": "Done",
+  "edit": "Edit"
+}
