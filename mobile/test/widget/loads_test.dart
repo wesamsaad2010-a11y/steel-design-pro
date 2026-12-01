@@ -40,7 +40,6 @@ void main() {
   ) async {
     final (api, id) = await _projectWithFrame(tester);
     expect(find.text('No load cases yet'), findsOneWidget);
-    expect(find.text('Wind (needs ASCE 7-22 check)'), findsOneWidget);
 
     // Dead load 0.15 kPa on a single frame needs the tributary width (m)
     await _tap(tester, 'add-area');
@@ -100,5 +99,35 @@ void main() {
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(api.store[id]!.document.model.loadCases, hasLength(1));
+  });
+
+  testWidgets('wind cases from Chapter 28 replace the previous set', (
+    tester,
+  ) async {
+    final (api, id) = await _projectWithFrame(tester);
+    for (var i = 0; i < 2; i++) {
+      await _tap(tester, 'add-wind');
+      for (final (k, v) in [
+        ('v', '45'),
+        ('single_width', '6'),
+        ('building_length', '36'),
+      ]) {
+        await tester.enterText(find.byKey(Key('load-$k')), v);
+      }
+      await _tap(tester, 'btn-load-ok');
+    }
+    final (gen, body) = api.loadRequests.last;
+    expect(gen, 'wind/low-rise');
+    expect(body['v'], 45);
+    expect(body['exposure'], 'C');
+    expect(body['enclosure'], 'enclosed');
+    expect(body['building_length'], 36000);
+    expect(body['kzt'], 1);
+    expect(body.containsKey('ground_elevation_m'), isFalse);
+    expect(find.text('Replace the wind load cases?'), findsOneWidget);
+    await _tap(tester, 'btn-confirm');
+    final cases = api.store[id]!.document.model.loadCases;
+    expect(cases.map((c) => c.id), ['W1', 'W2']);
+    expect(find.byKey(const Key('case-W1')), findsOneWidget);
   });
 }

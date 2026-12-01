@@ -117,6 +117,25 @@ Map<String, dynamic> upsertLoadCase(
   return out;
 }
 
+/// Replaces every case for which [replaced] is true, and any case with the
+/// same id as a new one, by [loadCases]. Combinations are cleared.
+Map<String, dynamic> replaceLoadCases(
+  Map<String, dynamic> model,
+  List<Map<String, dynamic>> loadCases,
+  bool Function(Map<String, dynamic> loadCase) replaced,
+) {
+  final out = _copy(model);
+  final ids = {for (final c in loadCases) c['id']};
+  out['load_cases'] = [
+    ...(out['load_cases'] as List<dynamic>? ?? <dynamic>[])
+        .cast<Map<String, dynamic>>()
+        .where((c) => !replaced(c) && !ids.contains(c['id'])),
+    for (final c in loadCases) _copy(c),
+  ];
+  out['combinations'] = <dynamic>[];
+  return out;
+}
+
 Map<String, dynamic> removeLoadCase(Map<String, dynamic> model, String id) {
   final out = _copy(model);
   out['load_cases'] = (out['load_cases'] as List<dynamic>? ?? <dynamic>[])

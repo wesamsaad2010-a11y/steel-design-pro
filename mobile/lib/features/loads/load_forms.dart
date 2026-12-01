@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 enum LoadGenerator {
   area(Icons.layers_outlined),
   roofLive(Icons.groups_outlined),
+  wind(Icons.air),
   seismic(Icons.vibration);
 
   const LoadGenerator(this.icon);
@@ -16,8 +17,12 @@ enum LoadGenerator {
   String label(AppLocalizations t) => switch (this) {
     area => t.addAreaLoad,
     roofLive => t.addRoofLive,
+    wind => t.addWind,
     seismic => t.addSeismic,
   };
+
+  /// Generators that return several load cases at once.
+  bool get many => this == wind;
 }
 
 class LoadRequest {
@@ -64,6 +69,7 @@ class _LoadFormDialogState extends State<_LoadFormDialog> {
   late String _caseId = switch (widget.generator) {
     LoadGenerator.area => 'D',
     LoadGenerator.roofLive => 'Lr',
+    LoadGenerator.wind => 'W',
     LoadGenerator.seismic => 'EX',
   };
   String _type = 'D';
@@ -72,6 +78,10 @@ class _LoadFormDialogState extends State<_LoadFormDialog> {
   bool _selfWeight = true;
   String _direction = 'X';
   String _periodType = 'steel_moment_frame';
+  String _exposure = 'C';
+  String _enclosure = 'enclosed';
+  bool _endFrame = false;
+  bool _minimumWind = true;
   late final Set<String> _deadCases = {
     for (final c in widget.doc.model.loadCases)
       if (c.type == 'D') c.id,
@@ -140,6 +150,22 @@ class _LoadFormDialogState extends State<_LoadFormDialog> {
         'reduce': _reduce,
         'single_width': ?width(),
       }),
+      LoadGenerator.wind => LoadRequest('wind/low-rise', {
+        'case_prefix': _caseId,
+        'v': fromDisplaySpeed(_v['v']! as double, _units),
+        'exposure': _exposure,
+        'enclosure': _enclosure,
+        'kzt': _v['kzt'],
+        'ground_elevation_m': ?_v['elevation'],
+        'single_width': ?width(),
+        if (_single)
+          'building_length': fromDisplayLength(
+            _v['building_length']! as double,
+            _units,
+          ),
+        if (_single) 'end_frame': _endFrame,
+        'include_minimum': _minimumWind,
+      }),
       LoadGenerator.seismic => LoadRequest('seismic-elf', {
         'case_id': _caseId,
         'direction': _direction,
@@ -172,7 +198,11 @@ class _LoadFormDialogState extends State<_LoadFormDialog> {
           controller: _caseCtl,
           decoration: InputDecoration(labelText: t.loadCaseId),
           validator: (s) =>
-              RegExp(r'^[A-Za-z0-9_.+-]{1,20}$').hasMatch(s?.trim() ?? '')
+              RegExp(
+                widget.generator.many
+                    ? r'^[A-Za-z]{1,6}$'
+                    : r'^[A-Za-z0-9_.+-]{1,20}$',
+              ).hasMatch(s?.trim() ?? '')
               ? null
               : t.invalidCaseId,
           onSaved: (s) => _caseId = s!.trim(),
@@ -202,7 +232,6 @@ class _LoadFormDialogState extends State<_LoadFormDialog> {
                   ('D', t.typeDead),
                   ('L', t.typeLive),
                   ('Lr', t.typeRoofLive),
-                  ('R', t.typeRain),
                 ])
                   DropdownMenuItem(value: k, child: Text(label)),
               ],
@@ -234,6 +263,95 @@ class _LoadFormDialogState extends State<_LoadFormDialog> {
             onChanged: (v) => setState(() => _reduce = v),
           ),
           if (_single) _widthField(t),
+        ],
+        LoadGenerator.wind => [
+          Text(t.windHelp, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 8),
+          _num('v', t.windSpeed(speedUnit(_units))),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: DropdownButtonFormField<String>(
+              key: const Key('load-exposure'),
+              initialValue: _exposure,
+              decoration: InputDecoration(labelText: t.exposure),
+              items: [
+                for (final e in const ['B', 'C', 'D'])
+                  DropdownMenuItem(value: e, child: Text(e)),
+              ],
+              onChanged: (v) => setState(() => _exposure = v!),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: DropdownButtonFormField<String>(
+              key: const Key('load-enclosure'),
+              initialValue: _enclosure,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: t.enclosure),
+              items: [
+                DropdownMenuItem(value: 'enclosed', child: Text(t.enclosed)),
+                DropdownMenuItem(
+                  value: 'partially_enclosed',
+                  child: Text(t.partiallyEnclosed),
+                ),
+                DropdownMenuItem(
+                  value: 'partially_open',
+                  child: Text(t.partiallyOpen),
+                ),
+              ],
+              onChanged: (v) => setState(() => _enclosure = v!),
+            ),
+          ),
+          _num('kzt', t.kzt, initial: 1),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: TextFormField(
+              key: const Key('load-elevation'),
+              decoration: InputDecoration(
+                labelText: t.groundElevation,
+                helperText: t.groundElevationHelp,
+              ),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+                signed: true,
+              ),
+              validator: (s) =>
+                  (s == null ||
+                      s.trim().isEmpty ||
+                      double.tryParse(s.trim()) != null)
+                  ? null
+                  : t.invalidNumber,
+              onSaved: (s) {
+                final v = double.tryParse(s?.trim() ?? '');
+                if (v == null) {
+                  _v.remove('elevation');
+                } else {
+                  _v['elevation'] = v;
+                }
+              },
+            ),
+          ),
+          if (_single) ...[
+            _widthField(t),
+            _num(
+              'building_length',
+              '${t.buildingLength} (${lengthUnit(_units)})',
+            ),
+            SwitchListTile(
+              key: const Key('load-end-frame'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(t.endFrame),
+              value: _endFrame,
+              onChanged: (v) => setState(() => _endFrame = v),
+            ),
+          ],
+          SwitchListTile(
+            key: const Key('load-min-wind'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(t.includeMinimumWind),
+            value: _minimumWind,
+            onChanged: (v) => setState(() => _minimumWind = v),
+          ),
         ],
         LoadGenerator.seismic => [
           Text(t.seismicHelp, style: Theme.of(context).textTheme.bodySmall),

@@ -13,8 +13,9 @@ frames, canopies, trusses) to **AISC 360-22** and **ASCE/SEI 7-22**.
 | Mobile app | `mobile/` | Flutter 3.50 (Android, iOS; web and Windows for development) |
 | Project file schema | `schema/project.schema.json` | JSON Schema of `.sdp.json` files |
 
-Current status: **Phase 1 – Project foundation**. See
-[docs/phases/phase-1-report.md](docs/phases/phase-1-report.md). Modules that are
+Current status: **Phase 3 – Loads (ASCE 7-22)**. See
+[docs/phases/phase-3-report.md](docs/phases/phase-3-report.md) (earlier:
+[Phase 1](docs/phases/phase-1-report.md), [Phase 2](docs/phases/phase-2-report.md)). Modules that are
 not implemented are shown as such in the app and in `GET /api/v1/health`.
 
 ## Run on Windows

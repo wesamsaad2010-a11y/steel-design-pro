@@ -228,6 +228,15 @@ class ApiClient {
     return r.data!;
   });
 
+  /// Generators that return several load cases (e.g. wind/low-rise).
+  Future<List<Map<String, dynamic>>> generateLoadCases(
+    String generator,
+    Map<String, dynamic> body,
+  ) => _call(() async {
+    final r = await _dio.post<List<dynamic>>('/loads/$generator', data: body);
+    return r.data!.cast<Map<String, dynamic>>();
+  });
+
   Future<List<Map<String, dynamic>>> loadCombinations(
     Map<String, dynamic> body,
   ) => _call(() async {

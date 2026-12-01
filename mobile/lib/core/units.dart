@@ -39,6 +39,14 @@ double toDisplayPressure(double kpa, String units) =>
 double fromDisplayPressure(double value, String units) =>
     isUs(units) ? value * kpaPerPsf : value;
 
+/// Basic wind speed unit: m/s (SI) or mi/h (US); 1 mi/h = 0.44704 m/s exactly.
+const mpsPerMph = 0.44704;
+
+String speedUnit(String units) => isUs(units) ? 'mph' : 'm/s';
+
+double fromDisplaySpeed(double value, String units) =>
+    isUs(units) ? value * mpsPerMph : value;
+
 /// Force unit for results: kN (SI) or kip (US).
 String forceUnit(String units) => isUs(units) ? 'kip' : 'kN';
 

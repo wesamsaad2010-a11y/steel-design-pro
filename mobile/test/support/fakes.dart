@@ -420,6 +420,35 @@ class FakeApiClient implements ApiClient {
   }
 
   @override
+  Future<List<Map<String, dynamic>>> generateLoadCases(
+    String generator,
+    Map<String, dynamic> body,
+  ) async {
+    _check();
+    loadRequests.add((generator, body));
+    final members = (body['model']['members'] as List)
+        .cast<Map<String, dynamic>>();
+    final prefix = body['case_prefix'] as String;
+    return [
+      for (var k = 1; k <= 2; k++)
+        {
+          'id': '$prefix$k',
+          'name': 'Wind LC1 ${k == 1 ? '+X' : '-X'}',
+          'type': 'W',
+          'nodal_loads': <dynamic>[],
+          'member_loads': [
+            for (final m in members)
+              if (m['role'] == 'column')
+                {'member': m['id'], 'direction': 'GX', 'w1': 1.0},
+          ],
+          'generated_by': {'generator': 'wind_low_rise', 'v_mps': body['v']},
+          'status': 'NOT_VALIDATED',
+          'notes': ['qh = 1.0 kPa'],
+        },
+    ];
+  }
+
+  @override
   Future<List<Map<String, dynamic>>> loadCombinations(
     Map<String, dynamic> body,
   ) async {
@@ -436,7 +465,7 @@ class FakeApiClient implements ApiClient {
         'name': dead.map((d) => '1.4$d').join(' + '),
         'method': 'LRFD',
         'factors': {for (final d in dead) d: 1.4},
-        'clause': 'ASCE 7-22 2.3.1(1)',
+        'clause': 'ASCE 7-22 2.3.1 (1a)',
         'generated': true,
         'status': 'NOT_VALIDATED',
       },

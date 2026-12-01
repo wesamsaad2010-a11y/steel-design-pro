@@ -97,6 +97,7 @@ class _LoadsViewState extends ConsumerState<_LoadsView> {
     final t = AppLocalizations.of(context);
     final request = await showLoadForm(context, generator, _doc);
     if (request == null || !mounted) return;
+    if (generator.many) return _addMany(request);
     setState(() => _busy = true);
     try {
       final body = {'model': _doc.model.json, ...request.body};
@@ -116,6 +117,48 @@ class _LoadsViewState extends ConsumerState<_LoadsView> {
       }
       await _save(upsertLoadCase(_doc.model.json, loadCase), t.loadCaseSaved);
       ref.read(_shownProvider.notifier).set(loadCase['id'] as String);
+    } on ApiException catch (e) {
+      if (mounted) showMessage(context, t.errorPrefix(e.message), error: true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  static bool _isWind(Map<String, dynamic> c) => const {
+    'wind_low_rise',
+    'wind_minimum',
+  }.contains((c['generated_by'] as Map?)?['generator']);
+
+  Future<void> _addMany(LoadRequest request) async {
+    final t = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    try {
+      final body = {'model': _doc.model.json, ...request.body};
+      final cases = await ref
+          .read(apiClientProvider)
+          .generateLoadCases(request.endpoint, body);
+      final model = _doc.model.json;
+      final ids = {for (final c in cases) c['id']};
+      final existing = (model['load_cases'] as List<dynamic>? ?? [])
+          .cast<Map<String, dynamic>>()
+          .any((c) => _isWind(c) || ids.contains(c['id']));
+      if (mounted) setState(() => _busy = false);
+      if (existing && mounted) {
+        final ok = await confirm(
+          context,
+          t.replaceWindTitle,
+          t.replaceWindBody,
+          t.replace,
+        );
+        if (!ok) return;
+      }
+      await _save(
+        replaceLoadCases(model, cases, _isWind),
+        t.windCasesSaved(cases.length),
+      );
+      if (cases.isNotEmpty) {
+        ref.read(_shownProvider.notifier).set(cases.first['id'] as String);
+      }
     } on ApiException catch (e) {
       if (mounted) showMessage(context, t.errorPrefix(e.message), error: true);
     } finally {
@@ -212,15 +255,17 @@ class _LoadsViewState extends ConsumerState<_LoadsView> {
                       icon: Icon(g.icon),
                       label: Text(g.label(t)),
                     ),
-                  OutlinedButton.icon(
-                    key: const Key('add-wind'),
-                    onPressed: null,
-                    icon: const Icon(Icons.air),
-                    label: Text(t.windPending),
-                  ),
                 ],
               ),
               if (_busy) const LinearProgressIndicator(),
+              if (shown != null && !model.isEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  t.loadDiagram(shown.id),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                ModelView(model: model, loadCase: shown, height: 340),
+              ],
               const SizedBox(height: 16),
               Text(t.loadCases, style: Theme.of(context).textTheme.titleMedium),
               if (cases.isEmpty) ListTile(title: Text(t.noLoadCases)),
@@ -275,14 +320,6 @@ class _LoadsViewState extends ConsumerState<_LoadsView> {
                     ],
                   ),
                 ),
-              if (shown != null && !model.isEmpty) ...[
-                const SizedBox(height: 8),
-                Text(
-                  t.loadDiagram(shown.id),
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                ModelView(model: model, loadCase: shown, height: 340),
-              ],
               const SizedBox(height: 16),
               Row(
                 children: [

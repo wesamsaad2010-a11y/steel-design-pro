@@ -673,7 +673,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get combinationsHelp =>
-      'Combinations follow ASCE 7-22 Sections 2.3 (LRFD) or 2.4 (ASD), for the project\'s design method. Snow combinations are not implemented yet.';
+      'Combinations follow ASCE 7-22 Sections 2.3 (LRFD) or 2.4 (ASD), for the project\'s design method. Snow and rain loads are deferred.';
 
   @override
   String combinationsSaved(int count) {
@@ -707,7 +707,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidCaseId => 'Use 1-20 letters, digits or _ . + -';
 
   @override
-  String get liveFactorReduced => 'Use 0.5L in combinations 3, 4 and 6';
+  String get liveFactorReduced => 'Use 0.5L in combinations 3a, 4a and 6';
 
   @override
   String get liveFactorReducedHelp =>
@@ -754,7 +754,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadsIntro =>
-      'Each generator creates one load case from your inputs and records the inputs and code equations used. Values marked NOT VALIDATED still need checking against the standard.';
+      'Each generator creates load cases from your inputs and records the inputs and code equations used. Values marked NOT VALIDATED still need checking against the standard. Tap the eye to draw a case on the model.';
 
   @override
   String get loadsNeedGeometry => 'Generate the geometry first.';
@@ -852,5 +852,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typeWind => 'Wind (W)';
 
   @override
-  String get windPending => 'Wind (needs ASCE 7-22 check)';
+  String get addWind => 'Wind (low-rise, Ch. 28)';
+
+  @override
+  String get windHelp =>
+      'ASCE 7-22 Chapter 28 envelope procedure for the frames: all basic load cases of Figure 28.3-1 with +GCpi and -GCpi. Enter V and the exposure from your site data (for example SBC 301 or the ASCE Hazard Tool); the app never assumes them.';
+
+  @override
+  String windSpeed(String unit) {
+    return 'Basic wind speed V ($unit)';
+  }
+
+  @override
+  String get exposure => 'Exposure category (Section 26.7)';
+
+  @override
+  String get enclosure => 'Enclosure classification (Section 26.12)';
+
+  @override
+  String get enclosed => 'Enclosed (GCpi ±0.18)';
+
+  @override
+  String get partiallyEnclosed => 'Partially enclosed (GCpi ±0.55)';
+
+  @override
+  String get partiallyOpen => 'Partially open (GCpi ±0.18)';
+
+  @override
+  String get kzt => 'Topographic factor Kzt (Section 26.8)';
+
+  @override
+  String get groundElevation =>
+      'Ground elevation above sea level (m), optional';
+
+  @override
+  String get groundElevationHelp => 'Empty means Ke = 1.0 (Section 26.9)';
+
+  @override
+  String get buildingLength => 'Building length';
+
+  @override
+  String get endFrame => 'End frame (next to the end wall)';
+
+  @override
+  String get includeMinimumWind => 'Add the minimum load of Section 28.3.6';
+
+  @override
+  String windCasesSaved(int count) {
+    return '$count wind load cases saved';
+  }
+
+  @override
+  String get replaceWindTitle => 'Replace the wind load cases?';
+
+  @override
+  String get replaceWindBody =>
+      'The existing wind load cases are replaced, and the load combinations must be generated again.';
 }

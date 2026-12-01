@@ -310,7 +310,7 @@
   "applyReduction": "Apply the reduction of Section 4.8 (R1, R2)",
   "areaLoad": "Area load",
   "areaLoadHelp": "Downward load on the roof, e.g. sheeting and purlins, or collateral",
-  "combinationsHelp": "Combinations follow ASCE 7-22 Sections 2.3 (LRFD) or 2.4 (ASD), for the project's design method. Snow combinations are not implemented yet.",
+  "combinationsHelp": "Combinations follow ASCE 7-22 Sections 2.3 (LRFD) or 2.4 (ASD), for the project's design method. Snow and rain loads are deferred.",
   "combinationsSaved": "{count} combinations saved",
   "@combinationsSaved": {
     "placeholders": {
@@ -340,7 +340,7 @@
   "generateCombinations": "Generate combinations",
   "includeSelfWeight": "Include member self-weight",
   "invalidCaseId": "Use 1-20 letters, digits or _ . + -",
-  "liveFactorReduced": "Use 0.5L in combinations 3, 4 and 6",
+  "liveFactorReduced": "Use 0.5L in combinations 3a, 4a and 6",
   "liveFactorReducedHelp": "ASCE 7-22 2.3.1 Exception 1: only where Lo ≤ 100 psf, not for garages or public assembly",
   "loadCaseDeleted": "Load case deleted",
   "loadCaseId": "Load case name (ID)",
@@ -377,7 +377,7 @@
       }
     }
   },
-  "loadsIntro": "Each generator creates one load case from your inputs and records the inputs and code equations used. Values marked NOT VALIDATED still need checking against the standard.",
+  "loadsIntro": "Each generator creates load cases from your inputs and records the inputs and code equations used. Values marked NOT VALIDATED still need checking against the standard. Tap the eye to draw a case on the model.",
   "loadsNeedGeometry": "Generate the geometry first.",
   "noCombinations": "No combinations yet",
   "noLoadCases": "No load cases yet",
@@ -420,5 +420,35 @@
   "typeSeismic": "Seismic (E)",
   "typeSnow": "Snow (S)",
   "typeWind": "Wind (W)",
-  "windPending": "Wind (needs ASCE 7-22 check)"
+  "addWind": "Wind (low-rise, Ch. 28)",
+  "windHelp": "ASCE 7-22 Chapter 28 envelope procedure for the frames: all basic load cases of Figure 28.3-1 with +GCpi and -GCpi. Enter V and the exposure from your site data (for example SBC 301 or the ASCE Hazard Tool); the app never assumes them.",
+  "windSpeed": "Basic wind speed V ({unit})",
+  "@windSpeed": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "exposure": "Exposure category (Section 26.7)",
+  "enclosure": "Enclosure classification (Section 26.12)",
+  "enclosed": "Enclosed (GCpi ±0.18)",
+  "partiallyEnclosed": "Partially enclosed (GCpi ±0.55)",
+  "partiallyOpen": "Partially open (GCpi ±0.18)",
+  "kzt": "Topographic factor Kzt (Section 26.8)",
+  "groundElevation": "Ground elevation above sea level (m), optional",
+  "groundElevationHelp": "Empty means Ke = 1.0 (Section 26.9)",
+  "buildingLength": "Building length",
+  "endFrame": "End frame (next to the end wall)",
+  "includeMinimumWind": "Add the minimum load of Section 28.3.6",
+  "windCasesSaved": "{count} wind load cases saved",
+  "@windCasesSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceWindTitle": "Replace the wind load cases?",
+  "replaceWindBody": "The existing wind load cases are replaced, and the load combinations must be generated again."
 }

@@ -143,8 +143,19 @@ void main() {
         'period_type': 'steel_moment_frame',
         'dead_cases': ['D'],
       });
-      expect(quake['status'], 'NOT_VALIDATED');
+      expect(quake['status'], 'VALIDATED');
       withLoads = upsertLoadCase(withLoads, quake);
+      final wind = await api.generateLoadCases('wind/low-rise', {
+        'model': withLoads,
+        'v': 45.0,
+        'exposure': 'C',
+        'enclosure': 'enclosed',
+        'single_width': 6000,
+        'building_length': 36000,
+        'case_prefix': 'W',
+      });
+      expect(wind, hasLength(18));
+      withLoads = replaceLoadCases(withLoads, wind, (_) => false);
       final combos = await api.loadCombinations({
         'load_cases': withLoads['load_cases'],
         'asd': false,
@@ -156,7 +167,7 @@ void main() {
         saved.document.withModel(withLoads),
         expectedVersion: saved.version,
       );
-      expect(again.document.model.loadCases, hasLength(2));
+      expect(again.document.model.loadCases, hasLength(20));
       expect(again.document.model.combinations, hasLength(combos.length));
     });
 

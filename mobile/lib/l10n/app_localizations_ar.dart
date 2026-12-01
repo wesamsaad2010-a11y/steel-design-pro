@@ -670,7 +670,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get combinationsHelp =>
-      'التركيبات حسب ASCE 7-22 البند 2.3 (LRFD) أو 2.4 (ASD) حسب طريقة التصميم في المشروع. تركيبات الثلج غير منفذة بعد.';
+      'التركيبات حسب ASCE 7-22 البند 2.3 (LRFD) أو 2.4 (ASD) حسب طريقة التصميم في المشروع. أحمال الثلج والمطر مؤجلة.';
 
   @override
   String combinationsSaved(int count) {
@@ -704,7 +704,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidCaseId => 'استخدم من 1 إلى 20 حرفًا أو رقمًا أو _ . + -';
 
   @override
-  String get liveFactorReduced => 'استخدام 0.5L في التركيبات 3 و4 و6';
+  String get liveFactorReduced => 'استخدام 0.5L في التركيبات 3a و4a و6';
 
   @override
   String get liveFactorReducedHelp =>
@@ -751,7 +751,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loadsIntro =>
-      'كل أداة تنشئ حالة تحميل واحدة من مدخلاتك وتسجل المدخلات ومعادلات الكود المستخدمة. القيم المعلّمة \"غير متحقق منه\" ما زالت تحتاج مراجعة على الكود.';
+      'كل أداة تنشئ حالات تحميل من مدخلاتك وتسجل المدخلات ومعادلات الكود المستخدمة. القيم المعلّمة \"غير متحقق منه\" ما زالت تحتاج مراجعة على الكود. اضغط على العين لرسم الحالة على النموذج.';
 
   @override
   String get loadsNeedGeometry => 'أنشئ الشكل الهندسي أولًا.';
@@ -847,5 +847,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String get typeWind => 'رياح (W)';
 
   @override
-  String get windPending => 'الرياح (تحتاج مراجعة ASCE 7-22)';
+  String get addWind => 'الرياح (مبانٍ منخفضة، الفصل 28)';
+
+  @override
+  String get windHelp =>
+      'طريقة الغلاف (Envelope) في الفصل 28 من ASCE 7-22 للإطارات: كل حالات التحميل الأساسية في الشكل 28.3-1 مع +GCpi و-GCpi. أدخل V وفئة التعرض من بيانات موقعك (مثل SBC 301 أو ASCE Hazard Tool)، والبرنامج لا يفترضها أبدًا.';
+
+  @override
+  String windSpeed(String unit) {
+    return 'سرعة الرياح الأساسية V ($unit)';
+  }
+
+  @override
+  String get exposure => 'فئة التعرض (البند 26.7)';
+
+  @override
+  String get enclosure => 'تصنيف الانغلاق (البند 26.12)';
+
+  @override
+  String get enclosed => 'مغلق (GCpi ±0.18)';
+
+  @override
+  String get partiallyEnclosed => 'مغلق جزئيًا (GCpi ±0.55)';
+
+  @override
+  String get partiallyOpen => 'مفتوح جزئيًا (GCpi ±0.18)';
+
+  @override
+  String get kzt => 'معامل الطبوغرافيا Kzt (البند 26.8)';
+
+  @override
+  String get groundElevation => 'منسوب الأرض فوق سطح البحر (م)، اختياري';
+
+  @override
+  String get groundElevationHelp =>
+      'إذا تُرك فارغًا يكون Ke = 1.0 (البند 26.9)';
+
+  @override
+  String get buildingLength => 'طول المبنى';
+
+  @override
+  String get endFrame => 'إطار طرفي (بجوار الحائط الطرفي)';
+
+  @override
+  String get includeMinimumWind => 'إضافة الحد الأدنى للحمل حسب البند 28.3.6';
+
+  @override
+  String windCasesSaved(int count) {
+    return 'تم حفظ $count حالة تحميل للرياح';
+  }
+
+  @override
+  String get replaceWindTitle => 'استبدال حالات تحميل الرياح؟';
+
+  @override
+  String get replaceWindBody =>
+      'سيتم استبدال حالات تحميل الرياح الحالية، ويجب إعادة إنشاء تركيبات الأحمال.';
 }

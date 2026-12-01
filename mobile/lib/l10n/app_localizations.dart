@@ -1343,7 +1343,7 @@ abstract class AppLocalizations {
   /// No description provided for @combinationsHelp.
   ///
   /// In en, this message translates to:
-  /// **'Combinations follow ASCE 7-22 Sections 2.3 (LRFD) or 2.4 (ASD), for the project\'s design method. Snow combinations are not implemented yet.'**
+  /// **'Combinations follow ASCE 7-22 Sections 2.3 (LRFD) or 2.4 (ASD), for the project\'s design method. Snow and rain loads are deferred.'**
   String get combinationsHelp;
 
   /// No description provided for @combinationsSaved.
@@ -1397,7 +1397,7 @@ abstract class AppLocalizations {
   /// No description provided for @liveFactorReduced.
   ///
   /// In en, this message translates to:
-  /// **'Use 0.5L in combinations 3, 4 and 6'**
+  /// **'Use 0.5L in combinations 3a, 4a and 6'**
   String get liveFactorReduced;
 
   /// No description provided for @liveFactorReducedHelp.
@@ -1475,7 +1475,7 @@ abstract class AppLocalizations {
   /// No description provided for @loadsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Each generator creates one load case from your inputs and records the inputs and code equations used. Values marked NOT VALIDATED still need checking against the standard.'**
+  /// **'Each generator creates load cases from your inputs and records the inputs and code equations used. Values marked NOT VALIDATED still need checking against the standard. Tap the eye to draw a case on the model.'**
   String get loadsIntro;
 
   /// No description provided for @loadsNeedGeometry.
@@ -1646,11 +1646,107 @@ abstract class AppLocalizations {
   /// **'Wind (W)'**
   String get typeWind;
 
-  /// No description provided for @windPending.
+  /// No description provided for @addWind.
   ///
   /// In en, this message translates to:
-  /// **'Wind (needs ASCE 7-22 check)'**
-  String get windPending;
+  /// **'Wind (low-rise, Ch. 28)'**
+  String get addWind;
+
+  /// No description provided for @windHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'ASCE 7-22 Chapter 28 envelope procedure for the frames: all basic load cases of Figure 28.3-1 with +GCpi and -GCpi. Enter V and the exposure from your site data (for example SBC 301 or the ASCE Hazard Tool); the app never assumes them.'**
+  String get windHelp;
+
+  /// No description provided for @windSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic wind speed V ({unit})'**
+  String windSpeed(String unit);
+
+  /// No description provided for @exposure.
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure category (Section 26.7)'**
+  String get exposure;
+
+  /// No description provided for @enclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Enclosure classification (Section 26.12)'**
+  String get enclosure;
+
+  /// No description provided for @enclosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enclosed (GCpi ±0.18)'**
+  String get enclosed;
+
+  /// No description provided for @partiallyEnclosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially enclosed (GCpi ±0.55)'**
+  String get partiallyEnclosed;
+
+  /// No description provided for @partiallyOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially open (GCpi ±0.18)'**
+  String get partiallyOpen;
+
+  /// No description provided for @kzt.
+  ///
+  /// In en, this message translates to:
+  /// **'Topographic factor Kzt (Section 26.8)'**
+  String get kzt;
+
+  /// No description provided for @groundElevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground elevation above sea level (m), optional'**
+  String get groundElevation;
+
+  /// No description provided for @groundElevationHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty means Ke = 1.0 (Section 26.9)'**
+  String get groundElevationHelp;
+
+  /// No description provided for @buildingLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Building length'**
+  String get buildingLength;
+
+  /// No description provided for @endFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'End frame (next to the end wall)'**
+  String get endFrame;
+
+  /// No description provided for @includeMinimumWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the minimum load of Section 28.3.6'**
+  String get includeMinimumWind;
+
+  /// No description provided for @windCasesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} wind load cases saved'**
+  String windCasesSaved(int count);
+
+  /// No description provided for @replaceWindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the wind load cases?'**
+  String get replaceWindTitle;
+
+  /// No description provided for @replaceWindBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The existing wind load cases are replaced, and the load combinations must be generated again.'**
+  String get replaceWindBody;
 }
 
 class _AppLocalizationsDelegate
