@@ -1,0 +1,2187 @@
+{
+  "codes": {
+    "loads": "ASCE 7-22",
+    "method": "LRFD",
+    "steel": "AISC 360-22"
+  },
+  "engine_version": "0.1.0",
+  "model": {
+    "combinations": [],
+    "load_cases": [],
+    "materials": [],
+    "members": [
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F1",
+        "id": 1,
+        "label": "F1-1",
+        "material": "S355",
+        "node_i": 1,
+        "node_j": 2,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F1",
+        "id": 2,
+        "label": "F1-2",
+        "material": "S355",
+        "node_i": 3,
+        "node_j": 4,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F1",
+        "id": 3,
+        "label": "F1-3",
+        "material": "S355",
+        "node_i": 2,
+        "node_j": 5,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F1",
+        "id": 4,
+        "label": "F1-4",
+        "material": "S355",
+        "node_i": 5,
+        "node_j": 4,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F2",
+        "id": 5,
+        "label": "F2-5",
+        "material": "S355",
+        "node_i": 6,
+        "node_j": 7,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F2",
+        "id": 6,
+        "label": "F2-6",
+        "material": "S355",
+        "node_i": 8,
+        "node_j": 9,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F2",
+        "id": 7,
+        "label": "F2-7",
+        "material": "S355",
+        "node_i": 7,
+        "node_j": 10,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F2",
+        "id": 8,
+        "label": "F2-8",
+        "material": "S355",
+        "node_i": 10,
+        "node_j": 9,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F3",
+        "id": 9,
+        "label": "F3-9",
+        "material": "S355",
+        "node_i": 11,
+        "node_j": 12,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F3",
+        "id": 10,
+        "label": "F3-10",
+        "material": "S355",
+        "node_i": 13,
+        "node_j": 14,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F3",
+        "id": 11,
+        "label": "F3-11",
+        "material": "S355",
+        "node_i": 12,
+        "node_j": 15,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F3",
+        "id": 12,
+        "label": "F3-12",
+        "material": "S355",
+        "node_i": 15,
+        "node_j": 14,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F4",
+        "id": 13,
+        "label": "F4-13",
+        "material": "S355",
+        "node_i": 16,
+        "node_j": 17,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F4",
+        "id": 14,
+        "label": "F4-14",
+        "material": "S355",
+        "node_i": 18,
+        "node_j": 19,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F4",
+        "id": 15,
+        "label": "F4-15",
+        "material": "S355",
+        "node_i": 17,
+        "node_j": 20,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F4",
+        "id": 16,
+        "label": "F4-16",
+        "material": "S355",
+        "node_i": 20,
+        "node_j": 19,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F5",
+        "id": 17,
+        "label": "F5-17",
+        "material": "S355",
+        "node_i": 21,
+        "node_j": 22,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F5",
+        "id": 18,
+        "label": "F5-18",
+        "material": "S355",
+        "node_i": 23,
+        "node_j": 24,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F5",
+        "id": 19,
+        "label": "F5-19",
+        "material": "S355",
+        "node_i": 22,
+        "node_j": 25,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F5",
+        "id": 20,
+        "label": "F5-20",
+        "material": "S355",
+        "node_i": 25,
+        "node_j": 24,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F6",
+        "id": 21,
+        "label": "F6-21",
+        "material": "S355",
+        "node_i": 26,
+        "node_j": 27,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F6",
+        "id": 22,
+        "label": "F6-22",
+        "material": "S355",
+        "node_i": 28,
+        "node_j": 29,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F6",
+        "id": 23,
+        "label": "F6-23",
+        "material": "S355",
+        "node_i": 27,
+        "node_j": 30,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F6",
+        "id": 24,
+        "label": "F6-24",
+        "material": "S355",
+        "node_i": 30,
+        "node_j": 29,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F7",
+        "id": 25,
+        "label": "F7-25",
+        "material": "S355",
+        "node_i": 31,
+        "node_j": 32,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F7",
+        "id": 26,
+        "label": "F7-26",
+        "material": "S355",
+        "node_i": 33,
+        "node_j": 34,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F7",
+        "id": 27,
+        "label": "F7-27",
+        "material": "S355",
+        "node_i": 32,
+        "node_j": 35,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F7",
+        "id": 28,
+        "label": "F7-28",
+        "material": "S355",
+        "node_i": 35,
+        "node_j": 34,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F8",
+        "id": 29,
+        "label": "F8-29",
+        "material": "S355",
+        "node_i": 36,
+        "node_j": 37,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F8",
+        "id": 30,
+        "label": "F8-30",
+        "material": "S355",
+        "node_i": 38,
+        "node_j": 39,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F8",
+        "id": 31,
+        "label": "F8-31",
+        "material": "S355",
+        "node_i": 37,
+        "node_j": 40,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F8",
+        "id": 32,
+        "label": "F8-32",
+        "material": "S355",
+        "node_i": 40,
+        "node_j": 39,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F9",
+        "id": 33,
+        "label": "F9-33",
+        "material": "S355",
+        "node_i": 41,
+        "node_j": 42,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F9",
+        "id": 34,
+        "label": "F9-34",
+        "material": "S355",
+        "node_i": 43,
+        "node_j": 44,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "column",
+        "section": "S1"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F9",
+        "id": 35,
+        "label": "F9-35",
+        "material": "S355",
+        "node_i": 42,
+        "node_j": 45,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "F9",
+        "id": 36,
+        "label": "F9-36",
+        "material": "S355",
+        "node_i": 45,
+        "node_j": 44,
+        "release_i": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "release_j": {
+          "my": false,
+          "mz": false,
+          "torsion": false
+        },
+        "role": "rafter",
+        "section": "S2"
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 37,
+        "label": "EAVE-37",
+        "material": "S355",
+        "node_i": 2,
+        "node_j": 7,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 38,
+        "label": "EAVE-38",
+        "material": "S355",
+        "node_i": 7,
+        "node_j": 12,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 39,
+        "label": "EAVE-39",
+        "material": "S355",
+        "node_i": 12,
+        "node_j": 17,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 40,
+        "label": "EAVE-40",
+        "material": "S355",
+        "node_i": 17,
+        "node_j": 22,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 41,
+        "label": "EAVE-41",
+        "material": "S355",
+        "node_i": 22,
+        "node_j": 27,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 42,
+        "label": "EAVE-42",
+        "material": "S355",
+        "node_i": 27,
+        "node_j": 32,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 43,
+        "label": "EAVE-43",
+        "material": "S355",
+        "node_i": 32,
+        "node_j": 37,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 44,
+        "label": "EAVE-44",
+        "material": "S355",
+        "node_i": 37,
+        "node_j": 42,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "STRUT",
+        "id": 45,
+        "label": "STRUT-45",
+        "material": "S355",
+        "node_i": 5,
+        "node_j": 10,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "STRUT",
+        "id": 46,
+        "label": "STRUT-46",
+        "material": "S355",
+        "node_i": 10,
+        "node_j": 15,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "STRUT",
+        "id": 47,
+        "label": "STRUT-47",
+        "material": "S355",
+        "node_i": 15,
+        "node_j": 20,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "STRUT",
+        "id": 48,
+        "label": "STRUT-48",
+        "material": "S355",
+        "node_i": 20,
+        "node_j": 25,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "STRUT",
+        "id": 49,
+        "label": "STRUT-49",
+        "material": "S355",
+        "node_i": 25,
+        "node_j": 30,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "STRUT",
+        "id": 50,
+        "label": "STRUT-50",
+        "material": "S355",
+        "node_i": 30,
+        "node_j": 35,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "STRUT",
+        "id": 51,
+        "label": "STRUT-51",
+        "material": "S355",
+        "node_i": 35,
+        "node_j": 40,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "STRUT",
+        "id": 52,
+        "label": "STRUT-52",
+        "material": "S355",
+        "node_i": 40,
+        "node_j": 45,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 53,
+        "label": "EAVE-53",
+        "material": "S355",
+        "node_i": 4,
+        "node_j": 9,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 54,
+        "label": "EAVE-54",
+        "material": "S355",
+        "node_i": 9,
+        "node_j": 14,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 55,
+        "label": "EAVE-55",
+        "material": "S355",
+        "node_i": 14,
+        "node_j": 19,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 56,
+        "label": "EAVE-56",
+        "material": "S355",
+        "node_i": 19,
+        "node_j": 24,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 57,
+        "label": "EAVE-57",
+        "material": "S355",
+        "node_i": 24,
+        "node_j": 29,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 58,
+        "label": "EAVE-58",
+        "material": "S355",
+        "node_i": 29,
+        "node_j": 34,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 59,
+        "label": "EAVE-59",
+        "material": "S355",
+        "node_i": 34,
+        "node_j": 39,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "frame",
+        "group": "EAVE",
+        "id": 60,
+        "label": "EAVE-60",
+        "material": "S355",
+        "node_i": 39,
+        "node_j": 44,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "eave_strut",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "WB1",
+        "id": 61,
+        "label": "WB1-61",
+        "material": "S355",
+        "node_i": 1,
+        "node_j": 7,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "WB1",
+        "id": 62,
+        "label": "WB1-62",
+        "material": "S355",
+        "node_i": 6,
+        "node_j": 2,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "WB1",
+        "id": 63,
+        "label": "WB1-63",
+        "material": "S355",
+        "node_i": 3,
+        "node_j": 9,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "WB1",
+        "id": 64,
+        "label": "WB1-64",
+        "material": "S355",
+        "node_i": 8,
+        "node_j": 4,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "RB1",
+        "id": 65,
+        "label": "RB1-65",
+        "material": "S355",
+        "node_i": 2,
+        "node_j": 10,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "RB1",
+        "id": 66,
+        "label": "RB1-66",
+        "material": "S355",
+        "node_i": 5,
+        "node_j": 7,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "RB1",
+        "id": 67,
+        "label": "RB1-67",
+        "material": "S355",
+        "node_i": 5,
+        "node_j": 9,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "RB1",
+        "id": 68,
+        "label": "RB1-68",
+        "material": "S355",
+        "node_i": 4,
+        "node_j": 10,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "WB8",
+        "id": 69,
+        "label": "WB8-69",
+        "material": "S355",
+        "node_i": 36,
+        "node_j": 42,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "WB8",
+        "id": 70,
+        "label": "WB8-70",
+        "material": "S355",
+        "node_i": 41,
+        "node_j": 37,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "WB8",
+        "id": 71,
+        "label": "WB8-71",
+        "material": "S355",
+        "node_i": 38,
+        "node_j": 44,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "WB8",
+        "id": 72,
+        "label": "WB8-72",
+        "material": "S355",
+        "node_i": 43,
+        "node_j": 39,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "RB8",
+        "id": 73,
+        "label": "RB8-73",
+        "material": "S355",
+        "node_i": 37,
+        "node_j": 45,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "RB8",
+        "id": 74,
+        "label": "RB8-74",
+        "material": "S355",
+        "node_i": 40,
+        "node_j": 42,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "RB8",
+        "id": 75,
+        "label": "RB8-75",
+        "material": "S355",
+        "node_i": 40,
+        "node_j": 44,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      },
+      {
+        "beta": 0.0,
+        "element": "truss",
+        "group": "RB8",
+        "id": 76,
+        "label": "RB8-76",
+        "material": "S355",
+        "node_i": 39,
+        "node_j": 45,
+        "release_i": {
+          "my": true,
+          "mz": true,
+          "torsion": false
+        },
+        "release_j": {
+          "my": true,
+          "mz": true,
+          "torsion": true
+        },
+        "role": "brace",
+        "section": null
+      }
+    ],
+    "nodes": [
+      {
+        "id": 1,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "id": 2,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 8000.0
+      },
+      {
+        "id": 3,
+        "x": 30000.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      {
+        "id": 4,
+        "x": 30000.0,
+        "y": 0.0,
+        "z": 8000.0
+      },
+      {
+        "id": 5,
+        "x": 15000.0,
+        "y": 0.0,
+        "z": 9500.0
+      },
+      {
+        "id": 6,
+        "x": 0.0,
+        "y": 7500.0,
+        "z": 0.0
+      },
+      {
+        "id": 7,
+        "x": 0.0,
+        "y": 7500.0,
+        "z": 8000.0
+      },
+      {
+        "id": 8,
+        "x": 30000.0,
+        "y": 7500.0,
+        "z": 0.0
+      },
+      {
+        "id": 9,
+        "x": 30000.0,
+        "y": 7500.0,
+        "z": 8000.0
+      },
+      {
+        "id": 10,
+        "x": 15000.0,
+        "y": 7500.0,
+        "z": 9500.0
+      },
+      {
+        "id": 11,
+        "x": 0.0,
+        "y": 15000.0,
+        "z": 0.0
+      },
+      {
+        "id": 12,
+        "x": 0.0,
+        "y": 15000.0,
+        "z": 8000.0
+      },
+      {
+        "id": 13,
+        "x": 30000.0,
+        "y": 15000.0,
+        "z": 0.0
+      },
+      {
+        "id": 14,
+        "x": 30000.0,
+        "y": 15000.0,
+        "z": 8000.0
+      },
+      {
+        "id": 15,
+        "x": 15000.0,
+        "y": 15000.0,
+        "z": 9500.0
+      },
+      {
+        "id": 16,
+        "x": 0.0,
+        "y": 22500.0,
+        "z": 0.0
+      },
+      {
+        "id": 17,
+        "x": 0.0,
+        "y": 22500.0,
+        "z": 8000.0
+      },
+      {
+        "id": 18,
+        "x": 30000.0,
+        "y": 22500.0,
+        "z": 0.0
+      },
+      {
+        "id": 19,
+        "x": 30000.0,
+        "y": 22500.0,
+        "z": 8000.0
+      },
+      {
+        "id": 20,
+        "x": 15000.0,
+        "y": 22500.0,
+        "z": 9500.0
+      },
+      {
+        "id": 21,
+        "x": 0.0,
+        "y": 30000.0,
+        "z": 0.0
+      },
+      {
+        "id": 22,
+        "x": 0.0,
+        "y": 30000.0,
+        "z": 8000.0
+      },
+      {
+        "id": 23,
+        "x": 30000.0,
+        "y": 30000.0,
+        "z": 0.0
+      },
+      {
+        "id": 24,
+        "x": 30000.0,
+        "y": 30000.0,
+        "z": 8000.0
+      },
+      {
+        "id": 25,
+        "x": 15000.0,
+        "y": 30000.0,
+        "z": 9500.0
+      },
+      {
+        "id": 26,
+        "x": 0.0,
+        "y": 37500.0,
+        "z": 0.0
+      },
+      {
+        "id": 27,
+        "x": 0.0,
+        "y": 37500.0,
+        "z": 8000.0
+      },
+      {
+        "id": 28,
+        "x": 30000.0,
+        "y": 37500.0,
+        "z": 0.0
+      },
+      {
+        "id": 29,
+        "x": 30000.0,
+        "y": 37500.0,
+        "z": 8000.0
+      },
+      {
+        "id": 30,
+        "x": 15000.0,
+        "y": 37500.0,
+        "z": 9500.0
+      },
+      {
+        "id": 31,
+        "x": 0.0,
+        "y": 45000.0,
+        "z": 0.0
+      },
+      {
+        "id": 32,
+        "x": 0.0,
+        "y": 45000.0,
+        "z": 8000.0
+      },
+      {
+        "id": 33,
+        "x": 30000.0,
+        "y": 45000.0,
+        "z": 0.0
+      },
+      {
+        "id": 34,
+        "x": 30000.0,
+        "y": 45000.0,
+        "z": 8000.0
+      },
+      {
+        "id": 35,
+        "x": 15000.0,
+        "y": 45000.0,
+        "z": 9500.0
+      },
+      {
+        "id": 36,
+        "x": 0.0,
+        "y": 52500.0,
+        "z": 0.0
+      },
+      {
+        "id": 37,
+        "x": 0.0,
+        "y": 52500.0,
+        "z": 8000.0
+      },
+      {
+        "id": 38,
+        "x": 30000.0,
+        "y": 52500.0,
+        "z": 0.0
+      },
+      {
+        "id": 39,
+        "x": 30000.0,
+        "y": 52500.0,
+        "z": 8000.0
+      },
+      {
+        "id": 40,
+        "x": 15000.0,
+        "y": 52500.0,
+        "z": 9500.0
+      },
+      {
+        "id": 41,
+        "x": 0.0,
+        "y": 60000.0,
+        "z": 0.0
+      },
+      {
+        "id": 42,
+        "x": 0.0,
+        "y": 60000.0,
+        "z": 8000.0
+      },
+      {
+        "id": 43,
+        "x": 30000.0,
+        "y": 60000.0,
+        "z": 0.0
+      },
+      {
+        "id": 44,
+        "x": 30000.0,
+        "y": 60000.0,
+        "z": 8000.0
+      },
+      {
+        "id": 45,
+        "x": 15000.0,
+        "y": 60000.0,
+        "z": 9500.0
+      }
+    ],
+    "plane": "3D",
+    "sections": [
+      {
+        "database": "ArcelorMittal Sections and Merchant Bars (EN 10365)",
+        "designation": "HE 400 A",
+        "id": "S1",
+        "kind": "en"
+      },
+      {
+        "bf_bot": 250.0,
+        "bf_top": 250.0,
+        "d": 700.0,
+        "id": "S2",
+        "kind": "built_up_i",
+        "name": "",
+        "tf_bot": 14.0,
+        "tf_top": 14.0,
+        "tw": 8.0
+      }
+    ],
+    "supports": [
+      {
+        "node": 1,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 3,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 6,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 8,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 11,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 13,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 16,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 18,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 21,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 23,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 26,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 28,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 31,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 33,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 36,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 38,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 41,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      },
+      {
+        "node": 43,
+        "rx": false,
+        "ry": false,
+        "rz": false,
+        "ux": true,
+        "uy": true,
+        "uz": true
+      }
+    ],
+    "template": {
+      "name": "frame_building",
+      "params": {
+        "base": "pinned",
+        "bays": 8,
+        "bracing_bays": [
+          1,
+          8
+        ],
+        "eave_height": 8000,
+        "length": 60000,
+        "ridge_height": 9500,
+        "roof": "gable",
+        "width": 30000
+      }
+    }
+  },
+  "outputs": {
+    "drawings": [],
+    "reports": []
+  },
+  "project": {
+    "archived": false,
+    "building_type": "warehouse",
+    "client": "",
+    "created_at": "2026-12-01T11:23:34Z",
+    "description": "",
+    "engineer": "",
+    "id": "2019a687-618d-4dfc-a6c8-6cafb2de04b2",
+    "location": "",
+    "name": "Riyadh warehouse",
+    "revision": "A",
+    "risk_category": "II",
+    "updated_at": "2026-12-01T11:23:34Z"
+  },
+  "results": {
+    "analysis": [],
+    "design": []
+  },
+  "schema_version": "1.1.0",
+  "settings": {
+    "analysis": {},
+    "serviceability": {},
+    "units": "SI"
+  }
+}

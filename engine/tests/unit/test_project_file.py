@@ -58,7 +58,15 @@ def test_arabic_text_round_trip():
         ({"codes": {"method": "WSD"}}, "LRFD"),
         ({"project": {"risk_category": "V"}}, "risk_category"),
         ({"surprise": 1}, "Extra inputs"),
-        ({"model": {"load_cases": [{"id": 1}]}}, "must be empty"),
+        ({"model": {"load_cases": [{"id": "D", "type": "X"}]}}, "type"),
+        (
+            {"model": {"load_cases": [{"id": "D", "type": "D", "nodal_loads": [{"node": 9}]}]}},
+            "missing nodes [9]",
+        ),
+        (
+            {"model": {"combinations": [{"id": "C1", "method": "LRFD", "factors": {"D": 1.4}}]}},
+            "unknown load cases",
+        ),
         ({"model": {"nodes": [{"id": 1, "x": 0, "y": 0, "z": 0}] * 2}}, "Duplicate node"),
     ],
 )
@@ -80,7 +88,7 @@ def test_migration_from_0_9_0():
     raw["project"]["units"] = "US"
     del raw["settings"]
     project, applied = project_from_dict(raw)
-    assert applied == ["0.9.0 -> 1.0.0", "1.0.0 -> 1.1.0"]
+    assert applied == ["0.9.0 -> 1.0.0", "1.0.0 -> 1.1.0", "1.1.0 -> 1.2.0"]
     assert project.settings.units.value == "US"
 
 
@@ -114,7 +122,7 @@ def test_content_hash_ignores_metadata_but_not_inputs():
     assert content_hash(asd) != content_hash(p)
 
 
-def test_phase1_file_migrates_to_1_1_0():
+def test_phase1_file_migrates_to_current():
     """A project file saved by the Phase 1 release (schema 1.0.0)."""
     from pathlib import Path
 
@@ -122,7 +130,21 @@ def test_phase1_file_migrates_to_1_1_0():
 
     path = Path(__file__).resolve().parents[1] / "fixtures" / "phase1_schema_1_0_0.sdp.json"
     project, applied = load_project(path)
-    assert applied == ["1.0.0 -> 1.1.0"]
+    assert applied == ["1.0.0 -> 1.1.0", "1.1.0 -> 1.2.0"]
     assert project.model.plane == "3D"
     assert project.model.nodes == []
     assert project.project.name == "Phase 1 warehouse"
+
+
+def test_phase2_file_migrates_to_current():
+    """A project saved by the Phase 2 release (schema 1.1.0) with a 3D frame model."""
+    from pathlib import Path
+
+    from steel_engine.io import load_project
+
+    path = Path(__file__).resolve().parents[1] / "fixtures" / "phase2_schema_1_1_0.sdp.json"
+    project, applied = load_project(path)
+    assert applied == ["1.1.0 -> 1.2.0"]
+    assert len(project.model.members) == 76
+    assert project.model.load_cases == [] and project.model.combinations == []
+    assert project.model.template is not None

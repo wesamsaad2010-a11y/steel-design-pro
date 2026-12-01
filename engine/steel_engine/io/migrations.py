@@ -49,10 +49,24 @@ def _from_1_0_0(doc: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _from_1_1_0(doc: dict[str, Any]) -> dict[str, Any]:
+    """1.1.0 -> 1.2.0: load cases and combinations defined.
+
+    1.1.0 files could only hold empty load lists, so no data changes.
+    """
+    out = copy.deepcopy(doc)
+    model = out.setdefault("model", {})
+    model.setdefault("load_cases", [])
+    model.setdefault("combinations", [])
+    out["schema_version"] = "1.2.0"
+    return out
+
+
 # from_version -> (to_version, function)
 MIGRATIONS: dict[str, tuple[str, Migration]] = {
     "0.9.0": ("1.0.0", _from_0_9_0),
     "1.0.0": ("1.1.0", _from_1_0_0),
+    "1.1.0": ("1.2.0", _from_1_1_0),
 }
 
 
