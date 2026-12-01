@@ -1000,4 +1000,133 @@ class AppLocalizationsEn extends AppLocalizations {
   String resultsUseUnvalidated(String cases) {
     return 'Some load cases used here are NOT VALIDATED, so these results are NOT VALIDATED either: $cases';
   }
+
+  @override
+  String get design => 'Design';
+
+  @override
+  String get designIntro =>
+      'Member design to AISC 360-22 by the Direct Analysis Method: every combination is analysed second-order with reduced stiffness and notional loads, and every member is checked at every result station.';
+
+  @override
+  String designNeedsCombos(String method) {
+    return 'Generate the $method load combinations first (Loads page).';
+  }
+
+  @override
+  String get designLengths => 'Buckling and unbraced lengths';
+
+  @override
+  String get designLengthsHelp =>
+      'Leave a field empty to use the member length. K = 1 under the Direct Analysis Method. Lateral braces are taken as equally spaced.';
+
+  @override
+  String lcMajor(String unit) {
+    return 'Lc about x-x, in-plane ($unit)';
+  }
+
+  @override
+  String lcMinor(String unit) {
+    return 'Lc about y-y, out-of-plane ($unit)';
+  }
+
+  @override
+  String lbPos(String unit) {
+    return 'Lb, flange on local +z: top of beams and rafters ($unit)';
+  }
+
+  @override
+  String lbNeg(String unit) {
+    return 'Lb, flange on local −z: bottom of beams and rafters ($unit)';
+  }
+
+  @override
+  String get memberLength => 'member length';
+
+  @override
+  String get serviceabilityLimits => 'Serviceability limits (project criteria)';
+
+  @override
+  String get serviceabilityHelp =>
+      'AISC 360-22 and ASCE 7-22 give no numerical limits for these checks: enter your project\'s criteria.';
+
+  @override
+  String get verticalRatio => 'Vertical deflection under L, Lr, S: length / ';
+
+  @override
+  String get driftRatio => 'Column drift under W: height / ';
+
+  @override
+  String get windFactor => 'Factor on W cases for drift';
+
+  @override
+  String get runDesign => 'Run design';
+
+  @override
+  String get designRunning =>
+      'Analysing every combination and checking the members…';
+
+  @override
+  String designSummary(int pass, int fail, int other) {
+    return '$pass pass · $fail fail · $other not checked';
+  }
+
+  @override
+  String get checkTension => 'Tension';
+
+  @override
+  String get checkCompression => 'Compression';
+
+  @override
+  String get checkFlexureMajor => 'Flexure x-x';
+
+  @override
+  String get checkFlexureMinor => 'Flexure y-y';
+
+  @override
+  String get checkShearMajor => 'Shear, web';
+
+  @override
+  String get checkShearMinor => 'Shear, flanges';
+
+  @override
+  String get checkCombined => 'Axial + flexure';
+
+  @override
+  String get statusPass => 'PASS';
+
+  @override
+  String get statusFail => 'FAIL';
+
+  @override
+  String get statusNotChecked => 'NOT CHECKED';
+
+  @override
+  String get statusError => 'ERROR';
+
+  @override
+  String checkAt(String combination, String x) {
+    return '$combination, x = $x';
+  }
+
+  @override
+  String get serviceability => 'Serviceability';
+
+  @override
+  String get deflectionVertical => 'Vertical';
+
+  @override
+  String get deflectionDrift => 'Drift';
+
+  @override
+  String get designLegend =>
+      'Green ≤ 0.9 · orange 0.9–1.0 · red > 1.0 or error · grey not checked';
+
+  @override
+  String designRuns(int count) {
+    return '$count second-order analyses';
+  }
+
+  @override
+  String get designLengthsSaved => 'Design lengths saved';
 }

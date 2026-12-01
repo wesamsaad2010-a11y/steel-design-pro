@@ -28,6 +28,8 @@ Map<String, dynamic> applyTemplate(
   };
   out.putIfAbsent('sections', () => <dynamic>[]);
   out.putIfAbsent('materials', () => <dynamic>[]);
+  // design inputs refer to the old member ids
+  out['member_design'] = <dynamic>[];
   return _copy(out);
 }
 
@@ -152,4 +154,59 @@ Map<String, dynamic> setCombinations(
   final out = _copy(model);
   out['combinations'] = jsonDecode(jsonEncode(combos));
   return out;
+}
+
+/// Design length keys of a `member_design` entry (mm; absent = member length).
+const designLengthKeys = ['lc_major', 'lc_minor', 'lb_pos', 'lb_neg'];
+
+/// Sets the design lengths (mm, null = member length) of every member with
+/// [role]. Entries without any length are removed.
+Map<String, dynamic> setRoleDesignLengths(
+  Map<String, dynamic> model,
+  String role,
+  Map<String, double?> lengths,
+) {
+  final out = _copy(model);
+  final ids = {
+    for (final m in (out['members'] as List? ?? const []).cast<Map>())
+      if (m['role'] == role) m['id'] as int,
+  };
+  final entries = [
+    for (final e in (out['member_design'] as List? ?? const []).cast<Map>())
+      if (!ids.contains(e['member'])) e,
+  ];
+  final values = {
+    for (final k in designLengthKeys)
+      if (lengths[k] != null) k: lengths[k],
+  };
+  if (values.isNotEmpty) {
+    for (final id in ids.toList()..sort()) {
+      entries.add({'member': id, ...values});
+    }
+  }
+  out['member_design'] = entries;
+  return out;
+}
+
+/// Design lengths shared by all members of [role] (null where they differ
+/// or are not set).
+Map<String, double?> roleDesignLengths(
+  Map<String, dynamic> model,
+  String role,
+) {
+  final ids = [
+    for (final m in (model['members'] as List? ?? const []).cast<Map>())
+      if (m['role'] == role) m['id'] as int,
+  ];
+  final byId = {
+    for (final e in (model['member_design'] as List? ?? const []).cast<Map>())
+      e['member'] as int: e,
+  };
+  return {
+    for (final k in designLengthKeys)
+      k: () {
+        final vs = ids.map((id) => (byId[id]?[k] as num?)?.toDouble()).toSet();
+        return vs.length == 1 ? vs.first : null;
+      }(),
+  };
 }

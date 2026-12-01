@@ -995,4 +995,132 @@ class AppLocalizationsAr extends AppLocalizations {
   String resultsUseUnvalidated(String cases) {
     return 'بعض حالات الأحمال المستخدمة هنا غير معتمدة (NOT VALIDATED)، لذا هذه النتائج غير معتمدة أيضًا: $cases';
   }
+
+  @override
+  String get design => 'التصميم';
+
+  @override
+  String get designIntro =>
+      'تصميم العناصر حسب AISC 360-22 بطريقة التحليل المباشر: كل توفيقة تُحلَّل من الدرجة الثانية بجساءة مخفضة وأحمال افتراضية، وكل عنصر يُفحص عند كل نقطة نتائج.';
+
+  @override
+  String designNeedsCombos(String method) {
+    return 'ولّد توافيق الأحمال بطريقة $method أولاً (صفحة الأحمال).';
+  }
+
+  @override
+  String get designLengths => 'أطوال الانبعاج والأطوال غير المدعومة';
+
+  @override
+  String get designLengthsHelp =>
+      'اترك الحقل فارغًا لاستخدام طول العنصر. K = 1 في طريقة التحليل المباشر. تُعتبر الدعامات الجانبية متساوية التباعد.';
+
+  @override
+  String lcMajor(String unit) {
+    return 'Lc حول x-x، في المستوى ($unit)';
+  }
+
+  @override
+  String lcMinor(String unit) {
+    return 'Lc حول y-y، خارج المستوى ($unit)';
+  }
+
+  @override
+  String lbPos(String unit) {
+    return 'Lb، الشفة في اتجاه +z المحلي: أعلى الكمرات والروافد ($unit)';
+  }
+
+  @override
+  String lbNeg(String unit) {
+    return 'Lb، الشفة في اتجاه −z المحلي: أسفل الكمرات والروافد ($unit)';
+  }
+
+  @override
+  String get memberLength => 'طول العنصر';
+
+  @override
+  String get serviceabilityLimits => 'حدود حالة الاستخدام (معايير المشروع)';
+
+  @override
+  String get serviceabilityHelp =>
+      'لا تحدد AISC 360-22 ولا ASCE 7-22 قيمًا رقمية لهذه الفحوص: أدخل معايير مشروعك.';
+
+  @override
+  String get verticalRatio => 'الترخيم الرأسي تحت L وLr وS: الطول / ';
+
+  @override
+  String get driftRatio => 'إزاحة الأعمدة تحت W: الارتفاع / ';
+
+  @override
+  String get windFactor => 'معامل على حالات W لفحص الإزاحة';
+
+  @override
+  String get runDesign => 'تشغيل التصميم';
+
+  @override
+  String get designRunning => 'جارٍ تحليل كل التوافيق وفحص العناصر…';
+
+  @override
+  String designSummary(int pass, int fail, int other) {
+    return '$pass ناجح · $fail فاشل · $other غير مفحوص';
+  }
+
+  @override
+  String get checkTension => 'شد';
+
+  @override
+  String get checkCompression => 'ضغط';
+
+  @override
+  String get checkFlexureMajor => 'انحناء x-x';
+
+  @override
+  String get checkFlexureMinor => 'انحناء y-y';
+
+  @override
+  String get checkShearMajor => 'قص، العصب';
+
+  @override
+  String get checkShearMinor => 'قص، الشفتان';
+
+  @override
+  String get checkCombined => 'محوري + انحناء';
+
+  @override
+  String get statusPass => 'ناجح';
+
+  @override
+  String get statusFail => 'فاشل';
+
+  @override
+  String get statusNotChecked => 'غير مفحوص';
+
+  @override
+  String get statusError => 'خطأ';
+
+  @override
+  String checkAt(String combination, String x) {
+    return '$combination، x = $x';
+  }
+
+  @override
+  String get serviceability => 'حالة الاستخدام';
+
+  @override
+  String get deflectionVertical => 'رأسي';
+
+  @override
+  String get deflectionDrift => 'إزاحة جانبية';
+
+  @override
+  String get designLegend =>
+      'أخضر ≤ 0.9 · برتقالي 0.9–1.0 · أحمر > 1.0 أو خطأ · رمادي غير مفحوص';
+
+  @override
+  String designRuns(int count) {
+    return '$count تحليل من الدرجة الثانية';
+  }
+
+  @override
+  String get designLengthsSaved => 'تم حفظ أطوال التصميم';
 }

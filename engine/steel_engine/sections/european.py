@@ -88,6 +88,7 @@ def _props(row: dict[str, str], source: str) -> SectionProperties:
         bf=_req(row, "b"),
         tw=_req(row, "tw"),
         tf=_req(row, "tf"),
+        h=_req(row, "h") - 2 * _req(row, "tf") - 2 * _req(row, "r"),
         Ix=_req(row, "Iy") * cm**4,
         Iy=_req(row, "Iz") * cm**4,
         Sx=_req(row, "Wel_y") * cm**3,

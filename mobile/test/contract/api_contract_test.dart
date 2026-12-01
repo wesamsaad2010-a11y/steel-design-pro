@@ -33,6 +33,7 @@ void main() {
         h.modules.firstWhere((m) => m.key == 'analysis').available,
         isTrue,
       );
+      expect(h.modules.firstWhere((m) => m.key == 'design').available, isTrue);
       expect(
         h.modules.firstWhere((m) => m.key == 'modelling').available,
         isTrue,
@@ -184,6 +185,30 @@ void main() {
       expect(second.secondOrder, isTrue);
       expect(second.label, contains('Direct Analysis Method'));
       expect(second.combinations.first.iterations, greaterThan(0));
+
+      // Phase 5: member design by the Direct Analysis Method
+      final braced = setRoleDesignLengths(again.document.model.json, 'rafter', {
+        'lb_pos': 1500.0,
+        'lc_minor': 1500.0,
+      });
+      final design = await api.runDesign(
+        braced,
+        method: 'LRFD',
+        limits: {'vertical_ratio': 240},
+      );
+      expect(design.label, contains('Direct Analysis Method'));
+      expect(design.members, hasLength(4));
+      expect(design.variants, greaterThanOrEqualTo(combos.length));
+      for (final m in design.members) {
+        expect(['PASS', 'FAIL'], contains(m.status));
+        expect(m.ratio, isNotNull);
+        expect(m.checks.map((c) => c.name), contains('flexure_major'));
+      }
+      final rafter = design.members.firstWhere((m) => m.role == 'rafter');
+      expect(rafter.lengths['Lb+z'], 1500.0);
+      expect(rafter.lengths['Lcy'], 1500.0);
+      // wind cases from Chapter 27/28 are checked for column drift
+      expect(design.serviceability.any((c) => c.kind == 'drift'), isTrue);
     });
 
     test(

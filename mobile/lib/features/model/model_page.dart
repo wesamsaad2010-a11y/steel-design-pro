@@ -106,6 +106,15 @@ class _ModelPageState extends ConsumerState<ModelPage> {
                     icon: const Icon(Icons.analytics_outlined),
                     label: Text(t.analysis),
                   ),
+                if (!model.isEmpty)
+                  FilledButton.tonalIcon(
+                    key: const Key('btn-design'),
+                    onPressed: fromCache || model.combinations.isEmpty
+                        ? null
+                        : () => context.go('$base/design'),
+                    icon: const Icon(Icons.fact_check_outlined),
+                    label: Text(t.design),
+                  ),
               ],
             ),
             const SizedBox(height: 12),

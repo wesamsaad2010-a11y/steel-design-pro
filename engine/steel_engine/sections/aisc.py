@@ -47,6 +47,8 @@ COLUMNS = (
     "ry",
     "J",
     "Cw",
+    "h/tw",
+    "kdes",
 )
 
 SUPPORTED_TYPES = ("W", "S", "M", "HP", "C", "MC", "L", "HSS", "PIPE")
@@ -101,6 +103,17 @@ def _to_props(row: dict[str, str]) -> SectionProperties:
     w = _num(row, "W")
     cw = _num(row, "Cw")
     family = _shape_family(row)
+    tw = _num(row, "tw")
+    h_tw = _num(row, "h/tw")
+    kdes = _num(row, "kdes")
+    d = _num(row, "d")
+    # Web clear height h for slenderness (AISC Table B4.1): from the tabulated
+    # h/tw when present, else d - 2 kdes. Files imported before Phase 5 have
+    # neither; design then uses d - 2 tf (larger h, conservative).
+    if family in ("W", "S", "M", "HP", "C", "MC") and tw is not None:
+        h = h_tw * tw if h_tw is not None else (d - 2 * kdes if d and kdes else None)
+    else:
+        h = None
     thickness = (
         _num(row, "tf") if family not in ("HSS_RECT", "HSS_ROUND", "PIPE") else _num(row, "tdes")
     )
@@ -124,6 +137,7 @@ def _to_props(row: dict[str, str]) -> SectionProperties:
         ry=_req(row, "ry") * _IN,
         J=_req(row, "J") * _IN**4,
         Cw=None if cw is None else cw * _IN**6,
+        h=L(h),
         weight_per_m=None if w is None else w * _LB_PER_FT_TO_KG_PER_M,
     )
 

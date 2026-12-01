@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
 import '../data/analysis.dart';
+import '../data/design.dart';
 import '../data/models.dart';
 import '../data/structural.dart';
 
@@ -259,5 +260,21 @@ class ApiClient {
       options: Options(receiveTimeout: const Duration(minutes: 5)),
     );
     return AnalysisResults.fromJson(r.data!);
+  });
+
+  // ---------------------------------------------------------------- Phase 5
+
+  /// Designs every member to AISC 360-22 (Direct Analysis Method).
+  Future<DesignResults> runDesign(
+    Map<String, dynamic> model, {
+    required String method,
+    Map<String, dynamic> limits = const {},
+  }) => _call(() async {
+    final r = await _dio.post<Map<String, dynamic>>(
+      '/design/run',
+      data: {'model': model, 'method': method, 'limits': limits},
+      options: Options(receiveTimeout: const Duration(minutes: 5)),
+    );
+    return DesignResults.fromJson(r.data!);
   });
 }

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:steel_design_pro/core/api_client.dart';
 import 'package:steel_design_pro/data/analysis.dart';
+import 'package:steel_design_pro/data/design.dart';
 import 'package:steel_design_pro/data/models.dart';
 import 'package:steel_design_pro/data/structural.dart';
 
@@ -564,6 +565,75 @@ class FakeApiClient implements ApiClient {
       'combinations': [
         for (final c in combos)
           set(c['id'] as String, 'combination', c['factors']),
+      ],
+    });
+  }
+
+  final List<(Map<String, dynamic>, String, Map<String, dynamic>)>
+  designRequests = [];
+
+  /// Member 1 fails in flexure (ratio 1.25), the others pass at 0.5.
+  @override
+  Future<DesignResults> runDesign(
+    Map<String, dynamic> model, {
+    required String method,
+    Map<String, dynamic> limits = const {},
+  }) async {
+    _check();
+    designRequests.add((model, method, limits));
+    final members = (model['members'] as List).cast<Map<String, dynamic>>();
+    Map<String, dynamic> check(String name, double ratio) => {
+      'name': name,
+      'clause': name == 'flexure_major' ? 'F2' : 'H1-1a',
+      'limit_state': name == 'flexure_major'
+          ? 'lateral-torsional buckling'
+          : 'combined',
+      'ratio': ratio,
+      'demand': ratio * 1e8,
+      'capacity': 1e8,
+      'combination': 'C1 N+X',
+      'x': 1000.0,
+      'details': {'Cb': 1.14},
+      'notes': <String>[],
+    };
+    return DesignResults.fromJson({
+      'method': method,
+      'label': 'Direct Analysis Method (fake)',
+      'status': 'NOT_VALIDATED',
+      'warnings': ['AISC 360-22 equations not yet verified (fake)'],
+      'variants': [
+        {'id': 'C1 N+X'},
+        {'id': 'C1 N-X'},
+      ],
+      'members': [
+        for (final m in members)
+          {
+            'member': m['id'],
+            'role': m['role'] ?? 'other',
+            'section': m['section'] ?? '',
+            'material': m['material'] ?? '',
+            'length': 6000.0,
+            'status': m['id'] == 1 ? 'FAIL' : 'PASS',
+            'ratio': m['id'] == 1 ? 1.25 : 0.5,
+            'governing': 'flexure_major',
+            'checks': [
+              check('flexure_major', m['id'] == 1 ? 1.25 : 0.5),
+              check('combined', m['id'] == 1 ? 1.1 : 0.4),
+            ],
+            'lengths': {'Lb+z': 6000.0},
+            'notes': <String>[],
+          },
+      ],
+      'serviceability': [
+        {
+          'member': members.first['id'],
+          'kind': 'vertical',
+          'case': 'L',
+          'value': 12.0,
+          'limit': 33.3,
+          'ratio': 0.36,
+          'status': 'PASS',
+        },
       ],
     });
   }

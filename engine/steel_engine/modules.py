@@ -25,7 +25,7 @@ MODULES: tuple[EngineModule, ...] = (
     EngineModule("sections", "Section database", 2, ModuleStatus.AVAILABLE),
     EngineModule("loads", "Load calculation (ASCE 7-22)", 3, ModuleStatus.AVAILABLE),
     EngineModule("analysis", "Structural analysis", 4, ModuleStatus.AVAILABLE),
-    EngineModule("design", "Steel member design (AISC 360-22)", 5, ModuleStatus.NOT_IMPLEMENTED),
+    EngineModule("design", "Steel member design (AISC 360-22)", 5, ModuleStatus.AVAILABLE),
     EngineModule("connections", "Connection design", 6, ModuleStatus.NOT_IMPLEMENTED),
     EngineModule("drawings", "Drawing generation", 7, ModuleStatus.NOT_IMPLEMENTED),
     EngineModule("reports", "PDF reports", 8, ModuleStatus.NOT_IMPLEMENTED),

@@ -102,8 +102,11 @@ def _release_dofs(m: Member) -> list[int]:
     return sorted(out)
 
 
-def build(model: ModelData) -> StructureModel:
-    """Members, properties, global stiffness and supports."""
+def build(model: ModelData, stiffness_factor: float = 1.0) -> StructureModel:
+    """Members, properties, global stiffness and supports.
+
+    ``stiffness_factor`` scales E and G of every member (0.8 for the reduced
+    stiffness of the AISC Direct Analysis Method, Section C2.3)."""
     if not model.nodes or not model.members:
         raise AnalysisError("The model has no nodes or members")
     node_ids = [n.id for n in model.nodes]
@@ -135,7 +138,8 @@ def build(model: ModelData) -> StructureModel:
         pi, pj = coords[index[m.node_i]], coords[index[m.node_j]]
         r = local_axes(pi, pj, m.beta)
         length = float(np.linalg.norm(pj - pi))
-        k = local_stiffness(mat.E, mat.G, sp.A, sp.Ix, sp.Iy, sp.J, length)
+        e, g = mat.E * stiffness_factor, mat.G * stiffness_factor
+        k = local_stiffness(e, g, sp.A, sp.Ix, sp.Iy, sp.J, length)
         released = _release_dofs(m)
         kc, _ = condense(k, np.zeros(12), released)
         members.append(
@@ -146,8 +150,8 @@ def build(model: ModelData) -> StructureModel:
                 length=length,
                 r=r,
                 t=transformation(r),
-                e=mat.E,
-                g=mat.G,
+                e=e,
+                g=g,
                 a=sp.A,
                 iy=sp.Ix,
                 iz=sp.Iy,
@@ -258,12 +262,17 @@ def case_loading(sm: StructureModel, case: LoadCase) -> CaseLoading:
     return CaseLoading(nodal, loads)
 
 
-def set_stations(sm: StructureModel, loadings: Sequence[CaseLoading]) -> None:
+def set_stations(
+    sm: StructureModel,
+    loadings: Sequence[CaseLoading],
+    extra: dict[int, list[float]] | None = None,
+) -> None:
     """Result stations: equally spaced, plus both sides of point loads and
     the ends of partial distributed loads (the same for every case, so that
-    combinations superpose)."""
+    combinations superpose). ``extra``: more stations per member id (mm)."""
     for k, mp in enumerate(sm.members):
         xs = {round(mp.length * s / (STATIONS - 1), 6) for s in range(STATIONS)}
+        xs.update(round(x, 6) for x in (extra or {}).get(mp.id, []) if 0 <= x <= mp.length)
         points: set[float] = set()
         for cl in loadings:
             ml = cl.members.get(k)

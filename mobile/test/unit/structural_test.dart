@@ -254,4 +254,53 @@ void main() {
       );
     });
   });
+
+  group('design lengths', () {
+    final model = {
+      'members': [
+        {'id': 1, 'role': 'column'},
+        {'id': 2, 'role': 'rafter'},
+        {'id': 3, 'role': 'column'},
+      ],
+      'member_design': [
+        {'member': 2, 'lb_pos': 1500.0},
+      ],
+    };
+
+    test('set per role, keep other roles, clear when empty', () {
+      final m = setRoleDesignLengths(model, 'column', {
+        'lc_minor': 2000.0,
+        'lb_pos': null,
+      });
+      expect(m['member_design'], [
+        {'member': 2, 'lb_pos': 1500.0},
+        {'member': 1, 'lc_minor': 2000.0},
+        {'member': 3, 'lc_minor': 2000.0},
+      ]);
+      expect(roleDesignLengths(m, 'column'), {
+        'lc_major': null,
+        'lc_minor': 2000.0,
+        'lb_pos': null,
+        'lb_neg': null,
+      });
+      expect(roleDesignLengths(m, 'rafter')['lb_pos'], 1500.0);
+      final cleared = setRoleDesignLengths(m, 'column', {});
+      expect(cleared['member_design'], [
+        {'member': 2, 'lb_pos': 1500.0},
+      ]);
+      // the input is not changed
+      expect((model['member_design'] as List).length, 1);
+    });
+
+    test('lengths that differ within a role read as unset', () {
+      final m = {
+        ...model,
+        'member_design': [
+          {'member': 1, 'lb_pos': 1000.0},
+          {'member': 3, 'lb_pos': 2000.0},
+        ],
+      };
+      expect(roleDesignLengths(m, 'column')['lb_pos'], isNull);
+    });
+  });
 }

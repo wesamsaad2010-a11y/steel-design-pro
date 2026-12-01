@@ -20,7 +20,8 @@ def test_health_reports_codes_and_module_status(client):
     statuses = {m["key"]: m["status"] for m in data["modules"]}
     assert statuses["projects"] == "AVAILABLE"
     assert statuses["analysis"] == "AVAILABLE"
-    assert statuses["design"] == "NOT_IMPLEMENTED"
+    assert statuses["design"] == "AVAILABLE"
+    assert statuses["connections"] == "NOT_IMPLEMENTED"
 
 
 def test_create_and_get(client):
@@ -110,7 +111,12 @@ def test_import_migrates_old_schema(client):
     del raw["settings"]
     r = client.post("/api/v1/projects/import", json=raw)
     assert r.status_code == 201, r.text
-    assert r.json()["migrations_applied"] == ["0.9.0 -> 1.0.0", "1.0.0 -> 1.1.0", "1.1.0 -> 1.2.0"]
+    assert r.json()["migrations_applied"] == [
+        "0.9.0 -> 1.0.0",
+        "1.0.0 -> 1.1.0",
+        "1.1.0 -> 1.2.0",
+        "1.2.0 -> 1.3.0",
+    ]
     assert r.json()["document"]["settings"]["units"] == "US"
 
 

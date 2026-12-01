@@ -22,6 +22,9 @@ class SectionProperties(BaseModel):
     bf: float | None = None
     tw: float | None = None
     tf: float | None = None
+    # Web clear height used for the h/tw slenderness (AISC Table B4.1): rolled
+    # shapes exclude the fillets; welded shapes use the clear distance.
+    h: float | None = None
     Ix: float
     Iy: float
     Sx: float

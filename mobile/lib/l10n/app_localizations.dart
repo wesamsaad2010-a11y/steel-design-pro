@@ -1891,6 +1891,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some load cases used here are NOT VALIDATED, so these results are NOT VALIDATED either: {cases}'**
   String resultsUseUnvalidated(String cases);
+
+  /// No description provided for @design.
+  ///
+  /// In en, this message translates to:
+  /// **'Design'**
+  String get design;
+
+  /// No description provided for @designIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Member design to AISC 360-22 by the Direct Analysis Method: every combination is analysed second-order with reduced stiffness and notional loads, and every member is checked at every result station.'**
+  String get designIntro;
+
+  /// No description provided for @designNeedsCombos.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate the {method} load combinations first (Loads page).'**
+  String designNeedsCombos(String method);
+
+  /// No description provided for @designLengths.
+  ///
+  /// In en, this message translates to:
+  /// **'Buckling and unbraced lengths'**
+  String get designLengths;
+
+  /// No description provided for @designLengthsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a field empty to use the member length. K = 1 under the Direct Analysis Method. Lateral braces are taken as equally spaced.'**
+  String get designLengthsHelp;
+
+  /// No description provided for @lcMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Lc about x-x, in-plane ({unit})'**
+  String lcMajor(String unit);
+
+  /// No description provided for @lcMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Lc about y-y, out-of-plane ({unit})'**
+  String lcMinor(String unit);
+
+  /// No description provided for @lbPos.
+  ///
+  /// In en, this message translates to:
+  /// **'Lb, flange on local +z: top of beams and rafters ({unit})'**
+  String lbPos(String unit);
+
+  /// No description provided for @lbNeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Lb, flange on local −z: bottom of beams and rafters ({unit})'**
+  String lbNeg(String unit);
+
+  /// No description provided for @memberLength.
+  ///
+  /// In en, this message translates to:
+  /// **'member length'**
+  String get memberLength;
+
+  /// No description provided for @serviceabilityLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Serviceability limits (project criteria)'**
+  String get serviceabilityLimits;
+
+  /// No description provided for @serviceabilityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'AISC 360-22 and ASCE 7-22 give no numerical limits for these checks: enter your project\'s criteria.'**
+  String get serviceabilityHelp;
+
+  /// No description provided for @verticalRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical deflection under L, Lr, S: length / '**
+  String get verticalRatio;
+
+  /// No description provided for @driftRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Column drift under W: height / '**
+  String get driftRatio;
+
+  /// No description provided for @windFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Factor on W cases for drift'**
+  String get windFactor;
+
+  /// No description provided for @runDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Run design'**
+  String get runDesign;
+
+  /// No description provided for @designRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysing every combination and checking the members…'**
+  String get designRunning;
+
+  /// No description provided for @designSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{pass} pass · {fail} fail · {other} not checked'**
+  String designSummary(int pass, int fail, int other);
+
+  /// No description provided for @checkTension.
+  ///
+  /// In en, this message translates to:
+  /// **'Tension'**
+  String get checkTension;
+
+  /// No description provided for @checkCompression.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression'**
+  String get checkCompression;
+
+  /// No description provided for @checkFlexureMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexure x-x'**
+  String get checkFlexureMajor;
+
+  /// No description provided for @checkFlexureMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexure y-y'**
+  String get checkFlexureMinor;
+
+  /// No description provided for @checkShearMajor.
+  ///
+  /// In en, this message translates to:
+  /// **'Shear, web'**
+  String get checkShearMajor;
+
+  /// No description provided for @checkShearMinor.
+  ///
+  /// In en, this message translates to:
+  /// **'Shear, flanges'**
+  String get checkShearMinor;
+
+  /// No description provided for @checkCombined.
+  ///
+  /// In en, this message translates to:
+  /// **'Axial + flexure'**
+  String get checkCombined;
+
+  /// No description provided for @statusPass.
+  ///
+  /// In en, this message translates to:
+  /// **'PASS'**
+  String get statusPass;
+
+  /// No description provided for @statusFail.
+  ///
+  /// In en, this message translates to:
+  /// **'FAIL'**
+  String get statusFail;
+
+  /// No description provided for @statusNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'NOT CHECKED'**
+  String get statusNotChecked;
+
+  /// No description provided for @statusError.
+  ///
+  /// In en, this message translates to:
+  /// **'ERROR'**
+  String get statusError;
+
+  /// No description provided for @checkAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{combination}, x = {x}'**
+  String checkAt(String combination, String x);
+
+  /// No description provided for @serviceability.
+  ///
+  /// In en, this message translates to:
+  /// **'Serviceability'**
+  String get serviceability;
+
+  /// No description provided for @deflectionVertical.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical'**
+  String get deflectionVertical;
+
+  /// No description provided for @deflectionDrift.
+  ///
+  /// In en, this message translates to:
+  /// **'Drift'**
+  String get deflectionDrift;
+
+  /// No description provided for @designLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Green ≤ 0.9 · orange 0.9–1.0 · red > 1.0 or error · grey not checked'**
+  String get designLegend;
+
+  /// No description provided for @designRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} second-order analyses'**
+  String designRuns(int count);
+
+  /// No description provided for @designLengthsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Design lengths saved'**
+  String get designLengthsSaved;
 }
 
 class _AppLocalizationsDelegate

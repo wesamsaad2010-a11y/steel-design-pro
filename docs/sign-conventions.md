@@ -77,3 +77,20 @@ Member deflections (u, v, w) are total local displacements at the stations.
 
 Results units: N and N·mm in the engine; the app shows kN and kN·m (SI) or
 kip and kip·ft (US).
+
+## Member design (Phase 5)
+
+* Design forces are taken at every analysis station, in the member local
+  axes above. Section x-x bending (strong axis) is local My.
+* Positive My compresses the flange on local **+z**: the top flange of a
+  beam or rafter. Its unbraced length is `lb_pos`. Negative My compresses the
+  −z flange (the inside flange of a portal knee), with unbraced length
+  `lb_neg`.
+* For a vertical column local z = −X, so the "+z" flange is the flange
+  facing −X.
+* Demands and capacities are in N and N·mm in the engine; the app shows kN
+  and kN·m (SI) or kip and kip·ft (US). Ratios are demand / available
+  strength (φRn for LRFD, Rn/Ω for ASD).
+* Serviceability displacements are in mm: vertical deflection is the largest
+  global Z displacement along the member; drift is the horizontal movement of
+  the column top relative to its bottom.

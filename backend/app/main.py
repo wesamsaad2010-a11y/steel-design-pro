@@ -11,6 +11,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from steel_engine import __version__ as engine_version
 
 from app.api.v1.analysis import router as analysis_router
+from app.api.v1.design import router as design_router
 from app.api.v1.loads import router as loads_router
 from app.api.v1.modelling import router as modelling_router
 from app.api.v1.routes import router
@@ -25,7 +26,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=engine_version,
         description=(
             "Engineering API for Steel Design Pro: projects, structural model, loads "
-            "(ASCE 7-22) and analysis. Design endpoints arrive in later phases."
+            "(ASCE 7-22), analysis and member design (AISC 360-22)."
         ),
     )
     application.add_middleware(
@@ -42,6 +43,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(modelling_router)
     application.include_router(loads_router)
     application.include_router(analysis_router)
+    application.include_router(design_router)
     return application
 
 

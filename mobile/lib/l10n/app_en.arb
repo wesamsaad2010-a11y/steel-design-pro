@@ -529,5 +529,106 @@
         "type": "String"
       }
     }
-  }
+  },
+  "design": "Design",
+  "designIntro": "Member design to AISC 360-22 by the Direct Analysis Method: every combination is analysed second-order with reduced stiffness and notional loads, and every member is checked at every result station.",
+  "designNeedsCombos": "Generate the {method} load combinations first (Loads page).",
+  "@designNeedsCombos": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "designLengths": "Buckling and unbraced lengths",
+  "designLengthsHelp": "Leave a field empty to use the member length. K = 1 under the Direct Analysis Method. Lateral braces are taken as equally spaced.",
+  "lcMajor": "Lc about x-x, in-plane ({unit})",
+  "@lcMajor": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lcMinor": "Lc about y-y, out-of-plane ({unit})",
+  "@lcMinor": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lbPos": "Lb, flange on local +z: top of beams and rafters ({unit})",
+  "@lbPos": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "lbNeg": "Lb, flange on local −z: bottom of beams and rafters ({unit})",
+  "@lbNeg": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "memberLength": "member length",
+  "serviceabilityLimits": "Serviceability limits (project criteria)",
+  "serviceabilityHelp": "AISC 360-22 and ASCE 7-22 give no numerical limits for these checks: enter your project's criteria.",
+  "verticalRatio": "Vertical deflection under L, Lr, S: length / ",
+  "driftRatio": "Column drift under W: height / ",
+  "windFactor": "Factor on W cases for drift",
+  "runDesign": "Run design",
+  "designRunning": "Analysing every combination and checking the members…",
+  "designSummary": "{pass} pass · {fail} fail · {other} not checked",
+  "@designSummary": {
+    "placeholders": {
+      "pass": {
+        "type": "int"
+      },
+      "fail": {
+        "type": "int"
+      },
+      "other": {
+        "type": "int"
+      }
+    }
+  },
+  "checkTension": "Tension",
+  "checkCompression": "Compression",
+  "checkFlexureMajor": "Flexure x-x",
+  "checkFlexureMinor": "Flexure y-y",
+  "checkShearMajor": "Shear, web",
+  "checkShearMinor": "Shear, flanges",
+  "checkCombined": "Axial + flexure",
+  "statusPass": "PASS",
+  "statusFail": "FAIL",
+  "statusNotChecked": "NOT CHECKED",
+  "statusError": "ERROR",
+  "checkAt": "{combination}, x = {x}",
+  "@checkAt": {
+    "placeholders": {
+      "combination": {
+        "type": "String"
+      },
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "serviceability": "Serviceability",
+  "deflectionVertical": "Vertical",
+  "deflectionDrift": "Drift",
+  "designLegend": "Green ≤ 0.9 · orange 0.9–1.0 · red > 1.0 or error · grey not checked",
+  "designRuns": "{count} second-order analyses",
+  "@designRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "designLengthsSaved": "Design lengths saved"
 }

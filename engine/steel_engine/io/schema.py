@@ -1,4 +1,4 @@
-"""Project file schema (``.sdp.json``), version 1.1.0.
+"""Project file schema (``.sdp.json``), version 1.3.0.
 
 The project file is the source of truth for a project. It is a single JSON
 document validated by these Pydantic models; ``schema/project.schema.json`` is
@@ -6,7 +6,8 @@ generated from them by ``tools/export_schema.py``.
 
 1.0.0 (Phase 1) defined the project envelope. 1.1.0 (Phase 2) adds the
 structural model: materials, sections, nodes, members and supports. Load cases
-and combinations are defined in Phase 3 and must be empty until then.
+and combinations are defined in Phase 3 (1.2.0). 1.3.0 (Phase 5) adds the
+member design inputs (buckling and unbraced lengths).
 """
 
 from __future__ import annotations
@@ -25,10 +26,11 @@ from steel_engine.core.codes import (
     is_supported_edition_set,
 )
 from steel_engine.core.units import UnitSystem
+from steel_engine.model.design import MemberDesignParams
 from steel_engine.model.elements import Material, Member, Node, SectionDef, Support
 from steel_engine.model.loads import Combination, LoadCase
 
-CURRENT_SCHEMA_VERSION = "1.2.0"
+CURRENT_SCHEMA_VERSION = "1.3.0"
 
 
 def _utcnow() -> datetime:
@@ -119,7 +121,7 @@ class TemplateRecord(StrictModel):
 
 
 class ModelData(StrictModel):
-    """Structural model (schema 1.2.0). Units: mm, N, MPa, kg/m^3, degrees."""
+    """Structural model (schema 1.3.0). Units: mm, N, MPa, kg/m^3, degrees."""
 
     plane: Literal["3D", "XZ"] = "3D"
     template: TemplateRecord | None = None
@@ -130,6 +132,9 @@ class ModelData(StrictModel):
     supports: list[Support] = Field(default_factory=list)
     load_cases: list[LoadCase] = Field(default_factory=list)
     combinations: list[Combination] = Field(default_factory=list)
+    member_design: list[MemberDesignParams] = Field(
+        default_factory=list, description="Buckling and unbraced lengths for member design"
+    )
 
     @model_validator(mode="after")
     def _consistency(self) -> ModelData:
@@ -141,6 +146,7 @@ class ModelData(StrictModel):
             ("support node", [str(s.node) for s in self.supports]),
             ("load case", [c.id for c in self.load_cases]),
             ("combination", [c.id for c in self.combinations]),
+            ("member design entry", [str(p.member) for p in self.member_design]),
         ]
         for label, ids in groups:
             dupes = sorted({i for i in ids if ids.count(i) > 1})
@@ -156,6 +162,9 @@ class ModelData(StrictModel):
                 raise ValueError(
                     f"Load case {case.id} references missing nodes {bad_n} or members {bad_m}"
                 )
+        bad = sorted({p.member for p in self.member_design} - member_ids)
+        if bad:
+            raise ValueError(f"Member design entries for missing members {bad}")
         for combo in self.combinations:
             unknown = sorted(set(combo.factors) - case_ids)
             if unknown:

@@ -617,6 +617,91 @@
       "title": "Member",
       "type": "object"
     },
+    "MemberDesignParams": {
+      "additionalProperties": false,
+      "properties": {
+        "lb_neg": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Unbraced length of the flange on the local -z side when it is in compression (bottom flange of beams and rafters), mm",
+          "title": "Lb Neg"
+        },
+        "lb_pos": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Unbraced length of the flange on the local +z side when it is in compression (top flange of beams and rafters), mm",
+          "title": "Lb Pos"
+        },
+        "lc_major": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Buckling length about the major axis x-x, mm",
+          "title": "Lc Major"
+        },
+        "lc_minor": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Buckling length about the minor axis y-y, mm",
+          "title": "Lc Minor"
+        },
+        "lc_torsion": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Torsional buckling length; None = lc_minor",
+          "title": "Lc Torsion"
+        },
+        "member": {
+          "minimum": 1,
+          "title": "Member",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "member"
+      ],
+      "title": "MemberDesignParams",
+      "type": "object"
+    },
     "MemberLoad": {
       "additionalProperties": false,
       "description": "Load on a member.\n\n``direction``: GX/GY/GZ global axes or LX/LY/LZ member local axes.\n``projected``: for global loads on inclined members, the intensity is per\nunit length of the projection perpendicular to the load direction (e.g.\nroof live load per horizontal metre) rather than per member length.\nPositions ``x1``, ``x2`` and ``x`` are fractions of the member length from\nnode i.",
@@ -723,7 +808,7 @@
     },
     "ModelData": {
       "additionalProperties": false,
-      "description": "Structural model (schema 1.2.0). Units: mm, N, MPa, kg/m^3, degrees.",
+      "description": "Structural model (schema 1.3.0). Units: mm, N, MPa, kg/m^3, degrees.",
       "properties": {
         "combinations": {
           "items": {
@@ -744,6 +829,14 @@
             "$ref": "#/$defs/Material"
           },
           "title": "Materials",
+          "type": "array"
+        },
+        "member_design": {
+          "description": "Buckling and unbraced lengths for member design",
+          "items": {
+            "$ref": "#/$defs/MemberDesignParams"
+          },
+          "title": "Member Design",
           "type": "array"
         },
         "members": {
@@ -1159,7 +1252,7 @@
       "$ref": "#/$defs/ResultsData"
     },
     "schema_version": {
-      "default": "1.2.0",
+      "default": "1.3.0",
       "title": "Schema Version",
       "type": "string"
     },

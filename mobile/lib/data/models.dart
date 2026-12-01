@@ -37,6 +37,10 @@ class ProjectDocument {
   String get method => _codes['method'] as String;
   String get units => _settings['units'] as String;
 
+  /// Serviceability limits (project criteria), e.g. vertical_ratio.
+  Map<String, dynamic> get serviceability =>
+      (_settings['serviceability'] as Map<String, dynamic>?) ?? const {};
+
   /// Returns a copy with the given `project` info fields replaced.
   ProjectDocument withProjectInfo(Map<String, dynamic> changes) {
     final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
@@ -59,6 +63,14 @@ class ProjectDocument {
   ProjectDocument withModel(Map<String, dynamic> model) {
     final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
     copy['model'] = jsonDecode(jsonEncode(model));
+    return ProjectDocument(copy);
+  }
+
+  ProjectDocument withServiceability(Map<String, dynamic> limits) {
+    final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
+    (copy['settings'] as Map<String, dynamic>)['serviceability'] = jsonDecode(
+      jsonEncode(limits),
+    );
     return ProjectDocument(copy);
   }
 

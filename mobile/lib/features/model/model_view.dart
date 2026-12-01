@@ -34,6 +34,7 @@ class ModelView extends StatefulWidget {
     this.height = 360,
     this.loadCase,
     this.results,
+    this.memberColors,
   });
 
   final StructuralModel model;
@@ -46,6 +47,9 @@ class ModelView extends StatefulWidget {
 
   /// Analysis results drawn over the model (deformed shape or a diagram).
   final ResultOverlay? results;
+
+  /// Colour per member id (e.g. design status), replacing the role colours.
+  final Map<int, Color>? memberColors;
 
   @override
   State<ModelView> createState() => _ModelViewState();
@@ -139,6 +143,7 @@ class _ModelViewState extends State<ModelView> {
                           selected: widget.selected,
                           loadCase: widget.loadCase,
                           results: widget.results,
+                          memberColors: widget.memberColors,
                           loadColor: scheme.tertiary,
                           background: scheme.surfaceContainerLowest,
                           nodeColor: scheme.onSurface,
@@ -246,6 +251,7 @@ class ModelPainter extends CustomPainter {
     required this.highlight,
     this.loadCase,
     this.results,
+    this.memberColors,
     this.loadColor = const Color(0xFF6A1B9A),
   });
 
@@ -254,6 +260,7 @@ class ModelPainter extends CustomPainter {
   final int? selected;
   final LoadCaseView? loadCase;
   final ResultOverlay? results;
+  final Map<int, Color>? memberColors;
   final Color loadColor;
   final Color background;
   final Color nodeColor;
@@ -272,9 +279,13 @@ class ModelPainter extends CustomPainter {
             ? highlight
             : results != null
             ? nodeColor.withValues(alpha: 0.35)
+            : memberColors != null
+            ? (memberColors![m.id] ?? nodeColor.withValues(alpha: 0.35))
             : (roleColors[m.role] ?? roleColors['other']!)
         ..strokeWidth = isSel
             ? 4
+            : memberColors != null
+            ? 3
             : (m.element == 'truss' || results != null ? 1.4 : 2.2)
         ..strokeCap = StrokeCap.round;
       if (m.section == null && !isSel) {
@@ -403,6 +414,7 @@ class ModelPainter extends CustomPainter {
       old.selected != selected ||
       old.loadCase != loadCase ||
       old.results != results ||
+      old.memberColors != memberColors ||
       old.background != background;
 }
 

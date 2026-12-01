@@ -26,6 +26,7 @@ from steel_engine.analysis.elements import (
     condense,
     geometric_stiffness,
     local_stiffness,
+    string_geometric_stiffness,
 )
 from steel_engine.analysis.linear import (
     AnalysisError,
@@ -162,9 +163,15 @@ def combine(sm: StructureModel, cases: dict[str, LoadCase], combo: Combination) 
     return CaseLoading(nodal, members)
 
 
+_PINNED = {4, 5, 10, 11}  # both bending rotations released at both ends
+
+
 def _k_local(mp: MemberProps, n_axial: float) -> Mat:
     k = local_stiffness(mp.e, mp.g, mp.a, mp.iy, mp.iz, mp.j_tor, mp.length)
-    k += geometric_stiffness(n_axial, mp.length, mp.a, mp.iy, mp.iz)
+    if _PINNED.issubset(mp.released):
+        k += string_geometric_stiffness(n_axial, mp.length)
+    else:
+        k += geometric_stiffness(n_axial, mp.length, mp.a, mp.iy, mp.iz)
     kc, _ = condense(k, np.zeros(12), mp.released)
     return kc
 
@@ -174,11 +181,68 @@ class SecondOrderResult:
     result: LinearResult  # on the subdivided structure
     iterations: int
     amplification: float  # max |u2| / max |u1|
+    loading: CaseLoading  # the loading solved, notional loads included
 
 
-def solve_second_order(sm: StructureModel, cl: CaseLoading, combo_id: str) -> SecondOrderResult:
+class UnstableError(AnalysisError):
+    """Second-order solution impossible; ``axial`` holds the last axial forces
+    of the (subdivided) members, tension positive."""
+
+    def __init__(self, message: str, axial: list[float]) -> None:
+        super().__init__(message)
+        self.axial = axial
+
+
+def _buckling_members(
+    sm_orig: StructureModel,
+    sm_sub: StructureModel,
+    mapping: dict[int, list[SubMember]],
+    axial: list[float],
+) -> list[str]:
+    """Original frame members whose compression exceeds 80 % of their own
+    elastic (Euler) buckling load about the weaker axis, pinned ends."""
+    out = []
+    for mp in sm_orig.members:
+        subs = mapping[mp.id]
+        if len(subs) < 2:
+            continue
+        p = -min(axial[s.sub_index] for s in subs)
+        sp = sm_sub.members[subs[0].sub_index]
+        pe = np.pi**2 * sp.e * min(sp.iy, sp.iz) / mp.length**2
+        if p > 0.8 * pe:
+            out.append(f"member {mp.id} (P = {p / 1e3:.0f} kN, Pe = {pe / 1e3:.0f} kN)")
+    return out
+
+
+@dataclass(frozen=True)
+class Notional:
+    """Notional lateral loads N_i = ratio * Y_i (AISC 360-22 Eq. C2-1) at every
+    node, with Y_i the gravity load at the node, in the horizontal direction
+    (dx, dy)."""
+
+    ratio: float
+    dx: float
+    dy: float
+
+
+def notional_vector(f: Vec, notional: Notional) -> Vec:
+    """Nodal notional loads for the load vector ``f`` (gravity = -fz)."""
+    out = np.zeros_like(f)
+    gravity = -f[2::6]
+    out[0::6] = notional.ratio * notional.dx * gravity
+    out[1::6] = notional.ratio * notional.dy * gravity
+    return out
+
+
+def solve_second_order(
+    sm: StructureModel, cl: CaseLoading, combo_id: str, notional: Notional | None = None
+) -> SecondOrderResult:
     first = Solver(sm)
     f, p_local = first.load_vector(cl)
+    if notional is not None:
+        nv = notional_vector(f, notional)
+        f = f + nv
+        cl = CaseLoading(cl.nodal + nv, cl.members)
     u = first.displacements([f])[0]
     u1 = float(np.max(np.abs(u[0::6] ** 2 + u[1::6] ** 2 + u[2::6] ** 2))) ** 0.5
     axial = _axial(sm, u, p_local, None)
@@ -189,9 +253,10 @@ def solve_second_order(sm: StructureModel, cl: CaseLoading, combo_id: str) -> Se
         try:
             solver = Solver(sm, kg)
         except AnalysisError:
-            raise AnalysisError(
+            raise UnstableError(
                 f"Second-order analysis of {combo_id} failed: the structure is unstable under "
-                "these loads (the axial forces reach the elastic buckling load)"
+                "these loads (the axial forces reach the elastic buckling load)",
+                axial,
             ) from None
         u_new = solver.displacements([f])[0]
         new_axial = _axial(sm, u_new, p_local, k_locals)
@@ -205,7 +270,7 @@ def solve_second_order(sm: StructureModel, cl: CaseLoading, combo_id: str) -> Se
         raise AnalysisError(f"Second-order analysis of {combo_id} did not converge")
     result = solver.result(cl, u, f, p_local, k_locals, details=False)
     u2 = float(np.max(np.abs(u[0::6] ** 2 + u[1::6] ** 2 + u[2::6] ** 2))) ** 0.5
-    return SecondOrderResult(result, it, u2 / u1 if u1 > 0 else 1.0)
+    return SecondOrderResult(result, it, u2 / u1 if u1 > 0 else 1.0, cl)
 
 
 def _axial(
@@ -273,19 +338,42 @@ def map_back(
 
 
 def run_second_order(
-    model: ModelData, combos: list[Combination], segments: int = SEGMENTS
+    model: ModelData,
+    combos: list[Combination],
+    segments: int = SEGMENTS,
+    *,
+    stiffness_factor: float = 1.0,
+    notional: list[Notional | None] | None = None,
+    extra_stations: dict[int, list[float]] | None = None,
 ) -> tuple[StructureModel, list[tuple[Combination, LinearResult, int, float]]]:
+    """Second-order results of each combination on the original members.
+
+    ``stiffness_factor`` and ``notional`` (one entry per combination) apply
+    the reduced stiffness and notional loads of the Direct Analysis Method."""
     sm_orig = build(model)
     sub, mapping = subdivide(model, segments)
-    sm_sub = build(sub)
+    sm_sub = build(sub, stiffness_factor)
     cases = {c.id: c for c in sub.load_cases}
     orig_cases = [case_loading(sm_orig, c) for c in model.load_cases]
-    set_stations(sm_orig, orig_cases)
+    set_stations(sm_orig, orig_cases, extra_stations)
     out = []
-    for cb in combos:
+    for k, cb in enumerate(combos):
         cl_sub = combine(sm_sub, cases, cb)
-        so = solve_second_order(sm_sub, cl_sub, cb.id)
-        res = map_back(sm_orig, sm_sub, mapping, so.result, cl_sub)
-        res.applied = _applied(sm_sub, cl_sub)
+        try:
+            so = solve_second_order(
+                sm_sub, cl_sub, cb.id, None if notional is None else notional[k]
+            )
+        except UnstableError as exc:
+            names = _buckling_members(sm_orig, sm_sub, mapping, exc.axial)
+            if names:
+                raise UnstableError(
+                    f"{exc}. Members near their own flexural buckling load (weak axis, "
+                    f"stiffness used in the analysis): {', '.join(names)}. Use a stiffer "
+                    "section or add bracing",
+                    exc.axial,
+                ) from None
+            raise
+        res = map_back(sm_orig, sm_sub, mapping, so.result, so.loading)
+        res.applied = _applied(sm_sub, so.loading)
         out.append((cb, res, so.iterations, so.amplification))
     return sm_orig, out

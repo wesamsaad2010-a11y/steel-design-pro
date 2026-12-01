@@ -212,3 +212,18 @@ def geometric_stiffness(n_axial: float, length: float, a: float, iy: float, iz: 
     kg[3, 3] = kg[9, 9] = c * ip
     kg[3, 9] = kg[9, 3] = -c * ip
     return kg
+
+
+def string_geometric_stiffness(n_axial: float, length: float) -> Mat:
+    """Geometric stiffness of a pin-ended (truss) member: chord rotation only,
+    N / L on the transverse translations (P-Delta of the member chord).
+
+    A truss member is not subdivided and its own flexural buckling is a
+    member design check (AISC Chapter E), not part of the frame analysis.
+    """
+    kg = np.zeros((12, 12))
+    c = n_axial / length
+    for a, b in ((1, 7), (2, 8)):
+        kg[a, a] = kg[b, b] = c
+        kg[a, b] = kg[b, a] = -c
+    return kg

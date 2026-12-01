@@ -91,6 +91,7 @@ def built_up_i_properties(sec: BuiltUpISection) -> SectionProperties:
         bf=max(bt, bb),
         tw=tw,
         tf=max(tt, tb),
+        h=hw,
         Ix=ix,
         Iy=iy,
         Sx=min(sx_top, sx_bot),
