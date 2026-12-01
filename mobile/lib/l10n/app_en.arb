@@ -450,5 +450,84 @@
     }
   },
   "replaceWindTitle": "Replace the wind load cases?",
-  "replaceWindBody": "The existing wind load cases are replaced, and the load combinations must be generated again."
+  "replaceWindBody": "The existing wind load cases are replaced, and the load combinations must be generated again.",
+  "includeMemberSelfWeight": "Include member self-weight",
+  "includeMemberSelfWeightHelp": "The analysis adds the weight of every member with a section and material to this dead load case.",
+  "analysis": "Analysis",
+  "analysisIntro": "Linear elastic analysis of the load cases and combinations. Results are calculated on demand and are not saved in the project file.",
+  "analysisNeedsLoads": "Add load cases (and combinations) before running the analysis.",
+  "secondOrder": "Second-order analysis (P-Δ and P-δ)",
+  "secondOrderHelp": "Solves each combination on its own, so it is slower. The stiffness reductions and notional loads of the AISC Direct Analysis Method are not applied yet (Phase 5).",
+  "runAnalysis": "Run analysis",
+  "analysisRunning": "Running the analysis…",
+  "resultSet": "Result set",
+  "combinationsGroup": "Combination",
+  "caseGroup": "Load case",
+  "modeDeformed": "Deformed",
+  "maxDisplacementAt": "Max. displacement {value} at node {node}",
+  "@maxDisplacementAt": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "node": {
+        "type": "int"
+      }
+    }
+  },
+  "equilibriumOk": "Equilibrium check passed (residual {ratio})",
+  "@equilibriumOk": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "equilibriumFailed": "Equilibrium check FAILED (residual {ratio})",
+  "@equilibriumFailed": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "secondOrderInfo": "Second-order: {iterations} iterations, displacement amplification {amp}",
+  "@secondOrderInfo": {
+    "placeholders": {
+      "iterations": {
+        "type": "int"
+      },
+      "amp": {
+        "type": "String"
+      }
+    }
+  },
+  "reactions": "Reactions",
+  "node": "Node",
+  "memberValues": "Member {id}: internal forces",
+  "@memberValues": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "tapMemberForValues": "Tap a member on the model to see its internal forces.",
+  "resultSigns": "N > 0 is tension. Forces are in member local axes; moment diagrams are drawn on the tension side. The deformed shape is exaggerated.",
+  "stationX": "x ({unit})",
+  "@stationX": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "resultsUseUnvalidated": "Some load cases used here are NOT VALIDATED, so these results are NOT VALIDATED either: {cases}",
+  "@resultsUseUnvalidated": {
+    "placeholders": {
+      "cases": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -903,4 +903,96 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get replaceWindBody =>
       'سيتم استبدال حالات تحميل الرياح الحالية، ويجب إعادة إنشاء تركيبات الأحمال.';
+
+  @override
+  String get includeMemberSelfWeight => 'تضمين الوزن الذاتي للعناصر';
+
+  @override
+  String get includeMemberSelfWeightHelp =>
+      'يضيف التحليل وزن كل عنصر له قطاع ومادة إلى حالة الحمل الميت هذه.';
+
+  @override
+  String get analysis => 'التحليل';
+
+  @override
+  String get analysisIntro =>
+      'تحليل مرن خطي لحالات الأحمال وتوافيقها. تُحسب النتائج عند الطلب ولا تُحفظ في ملف المشروع.';
+
+  @override
+  String get analysisNeedsLoads =>
+      'أضف حالات الأحمال (والتوافيق) قبل تشغيل التحليل.';
+
+  @override
+  String get secondOrder => 'تحليل من الدرجة الثانية (P-Δ و P-δ)';
+
+  @override
+  String get secondOrderHelp =>
+      'يحل كل توفيقة على حدة، لذلك هو أبطأ. تخفيضات الجساءة والأحمال الافتراضية لطريقة التحليل المباشر في AISC غير مطبقة بعد (المرحلة 5).';
+
+  @override
+  String get runAnalysis => 'تشغيل التحليل';
+
+  @override
+  String get analysisRunning => 'جارٍ التحليل…';
+
+  @override
+  String get resultSet => 'مجموعة النتائج';
+
+  @override
+  String get combinationsGroup => 'توفيقة';
+
+  @override
+  String get caseGroup => 'حالة حمل';
+
+  @override
+  String get modeDeformed => 'الشكل المشوه';
+
+  @override
+  String maxDisplacementAt(String value, int node) {
+    return 'أقصى إزاحة $value عند العقدة $node';
+  }
+
+  @override
+  String equilibriumOk(String ratio) {
+    return 'فحص الاتزان ناجح (المتبقي $ratio)';
+  }
+
+  @override
+  String equilibriumFailed(String ratio) {
+    return 'فحص الاتزان فشل (المتبقي $ratio)';
+  }
+
+  @override
+  String secondOrderInfo(int iterations, String amp) {
+    return 'الدرجة الثانية: $iterations تكرار، تكبير الإزاحة $amp';
+  }
+
+  @override
+  String get reactions => 'ردود الأفعال';
+
+  @override
+  String get node => 'العقدة';
+
+  @override
+  String memberValues(int id) {
+    return 'العنصر $id: القوى الداخلية';
+  }
+
+  @override
+  String get tapMemberForValues =>
+      'اضغط على عنصر في النموذج لعرض قواه الداخلية.';
+
+  @override
+  String get resultSigns =>
+      'N > 0 شد. القوى في المحاور المحلية للعنصر، ومخططات العزوم مرسومة في جهة الشد. الشكل المشوه مكبَّر.';
+
+  @override
+  String stationX(String unit) {
+    return 'x ($unit)';
+  }
+
+  @override
+  String resultsUseUnvalidated(String cases) {
+    return 'بعض حالات الأحمال المستخدمة هنا غير معتمدة (NOT VALIDATED)، لذا هذه النتائج غير معتمدة أيضًا: $cases';
+  }
 }

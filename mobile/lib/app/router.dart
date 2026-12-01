@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../features/analysis/analysis_page.dart';
 import '../features/dashboard/dashboard_page.dart';
 import '../features/loads/loads_page.dart';
 import '../features/model/assign_page.dart';
@@ -43,6 +44,11 @@ GoRouter buildRouter() => GoRouter(
                       path: 'loads',
                       builder: (_, state) =>
                           LoadsPage(projectId: state.pathParameters['id']!),
+                    ),
+                    GoRoute(
+                      path: 'analysis',
+                      builder: (_, state) =>
+                          AnalysisPage(projectId: state.pathParameters['id']!),
                     ),
                     GoRoute(
                       path: 'assign',

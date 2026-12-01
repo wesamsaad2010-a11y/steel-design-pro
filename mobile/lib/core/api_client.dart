@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
+import '../data/analysis.dart';
 import '../data/models.dart';
 import '../data/structural.dart';
 
@@ -242,5 +243,21 @@ class ApiClient {
   ) => _call(() async {
     final r = await _dio.post<List<dynamic>>('/loads/combinations', data: body);
     return r.data!.cast<Map<String, dynamic>>();
+  });
+
+  // ---------------------------------------------------------------- Phase 4
+
+  /// Runs a first-order (or second-order) elastic analysis of [model].
+  /// Second-order runs each combination on its own and can take a while.
+  Future<AnalysisResults> runAnalysis(
+    Map<String, dynamic> model, {
+    bool secondOrder = false,
+  }) => _call(() async {
+    final r = await _dio.post<Map<String, dynamic>>(
+      '/analysis/run',
+      data: {'model': model, 'second_order': secondOrder},
+      options: Options(receiveTimeout: const Duration(minutes: 5)),
+    );
+    return AnalysisResults.fromJson(r.data!);
   });
 }

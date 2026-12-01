@@ -76,6 +76,7 @@ class _LoadFormDialogState extends State<_LoadFormDialog> {
   bool _projected = false;
   bool _reduce = true;
   bool _selfWeight = true;
+  bool _memberSelfWeight = true;
   String _direction = 'X';
   String _periodType = 'steel_moment_frame';
   String _exposure = 'C';
@@ -144,6 +145,7 @@ class _LoadFormDialogState extends State<_LoadFormDialog> {
         'q_kPa': fromDisplayPressure(_v['q']! as double, _units),
         'projected': _projected,
         'single_width': ?width(),
+        'self_weight': _type == 'D' && _memberSelfWeight,
       }),
       LoadGenerator.roofLive => LoadRequest('roof-live', {
         'case_id': _caseId,
@@ -251,6 +253,15 @@ class _LoadFormDialogState extends State<_LoadFormDialog> {
             value: _projected,
             onChanged: (v) => setState(() => _projected = v),
           ),
+          if (_type == 'D')
+            SwitchListTile(
+              key: const Key('load-member-self-weight'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(t.includeMemberSelfWeight),
+              subtitle: Text(t.includeMemberSelfWeightHelp),
+              value: _memberSelfWeight,
+              onChanged: (v) => setState(() => _memberSelfWeight = v),
+            ),
           if (_single) _widthField(t),
         ],
         LoadGenerator.roofLive => [

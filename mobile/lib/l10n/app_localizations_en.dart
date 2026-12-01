@@ -908,4 +908,96 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get replaceWindBody =>
       'The existing wind load cases are replaced, and the load combinations must be generated again.';
+
+  @override
+  String get includeMemberSelfWeight => 'Include member self-weight';
+
+  @override
+  String get includeMemberSelfWeightHelp =>
+      'The analysis adds the weight of every member with a section and material to this dead load case.';
+
+  @override
+  String get analysis => 'Analysis';
+
+  @override
+  String get analysisIntro =>
+      'Linear elastic analysis of the load cases and combinations. Results are calculated on demand and are not saved in the project file.';
+
+  @override
+  String get analysisNeedsLoads =>
+      'Add load cases (and combinations) before running the analysis.';
+
+  @override
+  String get secondOrder => 'Second-order analysis (P-Δ and P-δ)';
+
+  @override
+  String get secondOrderHelp =>
+      'Solves each combination on its own, so it is slower. The stiffness reductions and notional loads of the AISC Direct Analysis Method are not applied yet (Phase 5).';
+
+  @override
+  String get runAnalysis => 'Run analysis';
+
+  @override
+  String get analysisRunning => 'Running the analysis…';
+
+  @override
+  String get resultSet => 'Result set';
+
+  @override
+  String get combinationsGroup => 'Combination';
+
+  @override
+  String get caseGroup => 'Load case';
+
+  @override
+  String get modeDeformed => 'Deformed';
+
+  @override
+  String maxDisplacementAt(String value, int node) {
+    return 'Max. displacement $value at node $node';
+  }
+
+  @override
+  String equilibriumOk(String ratio) {
+    return 'Equilibrium check passed (residual $ratio)';
+  }
+
+  @override
+  String equilibriumFailed(String ratio) {
+    return 'Equilibrium check FAILED (residual $ratio)';
+  }
+
+  @override
+  String secondOrderInfo(int iterations, String amp) {
+    return 'Second-order: $iterations iterations, displacement amplification $amp';
+  }
+
+  @override
+  String get reactions => 'Reactions';
+
+  @override
+  String get node => 'Node';
+
+  @override
+  String memberValues(int id) {
+    return 'Member $id: internal forces';
+  }
+
+  @override
+  String get tapMemberForValues =>
+      'Tap a member on the model to see its internal forces.';
+
+  @override
+  String get resultSigns =>
+      'N > 0 is tension. Forces are in member local axes; moment diagrams are drawn on the tension side. The deformed shape is exaggerated.';
+
+  @override
+  String stationX(String unit) {
+    return 'x ($unit)';
+  }
+
+  @override
+  String resultsUseUnvalidated(String cases) {
+    return 'Some load cases used here are NOT VALIDATED, so these results are NOT VALIDATED either: $cases';
+  }
 }

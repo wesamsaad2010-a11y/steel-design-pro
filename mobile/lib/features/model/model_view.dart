@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/analysis.dart';
 import '../../data/structural.dart';
 import '../../l10n/app_localizations.dart';
 import 'model_labels.dart';
@@ -32,6 +33,7 @@ class ModelView extends StatefulWidget {
     this.onSelect,
     this.height = 360,
     this.loadCase,
+    this.results,
   });
 
   final StructuralModel model;
@@ -41,6 +43,9 @@ class ModelView extends StatefulWidget {
 
   /// Load case drawn as arrows on the model, if any.
   final LoadCaseView? loadCase;
+
+  /// Analysis results drawn over the model (deformed shape or a diagram).
+  final ResultOverlay? results;
 
   @override
   State<ModelView> createState() => _ModelViewState();
@@ -133,6 +138,7 @@ class _ModelViewState extends State<ModelView> {
                           view: _view,
                           selected: widget.selected,
                           loadCase: widget.loadCase,
+                          results: widget.results,
                           loadColor: scheme.tertiary,
                           background: scheme.surfaceContainerLowest,
                           nodeColor: scheme.onSurface,
@@ -239,6 +245,7 @@ class ModelPainter extends CustomPainter {
     required this.nodeColor,
     required this.highlight,
     this.loadCase,
+    this.results,
     this.loadColor = const Color(0xFF6A1B9A),
   });
 
@@ -246,6 +253,7 @@ class ModelPainter extends CustomPainter {
   final ViewProjection view;
   final int? selected;
   final LoadCaseView? loadCase;
+  final ResultOverlay? results;
   final Color loadColor;
   final Color background;
   final Color nodeColor;
@@ -262,8 +270,12 @@ class ModelPainter extends CustomPainter {
       final paint = Paint()
         ..color = isSel
             ? highlight
+            : results != null
+            ? nodeColor.withValues(alpha: 0.35)
             : (roleColors[m.role] ?? roleColors['other']!)
-        ..strokeWidth = isSel ? 4 : (m.element == 'truss' ? 1.4 : 2.2)
+        ..strokeWidth = isSel
+            ? 4
+            : (m.element == 'truss' || results != null ? 1.4 : 2.2)
         ..strokeCap = StrokeCap.round;
       if (m.section == null && !isSel) {
         _dashed(canvas, a, b, paint);
@@ -298,6 +310,7 @@ class ModelPainter extends CustomPainter {
       }
     }
     if (loadCase != null) _paintLoads(canvas, fit, loadCase!);
+    if (results != null) results!.paint(canvas, fit, model, size);
   }
 
   /// Arrows pointing in the load direction, ending at the loaded point.
@@ -389,6 +402,7 @@ class ModelPainter extends CustomPainter {
       old.view != view ||
       old.selected != selected ||
       old.loadCase != loadCase ||
+      old.results != results ||
       old.background != background;
 }
 
@@ -420,5 +434,234 @@ class RoleLegend extends StatelessWidget {
         Text(t.dashedUnassigned, style: Theme.of(context).textTheme.labelSmall),
       ],
     );
+  }
+}
+
+/// A result set drawn on the model: the deformed shape (exaggerated) or an
+/// internal-force diagram. Diagrams are drawn normal to the member along the
+/// local axis of the force; moments are drawn on the tension side (positive
+/// My toward local -z, positive Mz toward local -y).
+class ResultOverlay {
+  ResultOverlay({
+    required this.results,
+    required this.set,
+    required this.mode,
+    required this.label,
+    this.positive = const Color(0xFF1565C0),
+    this.negative = const Color(0xFFC62828),
+    this.textColor = const Color(0xFF212121),
+  });
+
+  final AnalysisResults results;
+  final ResultSet set;
+  final ResultMode mode;
+
+  /// Formats an engine value (N, N·mm or mm) with its display unit.
+  final String Function(double) label;
+  final Color positive;
+  final Color negative;
+  final Color textColor;
+
+  static const maxPixels = 28.0;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ResultOverlay &&
+      identical(other.results, results) &&
+      identical(other.set, set) &&
+      other.mode == mode;
+
+  @override
+  int get hashCode => Object.hash(results, set, mode);
+
+  /// Local axis (row of local_axes) and sign along which [mode] is drawn.
+  (int, double) get _axis => switch (mode) {
+    ResultMode.momentY => (2, -1.0),
+    ResultMode.momentZ => (1, -1.0),
+    ResultMode.shearY => (1, 1.0),
+    _ => (2, 1.0),
+  };
+
+  Size _size = Size.infinite;
+
+  void paint(Canvas canvas, FittedView fit, StructuralModel model, Size size) {
+    _size = size;
+    if (mode == ResultMode.deformed) {
+      _deformed(canvas, fit, model);
+    } else {
+      _diagram(canvas, fit, model);
+    }
+  }
+
+  /// Screen pixels per model mm (largest over the three global axes).
+  static double _pxPerMm(FittedView fit) {
+    final o = fit.project(0, 0, 0);
+    var out = 0.0;
+    for (final d in [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)]) {
+      final p = fit.project(d.$1 * 1000, d.$2 * 1000, d.$3 * 1000);
+      out = math.max(out, (p - o).distance / 1000);
+    }
+    return out;
+  }
+
+  static (double, double, double) _along(ModelNode a, ModelNode b, double f) =>
+      (a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f);
+
+  void _deformed(Canvas canvas, FittedView fit, StructuralModel model) {
+    final nodes = {for (final n in model.nodes) n.id: n};
+    var maxD = 0.0;
+    for (final rows in set.deflections.values) {
+      for (final r in rows) {
+        maxD = math.max(
+          maxD,
+          math.sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2]),
+        );
+      }
+    }
+    if (maxD <= 0 || nodes.isEmpty) return;
+    // scale so the largest displacement is drawn as [maxPixels]
+    final pxPerMm = _pxPerMm(fit);
+    if (pxPerMm <= 0) return;
+    final factor = maxPixels / pxPerMm / maxD;
+    final paint = Paint()
+      ..color = positive
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+    for (final m in model.members) {
+      final st = results.members[m.id];
+      final rows = set.deflections[m.id];
+      final a = nodes[m.nodeI], b = nodes[m.nodeJ];
+      if (st == null || rows == null || a == null || b == null) continue;
+      final ax = st.localAxes;
+      final path = Path();
+      for (var k = 0; k < st.stations.length; k++) {
+        final (x, y, z) = _along(a, b, st.stations[k] / st.length);
+        final d = rows[k];
+        double g(int i) =>
+            (d[0] * ax[0][i] + d[1] * ax[1][i] + d[2] * ax[2][i]) * factor;
+        final p = fit.project(x + g(0), y + g(1), z + g(2));
+        k == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
+      }
+      canvas.drawPath(path, paint);
+    }
+    final n = nodes[set.maxNode];
+    final u = set.displacements[set.maxNode];
+    if (n != null && u != null) {
+      final p = fit.project(
+        n.x + u[0] * factor,
+        n.y + u[1] * factor,
+        n.z + u[2] * factor,
+      );
+      canvas.drawCircle(p, 3, Paint()..color = positive);
+      _text(canvas, p + const Offset(4, -14), label(set.maxDisplacement));
+    }
+  }
+
+  void _diagram(Canvas canvas, FittedView fit, StructuralModel model) {
+    final col = mode.column!;
+    final nodes = {for (final n in model.nodes) n.id: n};
+    var maxV = 0.0;
+    for (final rows in set.forces.values) {
+      for (final r in rows) {
+        maxV = math.max(maxV, r[col].abs());
+      }
+    }
+    if (maxV <= 0) return;
+    final (axis, sign) = _axis;
+    final scale = maxPixels / maxV;
+    final pxPerMm = _pxPerMm(fit);
+    final labelled = model.members.length <= 24;
+    (Offset, String)? extreme;
+    var extremeAbs = 0.0;
+    for (final m in model.members) {
+      final st = results.members[m.id];
+      final rows = set.forces[m.id];
+      final a = nodes[m.nodeI], b = nodes[m.nodeJ];
+      if (st == null || rows == null || a == null || b == null) continue;
+      final dir = st.localAxes[axis];
+      final (mx, my, mz) = _along(a, b, 0.5);
+      final pm = fit.project(mx, my, mz);
+      final screen =
+          fit.project(
+            mx + dir[0] * 1000,
+            my + dir[1] * 1000,
+            mz + dir[2] * 1000,
+          ) -
+          pm;
+      // skip when the drawing axis points (almost) out of the screen
+      if (screen.distance < 0.15 * pxPerMm * 1000) continue;
+      final unit = screen / screen.distance * sign;
+      final base = [
+        for (final x in st.stations)
+          (() {
+            final (px, py, pz) = _along(a, b, x / st.length);
+            return fit.project(px, py, pz);
+          })(),
+      ];
+      final tips = [
+        for (var k = 0; k < base.length; k++)
+          base[k] + unit * (rows[k][col] * scale),
+      ];
+      // fill each strip with the colour of its sign
+      for (var k = 0; k + 1 < base.length; k++) {
+        final v = rows[k][col] + rows[k + 1][col];
+        final quad = Path()
+          ..moveTo(base[k].dx, base[k].dy)
+          ..lineTo(tips[k].dx, tips[k].dy)
+          ..lineTo(tips[k + 1].dx, tips[k + 1].dy)
+          ..lineTo(base[k + 1].dx, base[k + 1].dy)
+          ..close();
+        canvas.drawPath(
+          quad,
+          Paint()
+            ..color = (v >= 0 ? positive : negative).withValues(alpha: 0.22),
+        );
+      }
+      final outline = Path()..moveTo(base.first.dx, base.first.dy);
+      for (final p in tips) {
+        outline.lineTo(p.dx, p.dy);
+      }
+      outline.lineTo(base.last.dx, base.last.dy);
+      canvas.drawPath(
+        outline,
+        Paint()
+          ..color = positive
+          ..strokeWidth = 1.3
+          ..style = PaintingStyle.stroke,
+      );
+      var best = 0;
+      for (var k = 1; k < rows.length; k++) {
+        if (rows[k][col].abs() > rows[best][col].abs()) best = k;
+      }
+      final v = rows[best][col];
+      if (v.abs() > extremeAbs) {
+        extremeAbs = v.abs();
+        extreme = (tips[best], label(v));
+      }
+      if (labelled && v.abs() > 0.05 * maxV) {
+        _text(canvas, tips[best] + unit * 4, label(v));
+      }
+    }
+    if (!labelled && extreme != null) {
+      _text(canvas, extreme.$1, extreme.$2);
+    }
+  }
+
+  void _text(Canvas canvas, Offset at, String s) {
+    final tp = TextPainter(
+      text: TextSpan(
+        text: s,
+        style: TextStyle(fontSize: 10, color: textColor),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    // keep the label inside the canvas
+    final x = (at.dx - tp.width / 2)
+        .clamp(2.0, math.max(2.0, _size.width - tp.width - 2))
+        .toDouble();
+    final y = (at.dy - tp.height / 2)
+        .clamp(2.0, math.max(2.0, _size.height - tp.height - 2))
+        .toDouble();
+    tp.paint(canvas, Offset(x, y));
   }
 }

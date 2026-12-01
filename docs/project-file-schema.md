@@ -59,6 +59,8 @@ Load case: `{id, name, type, self_weight, nodal_loads, member_loads,
 generated_by, status, notes}`.
 
 - `id`: 1–20 characters `A-Z a-z 0-9 _ . + -`, unique in the model.
+- `self_weight` (dead cases only): when `true`, the analysis adds the weight
+  of every member, A × density × g, as a uniform load in −Z.
 - `type` (ASCE 7-22 Section 2.2): `D` dead, `L` live, `Lr` roof live, `S`
   snow, `R` rain, `W` wind, `E` seismic. Snow and rain generators are deferred;
   snow cases are refused by the combination generator.
@@ -79,4 +81,12 @@ the dead load factors. Every case named in `factors` must exist; changing the
 load cases clears the stored combinations in the app.
 
 Migration 1.1.0 → 1.2.0 adds empty `load_cases` and `combinations`.
+
+## Analysis results (Phase 4)
+
+Analysis results are not stored in the project file: `results.analysis`
+stays empty. The API (`POST /api/v1/analysis/run`) computes them on demand
+from the saved model, because a full set for a building with many
+combinations runs to several megabytes. Result signs are in
+[sign-conventions.md](sign-conventions.md).
 

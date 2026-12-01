@@ -27,7 +27,14 @@ US values are converted with exact factors (1 in = 25.4 mm,
 ## Member local axes
 
 * Local x runs from `node_i` to `node_j`.
-* `beta` is the roll angle (degrees) of the section about local x.
+* For a member that is not vertical, local z is the component of global Z
+  normal to x (pointing up), and y = z × x.
+* For a vertical member, y = global Y and z = x × y (a column from bottom to
+  top has z = −X).
+* `beta` is the roll angle (degrees) of the section about local x (right-hand
+  rule); it rotates y and z.
+* The section's major axis x-x bends about local y (web along local z):
+  section Ix is used as the local Iy and section Iy as the local Iz.
 * End releases (`release_i`, `release_j`): `true` means the moment or torque
   is **not** transferred at that end. Truss elements carry axial force only.
 
@@ -46,3 +53,27 @@ US values are converted with exact factors (1 in = 25.4 mm,
 `ux, uy, uz, rx, ry, rz` = `true` means that global displacement or rotation
 is restrained. "Pinned" restrains the three translations; "fixed" restrains
 all six.
+
+## Analysis results (Phase 4)
+
+Internal forces are given per member at stations measured from end i, in
+member local axes:
+
+| Component | Meaning |
+|---|---|
+| N | Axial force, positive in **tension** |
+| Vy, Vz | Shear on the +x cut face, positive along +y / +z |
+| T | Torque on the +x cut face, right-hand rule about +x |
+| My | Bending about local y; positive puts the **−z fibre in tension** (sagging for a horizontal beam) |
+| Mz | Bending about local z; positive puts the **−y fibre in tension** |
+
+With these signs w'' = My / EIy and v'' = Mz / EIz. The app draws moment
+diagrams on the tension side (positive My toward −z, positive Mz toward −y)
+and shear and axial diagrams along +z (+y for Vy).
+
+Displacements are global (ux, uy, uz in mm; rx, ry, rz in rad). Reactions are
+the global forces and moments that the supports apply to the structure.
+Member deflections (u, v, w) are total local displacements at the stations.
+
+Results units: N and N·mm in the engine; the app shows kN and kN·m (SI) or
+kip and kip·ft (US).

@@ -32,7 +32,9 @@ def test_run_first_and_second_order(client):
     assert len(res["cases"]) == 2 and len(res["combinations"]) == len(model["combinations"])
     assert all(c["equilibrium"]["ok"] for c in res["cases"] + res["combinations"])
     dead = res["cases"][0]
-    assert sum(r[3] for r in dead["reactions"]) == pytest.approx(-dead["equilibrium"]["applied"][2], rel=1e-5)
+    assert sum(r[3] for r in dead["reactions"]) == pytest.approx(
+        -dead["equilibrium"]["applied"][2], rel=1e-5
+    )
     r2 = client.post(
         "/api/v1/analysis/run",
         json={"model": model, "second_order": True},
