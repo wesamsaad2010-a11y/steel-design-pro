@@ -7,6 +7,8 @@
 
 import 'dart:convert';
 
+import 'structural.dart';
+
 class ProjectDocument {
   ProjectDocument(Map<String, dynamic> json)
     : json = Map.unmodifiable(jsonDecode(jsonEncode(json)) as Map);
@@ -47,6 +49,16 @@ class ProjectDocument {
     if (method != null) {
       (copy['codes'] as Map<String, dynamic>)['method'] = method;
     }
+    return ProjectDocument(copy);
+  }
+
+  StructuralModel get model =>
+      StructuralModel(json['model'] as Map<String, dynamic>? ?? const {});
+
+  /// Returns a copy whose `model` map is replaced by [model].
+  ProjectDocument withModel(Map<String, dynamic> model) {
+    final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
+    copy['model'] = jsonDecode(jsonEncode(model));
     return ProjectDocument(copy);
   }
 

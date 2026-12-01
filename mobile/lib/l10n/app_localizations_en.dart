@@ -283,4 +283,372 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get edit => 'Edit';
+
+  @override
+  String andMore(int count) {
+    return '…and $count more';
+  }
+
+  @override
+  String get assignHelp =>
+      'Choose a section and a material for each member type. All members of that type get the same assignment. Sections are checked by the engine when you save.';
+
+  @override
+  String get assignmentsSaved => 'Sections and materials saved';
+
+  @override
+  String get baseFixed => 'Fixed';
+
+  @override
+  String get basePinned => 'Pinned';
+
+  @override
+  String get calculateProperties => 'Calculate properties';
+
+  @override
+  String get choose => 'Choose';
+
+  @override
+  String get chooseSection => 'Choose a section';
+
+  @override
+  String get coldFormedNote =>
+      'Out-to-out dimensions with base-metal thickness t and inside bend radius R. Gross-section properties only; effective widths (AISI S100) are part of member design in Phase 5.';
+
+  @override
+  String get dashedUnassigned => 'Dashed: no section yet';
+
+  @override
+  String get dimBottomFlangeThickness => 'Bottom flange thickness';
+
+  @override
+  String get dimBottomFlangeWidth => 'Bottom flange width';
+
+  @override
+  String get dimDepth => 'Depth';
+
+  @override
+  String get dimFlangeWidth => 'Flange width';
+
+  @override
+  String get dimInsideRadius => 'Inside bend radius R';
+
+  @override
+  String get dimLip => 'Lip';
+
+  @override
+  String get dimThickness => 'Thickness t';
+
+  @override
+  String get dimTopFlangeThickness => 'Top flange thickness';
+
+  @override
+  String get dimTopFlangeWidth => 'Top flange width';
+
+  @override
+  String get dimWebThickness => 'Web thickness';
+
+  @override
+  String get elementFrame => 'Frame element';
+
+  @override
+  String get elementTruss => 'Truss element (axial only)';
+
+  @override
+  String get fieldBase => 'Column bases';
+
+  @override
+  String get fieldBays => 'Number of bays';
+
+  @override
+  String get fieldBracingBays => 'Braced bays';
+
+  @override
+  String get fieldCantileverLeft => 'Cantilever left';
+
+  @override
+  String get fieldCantileverRight => 'Cantilever right';
+
+  @override
+  String get fieldColumnHeight => 'Column height';
+
+  @override
+  String get fieldDepth => 'Truss depth';
+
+  @override
+  String get fieldEaveHeight => 'Eave height';
+
+  @override
+  String get fieldLength => 'Building length';
+
+  @override
+  String get fieldPanels => 'Number of panels';
+
+  @override
+  String get fieldPattern => 'Truss type';
+
+  @override
+  String get fieldRidgeHeight => 'Ridge height';
+
+  @override
+  String get fieldRoof => 'Roof shape';
+
+  @override
+  String get fieldSingleFrame => 'One 2D frame only';
+
+  @override
+  String get fieldSlope => 'Roof slope';
+
+  @override
+  String get fieldSpan => 'Span';
+
+  @override
+  String get fieldSpans => 'Spans across the width';
+
+  @override
+  String get fieldWidth => 'Building width';
+
+  @override
+  String get generateGeometry => 'Generate geometry';
+
+  @override
+  String get generatePreview => 'Generate preview';
+
+  @override
+  String get geometrySaved => 'Geometry saved to the project';
+
+  @override
+  String get geometryWizard => 'Geometry templates';
+
+  @override
+  String get helpBracingBays =>
+      'Bay numbers with roof and wall X-bracing, e.g. 1, 8';
+
+  @override
+  String get helpRidgeHeight => 'For a mono-slope roof: the high eave';
+
+  @override
+  String get helpSlope => 'Rise per run toward +X, e.g. 5 = 5 %';
+
+  @override
+  String get helpSpans =>
+      'Leave empty for one span, or list widths, e.g. 12, 12';
+
+  @override
+  String invalidList(String field) {
+    return 'Check the list in “$field”';
+  }
+
+  @override
+  String get invalidNumber => 'Enter a number';
+
+  @override
+  String issueCount(String code, int count) {
+    return '$code · $count';
+  }
+
+  @override
+  String get lengthLabel => 'Length';
+
+  @override
+  String get material => 'Material';
+
+  @override
+  String get member => 'Member';
+
+  @override
+  String memberCount(int count) {
+    return '$count members';
+  }
+
+  @override
+  String get mixed => 'Mixed';
+
+  @override
+  String get modelCheck => 'Model check';
+
+  @override
+  String get modelCheckOffline => 'The model check needs the engine server.';
+
+  @override
+  String get modelCheckPassed => 'No problems found in the model';
+
+  @override
+  String modelCheckSummary(int errors, int warnings) {
+    return '$errors errors · $warnings warnings';
+  }
+
+  @override
+  String modelCounts(int nodes, int members, int supports) {
+    return '$nodes nodes · $members members · $supports supports';
+  }
+
+  @override
+  String get mustBePositive => 'Must be greater than zero';
+
+  @override
+  String get noGeometry => 'No geometry yet';
+
+  @override
+  String get noGeometryHelp =>
+      'Generate a frame building, canopy or truss from a template.';
+
+  @override
+  String get noSectionSources =>
+      'No section sources are available on the engine server.';
+
+  @override
+  String get noSectionsFound => 'No sections found';
+
+  @override
+  String get nodes => 'Nodes';
+
+  @override
+  String get notAssigned => 'Not assigned';
+
+  @override
+  String get notImported => 'not imported';
+
+  @override
+  String get notValidated => 'NOT VALIDATED';
+
+  @override
+  String get plane2d => '2D frame (XZ)';
+
+  @override
+  String get plane3d => '3D model';
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get regenerateGeometry => 'Change geometry';
+
+  @override
+  String get replace => 'Replace';
+
+  @override
+  String replaceGeometryBody(int count) {
+    return 'The project already has $count members. Saving replaces its nodes, members and supports, including their section assignments. Section definitions are kept.';
+  }
+
+  @override
+  String get replaceGeometryTitle => 'Replace the existing geometry?';
+
+  @override
+  String get resetView => 'Reset view';
+
+  @override
+  String get roleBeam => 'Beams';
+
+  @override
+  String get roleBrace => 'Bracing';
+
+  @override
+  String get roleColumn => 'Columns';
+
+  @override
+  String get roleEaveStrut => 'Eave struts';
+
+  @override
+  String get roleOther => 'Other';
+
+  @override
+  String get roleRafter => 'Rafters';
+
+  @override
+  String get roleStrut => 'Struts';
+
+  @override
+  String get roleTrussChord => 'Truss chords';
+
+  @override
+  String get roleTrussWeb => 'Truss web members';
+
+  @override
+  String get roofFlat => 'Flat';
+
+  @override
+  String get roofGable => 'Gable (two slopes)';
+
+  @override
+  String get roofMonoSlope => 'Mono-slope';
+
+  @override
+  String get saveToProject => 'Save to project';
+
+  @override
+  String get searchSections => 'Search, e.g. W18 or IPE 300';
+
+  @override
+  String get section => 'Section';
+
+  @override
+  String get sectionFamily => 'Section type';
+
+  @override
+  String get sectionsAndMaterials => 'Sections and materials';
+
+  @override
+  String get sourceLabel => 'Source';
+
+  @override
+  String get structuralModel => 'Structural model';
+
+  @override
+  String get sumFrameSpacing => 'Frame spacing';
+
+  @override
+  String get sumFrames => 'Frames';
+
+  @override
+  String get sumPanelLength => 'Panel length';
+
+  @override
+  String get sumRoofSlope => 'Roof slope';
+
+  @override
+  String get sumRoofSlopeLeft => 'Left roof slope';
+
+  @override
+  String get sumRoofSlopeRight => 'Right roof slope';
+
+  @override
+  String get sumSpans => 'Spans';
+
+  @override
+  String get templateCanopy => 'Canopy';
+
+  @override
+  String get templateFrameBuilding => 'Frame building';
+
+  @override
+  String get templateNote =>
+      'Templates create nodes, members and supports only. Sections, loads and analysis come next; nothing here is a design result.';
+
+  @override
+  String get templateTruss => 'Truss';
+
+  @override
+  String get useSection => 'Use this section';
+
+  @override
+  String get view3d => '3D view';
+
+  @override
+  String get viewFront => 'Front view (XZ)';
+
+  @override
+  String get viewHint2d =>
+      'Drag to pan · pinch or scroll to zoom · tap a member';
+
+  @override
+  String get viewHint3d =>
+      'Drag to rotate · two fingers to pan · pinch or scroll to zoom · tap a member';
+
+  @override
+  String get viewPlan => 'Plan view (XY)';
+
+  @override
+  String get viewSide => 'Side view (YZ)';
 }

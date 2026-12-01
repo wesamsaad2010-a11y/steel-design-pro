@@ -11,6 +11,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steel_design_pro/core/api_client.dart';
 import 'package:steel_design_pro/data/models.dart';
+import 'package:steel_design_pro/data/structural.dart';
+import 'package:steel_design_pro/features/model/model_edits.dart';
 
 void main() {
   final server = Platform.environment['SDP_TEST_SERVER'];
@@ -31,6 +33,93 @@ void main() {
         h.modules.firstWhere((m) => m.key == 'analysis').available,
         isFalse,
       );
+      expect(
+        h.modules.firstWhere((m) => m.key == 'modelling').available,
+        isTrue,
+      );
+    });
+
+    test('materials and section families', () async {
+      final mats = await api.materials();
+      expect(
+        mats.map((m) => m.id),
+        containsAll(['A992', 'S355', 'A653-SS50-1']),
+      );
+      final fams = await api.sectionFamilies();
+      expect(fams.firstWhere((f) => f.key == 'BUILT_UP_I').available, isTrue);
+      final w = fams.firstWhere((f) => f.key == 'W');
+      if (w.available) {
+        final hits = await api.searchSections(
+          'aisc',
+          family: 'W',
+          query: 'W18X35',
+        );
+        expect(hits.first.designation, 'W18X35');
+      }
+      final ipe = fams.firstWhere((f) => f.key == 'IPE');
+      if (ipe.available) {
+        final hits = await api.searchSections(
+          'en',
+          family: 'IPE',
+          query: 'IPE 300',
+        );
+        expect(hits.map((h) => h.designation), contains('IPE 300'));
+      }
+      final bu = await api.sectionProperties({
+        'kind': 'built_up_i',
+        'id': 'B1',
+        'd': 600,
+        'bf_top': 200,
+        'tf_top': 12,
+        'bf_bot': 200,
+        'tf_bot': 12,
+        'tw': 8,
+      });
+      // A = 2 x 200 x 12 + (600 - 24) x 8
+      expect(bu['A'], closeTo(9408, 1e-6));
+    });
+
+    test('template -> save -> assign -> check', () async {
+      final params = <String, dynamic>{
+        'roof': 'gable',
+        'width': 24000,
+        'eave_height': 7000,
+        'ridge_height': 8200,
+        'single_frame': true,
+      };
+      final gen = await api.generateTemplate('frame-building', params);
+      expect(StructuralModel(gen.model).roleCounts, {'column': 2, 'rafter': 2});
+      final created = await api.createProject(NewProjectRequest(name: 'Frame'));
+      var model = applyTemplate(
+        created.document.model.json,
+        'frame-building',
+        params,
+        gen,
+      );
+      for (final role in ['column', 'rafter']) {
+        model = assignRole(
+          model,
+          role,
+          section: {
+            'kind': 'built_up_i',
+            'd': 600,
+            'bf_top': 200,
+            'tf_top': 12,
+            'bf_bot': 200,
+            'tf_bot': 12,
+            'tw': 8,
+          },
+          materialId: 'A572-50',
+        );
+      }
+      final saved = await api.saveProject(
+        created.document.withModel(model),
+        expectedVersion: created.version,
+      );
+      expect(saved.document.model.members, hasLength(4));
+      expect(saved.document.model.sections, hasLength(1));
+      final issues = await api.checkModel(saved.document.model.json);
+      expect(issues, isEmpty);
     });
 
     test(

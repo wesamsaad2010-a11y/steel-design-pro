@@ -7,13 +7,16 @@ name = "steel-engine"
 version = "0.1.0"
 description = "Steel Design Pro calculation engine (pure Python, no web or UI code)"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2.7"]
+dependencies = ["pydantic>=2.7", "sectionproperties>=3.10"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff", "mypy", "jsonschema"]
+dev = ["pytest>=8", "ruff", "mypy", "jsonschema", "openpyxl"]
 
 [tool.setuptools.packages.find]
 include = ["steel_engine*"]
+
+[tool.setuptools.package-data]
+steel_engine = ["data/sections/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

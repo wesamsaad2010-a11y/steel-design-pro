@@ -58,7 +58,8 @@ def test_arabic_text_round_trip():
         ({"codes": {"method": "WSD"}}, "LRFD"),
         ({"project": {"risk_category": "V"}}, "risk_category"),
         ({"surprise": 1}, "Extra inputs"),
-        ({"model": {"nodes": [{"id": 1}]}}, "must be empty"),
+        ({"model": {"load_cases": [{"id": 1}]}}, "must be empty"),
+        ({"model": {"nodes": [{"id": 1, "x": 0, "y": 0, "z": 0}] * 2}}, "Duplicate node"),
     ],
 )
 def test_invalid_input_rejected(patch, message):
@@ -79,7 +80,7 @@ def test_migration_from_0_9_0():
     raw["project"]["units"] = "US"
     del raw["settings"]
     project, applied = project_from_dict(raw)
-    assert applied == ["0.9.0 -> 1.0.0"]
+    assert applied == ["0.9.0 -> 1.0.0", "1.0.0 -> 1.1.0"]
     assert project.settings.units.value == "US"
 
 
@@ -111,3 +112,17 @@ def test_content_hash_ignores_metadata_but_not_inputs():
     assert content_hash(renamed) == content_hash(p)
     asd = p.model_copy(update={"codes": p.codes.model_copy(update={"method": DesignMethod.ASD})})
     assert content_hash(asd) != content_hash(p)
+
+
+def test_phase1_file_migrates_to_1_1_0():
+    """A project file saved by the Phase 1 release (schema 1.0.0)."""
+    from pathlib import Path
+
+    from steel_engine.io import load_project
+
+    path = Path(__file__).resolve().parents[1] / "fixtures" / "phase1_schema_1_0_0.sdp.json"
+    project, applied = load_project(path)
+    assert applied == ["1.0.0 -> 1.1.0"]
+    assert project.model.plane == "3D"
+    assert project.model.nodes == []
+    assert project.project.name == "Phase 1 warehouse"

@@ -64,7 +64,8 @@ void main() {
     expect(api.lastCreate!.name, 'Gable warehouse');
     expect(api.lastCreate!.method, 'ASD');
     expect(find.text('Workflow'), findsOneWidget);
-    expect(find.text('Planned for Phase 2'), findsWidgets);
+    expect(find.text('Planned for Phase 3'), findsWidgets);
+    expect(find.text('Structural model'), findsOneWidget);
 
     await tester.enterText(
       find.byKey(const Key('field-name')),

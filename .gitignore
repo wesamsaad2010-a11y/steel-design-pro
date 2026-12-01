@@ -16,3 +16,7 @@ mobile/**/ephemeral/
 mobile/.idea/
 *.iml
 .DS_Store
+# AISC Shapes Database (licensed data): import locally with tools/import_aisc_shapes.py
+engine/steel_engine/data/sections/aisc_shapes_v16_0.*
+# ArcelorMittal EN section catalogue (licensed data): import locally with tools/import_arcelormittal.py
+engine/steel_engine/data/sections/en_sections.*

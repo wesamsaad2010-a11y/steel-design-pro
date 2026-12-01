@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/api_client.dart';
 import '../data/local_store.dart';
 import '../data/models.dart';
+import '../data/structural.dart';
 import '../data/project_repository.dart';
 import 'settings.dart';
 
@@ -42,3 +43,18 @@ final projectListProvider = FutureProvider<Loaded<List<ProjectSummary>>>((ref) {
 final projectProvider = FutureProvider.family<Loaded<ProjectEnvelope>, String>(
   (ref, id) => ref.watch(projectRepositoryProvider).get(id),
 );
+
+final sectionFamiliesProvider = FutureProvider<List<SectionFamily>>(
+  (ref) => ref.watch(apiClientProvider).sectionFamilies(),
+);
+
+final materialsProvider = FutureProvider<List<MaterialInfo>>(
+  (ref) => ref.watch(apiClientProvider).materials(),
+);
+
+/// Engine model check for a project at a given saved version.
+final modelCheckProvider = FutureProvider.autoDispose
+    .family<List<ModelIssue>, (String, int)>((ref, key) async {
+      final env = (await ref.watch(projectProvider(key.$1).future)).value;
+      return ref.watch(apiClientProvider).checkModel(env.document.model.json);
+    });

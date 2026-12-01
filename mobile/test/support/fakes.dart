@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:steel_design_pro/core/api_client.dart';
 import 'package:steel_design_pro/data/models.dart';
+import 'package:steel_design_pro/data/structural.dart';
 
 Map<String, dynamic> sampleDocument({
   String id = '11111111-1111-4111-8111-111111111111',
@@ -161,5 +162,207 @@ class FakeApiClient implements ApiClient {
       jsonDecode(utf8.decode(fileBytes)) as Map<String, dynamic>,
     );
     return store[env.document.id] = env;
+  }
+
+  // ---------------------------------------------------------------- Phase 2
+  // Test fixtures only: small, self-consistent responses in engine units.
+
+  String? lastTemplate;
+  Map<String, dynamic>? lastTemplateParams;
+  final List<Map<String, dynamic>> checkedModels = [];
+
+  static Map<String, dynamic> props(String designation, String type) => {
+    'designation': designation,
+    'shape_type': type,
+    'source': 'Test catalogue',
+    'validated': true,
+    'A': 6650.0,
+    'd': 450.0,
+    'bf': 152.0,
+    'tw': 7.62,
+    'tf': 10.8,
+    'Ix': 2.12e8,
+    'Iy': 6.3e6,
+    'Sx': 9.44e5,
+    'Sy': 8.3e4,
+    'Zx': 1.09e6,
+    'Zy': 1.3e5,
+    'rx': 179.0,
+    'ry': 31.0,
+    'J': 2.1e5,
+    'Cw': 3.0e11,
+    'weight_per_m': 52.0,
+  };
+
+  @override
+  Future<List<MaterialInfo>> materials() async {
+    _check();
+    return [
+      for (final (id, fy, fu) in [
+        ('A992', 344.7, 448.2),
+        ('S355', 355.0, 470.0),
+      ])
+        MaterialInfo({
+          'id': id,
+          'name': '$id test grade',
+          'standard': id,
+          'Fy': fy,
+          'Fu': fu,
+          'E': 199948.0,
+          'G': 77221.0,
+          'nu': 0.3,
+          'density': 7849.0,
+          'source': 'test',
+        }),
+    ];
+  }
+
+  @override
+  Future<List<SectionFamily>> sectionFamilies() async {
+    _check();
+    return [
+      SectionFamily(
+        key: 'W',
+        name: 'W shapes',
+        source: 'aisc',
+        available: true,
+        note: 'AISC',
+      ),
+      SectionFamily(
+        key: 'IPE',
+        name: 'IPE (EN)',
+        source: 'en',
+        available: false,
+        note: 'not imported',
+      ),
+      SectionFamily(
+        key: 'BUILT_UP_I',
+        name: 'Built-up',
+        source: 'calculated',
+        available: true,
+      ),
+      SectionFamily(
+        key: 'CF_LIPPED_C',
+        name: 'Cold-formed C',
+        source: 'calculated',
+        available: true,
+      ),
+    ];
+  }
+
+  @override
+  Future<List<SectionProps>> searchSections(
+    String source, {
+    String? family,
+    String query = '',
+    int limit = 200,
+  }) async {
+    _check();
+    return [
+      for (final d in ['W18X35', 'W18X40', 'W21X44'])
+        if (d.contains(query.toUpperCase()))
+          SectionProps(props(d, family ?? 'W')),
+    ];
+  }
+
+  @override
+  Future<SectionProps> sectionProperties(Map<String, dynamic> section) async {
+    _check();
+    if (section['kind'] == 'aisc' || section['kind'] == 'en') {
+      return SectionProps(props(section['designation'] as String, 'W'));
+    }
+    return SectionProps({
+      ...props('Calculated', 'built_up_i'),
+      'd': section['d'] ?? section['D'],
+    });
+  }
+
+  @override
+  Future<TemplateResult> generateTemplate(
+    String name,
+    Map<String, dynamic> params,
+  ) async {
+    _check();
+    lastTemplate = name;
+    lastTemplateParams = params;
+    Map<String, dynamic> node(int id, double x, double z) => {
+      'id': id,
+      'x': x,
+      'y': 0.0,
+      'z': z,
+    };
+    Map<String, dynamic> member(int id, int i, int j, String role) => {
+      'id': id,
+      'node_i': i,
+      'node_j': j,
+      'role': role,
+      'section': null,
+      'material': params['material'] ?? 'A992',
+      'element': 'frame',
+    };
+    return TemplateResult.fromJson({
+      'model': {
+        'plane': 'XZ',
+        'nodes': [
+          node(1, 0, 0),
+          node(2, 0, 7000),
+          node(3, 12000, 8200),
+          node(4, 24000, 7000),
+          node(5, 24000, 0),
+        ],
+        'members': [
+          member(1, 1, 2, 'column'),
+          member(2, 2, 3, 'rafter'),
+          member(3, 3, 4, 'rafter'),
+          member(4, 5, 4, 'column'),
+        ],
+        'supports': [
+          {
+            'node': 1,
+            'ux': true,
+            'uy': true,
+            'uz': true,
+            'rx': false,
+            'ry': false,
+            'rz': false,
+          },
+          {
+            'node': 5,
+            'ux': true,
+            'uy': true,
+            'uz': true,
+            'rx': false,
+            'ry': false,
+            'rz': false,
+          },
+        ],
+        'summary': {'frames': 1, 'eave_height_mm': 7000.0},
+      },
+      'issues': [
+        for (var i = 1; i <= 4; i++)
+          {
+            'severity': 'warning',
+            'code': 'section_unassigned',
+            'message': 'Member $i has no section assigned',
+          },
+      ],
+    });
+  }
+
+  @override
+  Future<List<ModelIssue>> checkModel(Map<String, dynamic> model) async {
+    _check();
+    checkedModels.add(model);
+    return [
+      for (final m
+          in (model['members'] as List<dynamic>? ?? const [])
+              .cast<Map<String, dynamic>>())
+        if (m['section'] == null)
+          ModelIssue(
+            'warning',
+            'section_unassigned',
+            'Member ${m['id']} has no section assigned',
+          ),
+    ];
   }
 }

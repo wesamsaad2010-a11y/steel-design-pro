@@ -68,9 +68,7 @@ def insert(session: Session, project: ProjectFile) -> ProjectRecord:
     return record
 
 
-def update(
-    session: Session, project: ProjectFile, expected_version: int | None
-) -> ProjectRecord:
+def update(session: Session, project: ProjectFile, expected_version: int | None) -> ProjectRecord:
     record = get(session, project.project.id)
     if expected_version is not None and expected_version != record.version:
         raise VersionConflict(record.version)

@@ -1,5 +1,40 @@
 {
   "$defs": {
+    "AiscSection": {
+      "additionalProperties": false,
+      "properties": {
+        "database": {
+          "default": "AISC Shapes Database v16.0",
+          "title": "Database",
+          "type": "string"
+        },
+        "designation": {
+          "description": "AISC_Manual_Label, e.g. W18X35",
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Designation",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "aisc",
+          "default": "aisc",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "designation"
+      ],
+      "title": "AiscSection",
+      "type": "object"
+    },
     "BuildingType": {
       "description": "Structure types in the product scope.",
       "enum": [
@@ -22,6 +57,72 @@
       "title": "BuildingType",
       "type": "string"
     },
+    "BuiltUpISection": {
+      "additionalProperties": false,
+      "description": "Welded I-section from three plates (no fillet welds modelled).",
+      "properties": {
+        "bf_bot": {
+          "exclusiveMinimum": 0,
+          "title": "Bf Bot",
+          "type": "number"
+        },
+        "bf_top": {
+          "exclusiveMinimum": 0,
+          "title": "Bf Top",
+          "type": "number"
+        },
+        "d": {
+          "description": "Overall depth, mm",
+          "exclusiveMinimum": 0,
+          "title": "D",
+          "type": "number"
+        },
+        "id": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "built_up_i",
+          "default": "built_up_i",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "maxLength": 60,
+          "title": "Name",
+          "type": "string"
+        },
+        "tf_bot": {
+          "exclusiveMinimum": 0,
+          "title": "Tf Bot",
+          "type": "number"
+        },
+        "tf_top": {
+          "exclusiveMinimum": 0,
+          "title": "Tf Top",
+          "type": "number"
+        },
+        "tw": {
+          "exclusiveMinimum": 0,
+          "title": "Tw",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "d",
+        "bf_top",
+        "tf_top",
+        "bf_bot",
+        "tf_bot",
+        "tw"
+      ],
+      "title": "BuiltUpISection",
+      "type": "object"
+    },
     "CodeSelection": {
       "additionalProperties": false,
       "properties": {
@@ -41,6 +142,78 @@
       "title": "CodeSelection",
       "type": "object"
     },
+    "ColdFormedSection": {
+      "additionalProperties": false,
+      "description": "Cold-formed lipped C or Z section (purlins, girts), defined by its geometry.\n\nDimensions are out-to-out (D, B, lip) with the base-metal thickness t and\nthe inside bend radius R. Gross properties only; effective properties per\nAISI S100 are computed in the design phase.",
+      "properties": {
+        "B": {
+          "description": "Flange width, mm",
+          "exclusiveMinimum": 0,
+          "maximum": 200,
+          "title": "B",
+          "type": "number"
+        },
+        "D": {
+          "description": "Overall depth, mm",
+          "exclusiveMinimum": 0,
+          "maximum": 600,
+          "title": "D",
+          "type": "number"
+        },
+        "R": {
+          "description": "Inside bend radius, mm",
+          "maximum": 20,
+          "minimum": 0,
+          "title": "R",
+          "type": "number"
+        },
+        "id": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "cf_lipped_c",
+            "cf_lipped_z"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lip": {
+          "description": "Lip length (0 = unlipped), mm",
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Lip",
+          "type": "number"
+        },
+        "name": {
+          "default": "",
+          "maxLength": 60,
+          "title": "Name",
+          "type": "string"
+        },
+        "t": {
+          "description": "Base-metal thickness, mm",
+          "exclusiveMinimum": 0,
+          "maximum": 8,
+          "title": "T",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "D",
+        "B",
+        "lip",
+        "t",
+        "R"
+      ],
+      "title": "ColdFormedSection",
+      "type": "object"
+    },
     "DesignMethod": {
       "description": "AISC 360 design basis (AISC 360-22 Section B3.1 and B3.2).",
       "enum": [
@@ -50,6 +223,65 @@
       "title": "DesignMethod",
       "type": "string"
     },
+    "EndRelease": {
+      "additionalProperties": false,
+      "description": "True = released (moment/torsion not transferred) at that member end.",
+      "properties": {
+        "my": {
+          "default": false,
+          "title": "My",
+          "type": "boolean"
+        },
+        "mz": {
+          "default": false,
+          "title": "Mz",
+          "type": "boolean"
+        },
+        "torsion": {
+          "default": false,
+          "title": "Torsion",
+          "type": "boolean"
+        }
+      },
+      "title": "EndRelease",
+      "type": "object"
+    },
+    "EuropeanSection": {
+      "additionalProperties": false,
+      "description": "Hot-rolled European section from the imported ArcelorMittal catalogue.",
+      "properties": {
+        "database": {
+          "default": "ArcelorMittal Sections and Merchant Bars (EN 10365)",
+          "title": "Database",
+          "type": "string"
+        },
+        "designation": {
+          "description": "e.g. IPE 300, HE 300 B",
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Designation",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "en",
+          "default": "en",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "designation"
+      ],
+      "title": "EuropeanSection",
+      "type": "object"
+    },
     "LoadCode": {
       "enum": [
         "ASCE 7-22"
@@ -57,9 +289,200 @@
       "title": "LoadCode",
       "type": "string"
     },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "E": {
+          "description": "Modulus of elasticity, MPa",
+          "exclusiveMinimum": 0,
+          "title": "E",
+          "type": "number"
+        },
+        "Fu": {
+          "description": "Specified minimum tensile strength, MPa",
+          "exclusiveMinimum": 0,
+          "maximum": 1500,
+          "title": "Fu",
+          "type": "number"
+        },
+        "Fy": {
+          "description": "Specified minimum yield stress, MPa",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "Fy",
+          "type": "number"
+        },
+        "G": {
+          "description": "Shear modulus, MPa",
+          "exclusiveMinimum": 0,
+          "title": "G",
+          "type": "number"
+        },
+        "custom": {
+          "default": false,
+          "title": "Custom",
+          "type": "boolean"
+        },
+        "density": {
+          "description": "kg/m^3",
+          "exclusiveMinimum": 0,
+          "title": "Density",
+          "type": "number"
+        },
+        "id": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "nu": {
+          "description": "Poisson's ratio",
+          "exclusiveMaximum": 0.5,
+          "exclusiveMinimum": 0,
+          "title": "Nu",
+          "type": "number"
+        },
+        "source": {
+          "default": "",
+          "maxLength": 300,
+          "title": "Source",
+          "type": "string"
+        },
+        "standard": {
+          "default": "",
+          "maxLength": 100,
+          "title": "Standard",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "Fy",
+        "Fu",
+        "E",
+        "G",
+        "nu",
+        "density"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "Member": {
+      "additionalProperties": false,
+      "properties": {
+        "beta": {
+          "default": 0.0,
+          "description": "Roll angle about member axis, deg",
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Beta",
+          "type": "number"
+        },
+        "element": {
+          "default": "frame",
+          "enum": [
+            "frame",
+            "truss"
+          ],
+          "title": "Element",
+          "type": "string"
+        },
+        "group": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Group",
+          "type": "string"
+        },
+        "id": {
+          "minimum": 1,
+          "title": "Id",
+          "type": "integer"
+        },
+        "label": {
+          "default": "",
+          "maxLength": 40,
+          "title": "Label",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "node_i": {
+          "minimum": 1,
+          "title": "Node I",
+          "type": "integer"
+        },
+        "node_j": {
+          "minimum": 1,
+          "title": "Node J",
+          "type": "integer"
+        },
+        "release_i": {
+          "$ref": "#/$defs/EndRelease"
+        },
+        "release_j": {
+          "$ref": "#/$defs/EndRelease"
+        },
+        "role": {
+          "$ref": "#/$defs/MemberRole",
+          "default": "other"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Section id; None = not assigned yet",
+          "title": "Section"
+        }
+      },
+      "required": [
+        "id",
+        "node_i",
+        "node_j"
+      ],
+      "title": "Member",
+      "type": "object"
+    },
+    "MemberRole": {
+      "enum": [
+        "column",
+        "rafter",
+        "beam",
+        "brace",
+        "truss_chord",
+        "truss_web",
+        "eave_strut",
+        "strut",
+        "other"
+      ],
+      "title": "MemberRole",
+      "type": "string"
+    },
     "ModelData": {
       "additionalProperties": false,
-      "description": "Structural model collections. Item schemas arrive in Phase 2-3.",
+      "description": "Structural model (schema 1.1.0). Units: mm, MPa, kg/m^3, degrees.",
       "properties": {
         "combinations": {
           "items": {
@@ -79,46 +502,114 @@
         },
         "materials": {
           "items": {
-            "additionalProperties": true,
-            "type": "object"
+            "$ref": "#/$defs/Material"
           },
           "title": "Materials",
           "type": "array"
         },
         "members": {
           "items": {
-            "additionalProperties": true,
-            "type": "object"
+            "$ref": "#/$defs/Member"
           },
           "title": "Members",
           "type": "array"
         },
         "nodes": {
           "items": {
-            "additionalProperties": true,
-            "type": "object"
+            "$ref": "#/$defs/Node"
           },
           "title": "Nodes",
           "type": "array"
         },
+        "plane": {
+          "default": "3D",
+          "enum": [
+            "3D",
+            "XZ"
+          ],
+          "title": "Plane",
+          "type": "string"
+        },
         "sections": {
           "items": {
-            "additionalProperties": true,
-            "type": "object"
+            "discriminator": {
+              "mapping": {
+                "aisc": "#/$defs/AiscSection",
+                "built_up_i": "#/$defs/BuiltUpISection",
+                "cf_lipped_c": "#/$defs/ColdFormedSection",
+                "cf_lipped_z": "#/$defs/ColdFormedSection",
+                "en": "#/$defs/EuropeanSection"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/AiscSection"
+              },
+              {
+                "$ref": "#/$defs/EuropeanSection"
+              },
+              {
+                "$ref": "#/$defs/BuiltUpISection"
+              },
+              {
+                "$ref": "#/$defs/ColdFormedSection"
+              }
+            ]
           },
           "title": "Sections",
           "type": "array"
         },
         "supports": {
           "items": {
-            "additionalProperties": true,
-            "type": "object"
+            "$ref": "#/$defs/Support"
           },
           "title": "Supports",
           "type": "array"
+        },
+        "template": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TemplateRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "title": "ModelData",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minimum": 1,
+          "title": "Id",
+          "type": "integer"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Node",
       "type": "object"
     },
     "OutputsData": {
@@ -280,6 +771,77 @@
       "title": "SteelCode",
       "type": "string"
     },
+    "Support": {
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "minimum": 1,
+          "title": "Node",
+          "type": "integer"
+        },
+        "rx": {
+          "default": false,
+          "title": "Rx",
+          "type": "boolean"
+        },
+        "ry": {
+          "default": false,
+          "title": "Ry",
+          "type": "boolean"
+        },
+        "rz": {
+          "default": false,
+          "title": "Rz",
+          "type": "boolean"
+        },
+        "ux": {
+          "default": true,
+          "title": "Ux",
+          "type": "boolean"
+        },
+        "uy": {
+          "default": true,
+          "title": "Uy",
+          "type": "boolean"
+        },
+        "uz": {
+          "default": true,
+          "title": "Uz",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "node"
+      ],
+      "title": "Support",
+      "type": "object"
+    },
+    "TemplateRecord": {
+      "additionalProperties": false,
+      "description": "The template and parameters a model was generated from (for regeneration).",
+      "properties": {
+        "name": {
+          "enum": [
+            "frame_building",
+            "canopy",
+            "truss"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "params"
+      ],
+      "title": "TemplateRecord",
+      "type": "object"
+    },
     "UnitSystem": {
       "enum": [
         "SI",
@@ -313,7 +875,7 @@
       "$ref": "#/$defs/ResultsData"
     },
     "schema_version": {
-      "default": "1.0.0",
+      "default": "1.1.0",
       "title": "Schema Version",
       "type": "string"
     },

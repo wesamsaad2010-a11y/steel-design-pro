@@ -613,6 +613,696 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit'**
   String get edit;
+
+  /// No description provided for @andMore.
+  ///
+  /// In en, this message translates to:
+  /// **'…and {count} more'**
+  String andMore(int count);
+
+  /// No description provided for @assignHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a section and a material for each member type. All members of that type get the same assignment. Sections are checked by the engine when you save.'**
+  String get assignHelp;
+
+  /// No description provided for @assignmentsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections and materials saved'**
+  String get assignmentsSaved;
+
+  /// No description provided for @baseFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed'**
+  String get baseFixed;
+
+  /// No description provided for @basePinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get basePinned;
+
+  /// No description provided for @calculateProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate properties'**
+  String get calculateProperties;
+
+  /// No description provided for @choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get choose;
+
+  /// No description provided for @chooseSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a section'**
+  String get chooseSection;
+
+  /// No description provided for @coldFormedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Out-to-out dimensions with base-metal thickness t and inside bend radius R. Gross-section properties only; effective widths (AISI S100) are part of member design in Phase 5.'**
+  String get coldFormedNote;
+
+  /// No description provided for @dashedUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashed: no section yet'**
+  String get dashedUnassigned;
+
+  /// No description provided for @dimBottomFlangeThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom flange thickness'**
+  String get dimBottomFlangeThickness;
+
+  /// No description provided for @dimBottomFlangeWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom flange width'**
+  String get dimBottomFlangeWidth;
+
+  /// No description provided for @dimDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth'**
+  String get dimDepth;
+
+  /// No description provided for @dimFlangeWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Flange width'**
+  String get dimFlangeWidth;
+
+  /// No description provided for @dimInsideRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside bend radius R'**
+  String get dimInsideRadius;
+
+  /// No description provided for @dimLip.
+  ///
+  /// In en, this message translates to:
+  /// **'Lip'**
+  String get dimLip;
+
+  /// No description provided for @dimThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Thickness t'**
+  String get dimThickness;
+
+  /// No description provided for @dimTopFlangeThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Top flange thickness'**
+  String get dimTopFlangeThickness;
+
+  /// No description provided for @dimTopFlangeWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Top flange width'**
+  String get dimTopFlangeWidth;
+
+  /// No description provided for @dimWebThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Web thickness'**
+  String get dimWebThickness;
+
+  /// No description provided for @elementFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame element'**
+  String get elementFrame;
+
+  /// No description provided for @elementTruss.
+  ///
+  /// In en, this message translates to:
+  /// **'Truss element (axial only)'**
+  String get elementTruss;
+
+  /// No description provided for @fieldBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Column bases'**
+  String get fieldBase;
+
+  /// No description provided for @fieldBays.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of bays'**
+  String get fieldBays;
+
+  /// No description provided for @fieldBracingBays.
+  ///
+  /// In en, this message translates to:
+  /// **'Braced bays'**
+  String get fieldBracingBays;
+
+  /// No description provided for @fieldCantileverLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantilever left'**
+  String get fieldCantileverLeft;
+
+  /// No description provided for @fieldCantileverRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantilever right'**
+  String get fieldCantileverRight;
+
+  /// No description provided for @fieldColumnHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Column height'**
+  String get fieldColumnHeight;
+
+  /// No description provided for @fieldDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Truss depth'**
+  String get fieldDepth;
+
+  /// No description provided for @fieldEaveHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Eave height'**
+  String get fieldEaveHeight;
+
+  /// No description provided for @fieldLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Building length'**
+  String get fieldLength;
+
+  /// No description provided for @fieldPanels.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of panels'**
+  String get fieldPanels;
+
+  /// No description provided for @fieldPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Truss type'**
+  String get fieldPattern;
+
+  /// No description provided for @fieldRidgeHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Ridge height'**
+  String get fieldRidgeHeight;
+
+  /// No description provided for @fieldRoof.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof shape'**
+  String get fieldRoof;
+
+  /// No description provided for @fieldSingleFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'One 2D frame only'**
+  String get fieldSingleFrame;
+
+  /// No description provided for @fieldSlope.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof slope'**
+  String get fieldSlope;
+
+  /// No description provided for @fieldSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Span'**
+  String get fieldSpan;
+
+  /// No description provided for @fieldSpans.
+  ///
+  /// In en, this message translates to:
+  /// **'Spans across the width'**
+  String get fieldSpans;
+
+  /// No description provided for @fieldWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Building width'**
+  String get fieldWidth;
+
+  /// No description provided for @generateGeometry.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate geometry'**
+  String get generateGeometry;
+
+  /// No description provided for @generatePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate preview'**
+  String get generatePreview;
+
+  /// No description provided for @geometrySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Geometry saved to the project'**
+  String get geometrySaved;
+
+  /// No description provided for @geometryWizard.
+  ///
+  /// In en, this message translates to:
+  /// **'Geometry templates'**
+  String get geometryWizard;
+
+  /// No description provided for @helpBracingBays.
+  ///
+  /// In en, this message translates to:
+  /// **'Bay numbers with roof and wall X-bracing, e.g. 1, 8'**
+  String get helpBracingBays;
+
+  /// No description provided for @helpRidgeHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'For a mono-slope roof: the high eave'**
+  String get helpRidgeHeight;
+
+  /// No description provided for @helpSlope.
+  ///
+  /// In en, this message translates to:
+  /// **'Rise per run toward +X, e.g. 5 = 5 %'**
+  String get helpSlope;
+
+  /// No description provided for @helpSpans.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty for one span, or list widths, e.g. 12, 12'**
+  String get helpSpans;
+
+  /// No description provided for @invalidList.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the list in “{field}”'**
+  String invalidList(String field);
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get invalidNumber;
+
+  /// No description provided for @issueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} · {count}'**
+  String issueCount(String code, int count);
+
+  /// No description provided for @lengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get lengthLabel;
+
+  /// No description provided for @material.
+  ///
+  /// In en, this message translates to:
+  /// **'Material'**
+  String get material;
+
+  /// No description provided for @member.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get member;
+
+  /// No description provided for @memberCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String memberCount(int count);
+
+  /// No description provided for @mixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get mixed;
+
+  /// No description provided for @modelCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Model check'**
+  String get modelCheck;
+
+  /// No description provided for @modelCheckOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The model check needs the engine server.'**
+  String get modelCheckOffline;
+
+  /// No description provided for @modelCheckPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'No problems found in the model'**
+  String get modelCheckPassed;
+
+  /// No description provided for @modelCheckSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{errors} errors · {warnings} warnings'**
+  String modelCheckSummary(int errors, int warnings);
+
+  /// No description provided for @modelCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{nodes} nodes · {members} members · {supports} supports'**
+  String modelCounts(int nodes, int members, int supports);
+
+  /// No description provided for @mustBePositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be greater than zero'**
+  String get mustBePositive;
+
+  /// No description provided for @noGeometry.
+  ///
+  /// In en, this message translates to:
+  /// **'No geometry yet'**
+  String get noGeometry;
+
+  /// No description provided for @noGeometryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a frame building, canopy or truss from a template.'**
+  String get noGeometryHelp;
+
+  /// No description provided for @noSectionSources.
+  ///
+  /// In en, this message translates to:
+  /// **'No section sources are available on the engine server.'**
+  String get noSectionSources;
+
+  /// No description provided for @noSectionsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No sections found'**
+  String get noSectionsFound;
+
+  /// No description provided for @nodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nodes'**
+  String get nodes;
+
+  /// No description provided for @notAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get notAssigned;
+
+  /// No description provided for @notImported.
+  ///
+  /// In en, this message translates to:
+  /// **'not imported'**
+  String get notImported;
+
+  /// No description provided for @notValidated.
+  ///
+  /// In en, this message translates to:
+  /// **'NOT VALIDATED'**
+  String get notValidated;
+
+  /// No description provided for @plane2d.
+  ///
+  /// In en, this message translates to:
+  /// **'2D frame (XZ)'**
+  String get plane2d;
+
+  /// No description provided for @plane3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D model'**
+  String get plane3d;
+
+  /// No description provided for @preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get preview;
+
+  /// No description provided for @regenerateGeometry.
+  ///
+  /// In en, this message translates to:
+  /// **'Change geometry'**
+  String get regenerateGeometry;
+
+  /// No description provided for @replace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replace;
+
+  /// No description provided for @replaceGeometryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The project already has {count} members. Saving replaces its nodes, members and supports, including their section assignments. Section definitions are kept.'**
+  String replaceGeometryBody(int count);
+
+  /// No description provided for @replaceGeometryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the existing geometry?'**
+  String get replaceGeometryTitle;
+
+  /// No description provided for @resetView.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset view'**
+  String get resetView;
+
+  /// No description provided for @roleBeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Beams'**
+  String get roleBeam;
+
+  /// No description provided for @roleBrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Bracing'**
+  String get roleBrace;
+
+  /// No description provided for @roleColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get roleColumn;
+
+  /// No description provided for @roleEaveStrut.
+  ///
+  /// In en, this message translates to:
+  /// **'Eave struts'**
+  String get roleEaveStrut;
+
+  /// No description provided for @roleOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get roleOther;
+
+  /// No description provided for @roleRafter.
+  ///
+  /// In en, this message translates to:
+  /// **'Rafters'**
+  String get roleRafter;
+
+  /// No description provided for @roleStrut.
+  ///
+  /// In en, this message translates to:
+  /// **'Struts'**
+  String get roleStrut;
+
+  /// No description provided for @roleTrussChord.
+  ///
+  /// In en, this message translates to:
+  /// **'Truss chords'**
+  String get roleTrussChord;
+
+  /// No description provided for @roleTrussWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Truss web members'**
+  String get roleTrussWeb;
+
+  /// No description provided for @roofFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat'**
+  String get roofFlat;
+
+  /// No description provided for @roofGable.
+  ///
+  /// In en, this message translates to:
+  /// **'Gable (two slopes)'**
+  String get roofGable;
+
+  /// No description provided for @roofMonoSlope.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono-slope'**
+  String get roofMonoSlope;
+
+  /// No description provided for @saveToProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to project'**
+  String get saveToProject;
+
+  /// No description provided for @searchSections.
+  ///
+  /// In en, this message translates to:
+  /// **'Search, e.g. W18 or IPE 300'**
+  String get searchSections;
+
+  /// No description provided for @section.
+  ///
+  /// In en, this message translates to:
+  /// **'Section'**
+  String get section;
+
+  /// No description provided for @sectionFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Section type'**
+  String get sectionFamily;
+
+  /// No description provided for @sectionsAndMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections and materials'**
+  String get sectionsAndMaterials;
+
+  /// No description provided for @sourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get sourceLabel;
+
+  /// No description provided for @structuralModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Structural model'**
+  String get structuralModel;
+
+  /// No description provided for @sumFrameSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame spacing'**
+  String get sumFrameSpacing;
+
+  /// No description provided for @sumFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'Frames'**
+  String get sumFrames;
+
+  /// No description provided for @sumPanelLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Panel length'**
+  String get sumPanelLength;
+
+  /// No description provided for @sumRoofSlope.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof slope'**
+  String get sumRoofSlope;
+
+  /// No description provided for @sumRoofSlopeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left roof slope'**
+  String get sumRoofSlopeLeft;
+
+  /// No description provided for @sumRoofSlopeRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right roof slope'**
+  String get sumRoofSlopeRight;
+
+  /// No description provided for @sumSpans.
+  ///
+  /// In en, this message translates to:
+  /// **'Spans'**
+  String get sumSpans;
+
+  /// No description provided for @templateCanopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Canopy'**
+  String get templateCanopy;
+
+  /// No description provided for @templateFrameBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame building'**
+  String get templateFrameBuilding;
+
+  /// No description provided for @templateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates create nodes, members and supports only. Sections, loads and analysis come next; nothing here is a design result.'**
+  String get templateNote;
+
+  /// No description provided for @templateTruss.
+  ///
+  /// In en, this message translates to:
+  /// **'Truss'**
+  String get templateTruss;
+
+  /// No description provided for @useSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this section'**
+  String get useSection;
+
+  /// No description provided for @view3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D view'**
+  String get view3d;
+
+  /// No description provided for @viewFront.
+  ///
+  /// In en, this message translates to:
+  /// **'Front view (XZ)'**
+  String get viewFront;
+
+  /// No description provided for @viewHint2d.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to pan · pinch or scroll to zoom · tap a member'**
+  String get viewHint2d;
+
+  /// No description provided for @viewHint3d.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to rotate · two fingers to pan · pinch or scroll to zoom · tap a member'**
+  String get viewHint3d;
+
+  /// No description provided for @viewPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan view (XY)'**
+  String get viewPlan;
+
+  /// No description provided for @viewSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Side view (YZ)'**
+  String get viewSide;
 }
 
 class _AppLocalizationsDelegate

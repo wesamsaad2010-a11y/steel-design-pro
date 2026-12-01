@@ -5,9 +5,12 @@ import '../../l10n/app_localizations.dart';
 /// Dashboard entries that map to engine modules. `phase` mirrors
 /// steel_engine.modules.MODULES and is used when the engine is unreachable.
 class ModuleEntry {
-  const ModuleEntry(this.key, this.icon, this.phase, this.label);
+  const ModuleEntry(this.key, this.icon, this.phase, this.label, {this.route});
 
   final String key;
+
+  /// Screen for an implemented module; null while it is not implemented.
+  final String? route;
   final IconData icon;
   final int phase;
   final String Function(AppLocalizations) label;
@@ -19,12 +22,14 @@ final moduleEntries = <ModuleEntry>[
     Icons.view_quilt_outlined,
     2,
     (t) => t.structuralTemplates,
+    route: '/projects',
   ),
   ModuleEntry(
     'sections',
     Icons.table_chart_outlined,
     2,
     (t) => t.sectionDatabase,
+    route: '/sections',
   ),
   ModuleEntry('loads', Icons.air, 3, (t) => t.loadCalculator),
   ModuleEntry('analysis', Icons.timeline, 4, (t) => t.structuralAnalysis),

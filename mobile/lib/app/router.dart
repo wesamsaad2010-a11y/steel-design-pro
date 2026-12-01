@@ -1,10 +1,14 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/dashboard/dashboard_page.dart';
+import '../features/model/assign_page.dart';
+import '../features/model/geometry_wizard_page.dart';
+import '../features/model/model_page.dart';
 import '../features/modules/module_status_page.dart';
 import '../features/projects/new_project_page.dart';
 import '../features/projects/project_detail_page.dart';
 import '../features/projects/projects_page.dart';
+import '../features/sections/section_browser_page.dart';
 import '../features/settings/settings_page.dart';
 
 GoRouter buildRouter() => GoRouter(
@@ -22,10 +26,43 @@ GoRouter buildRouter() => GoRouter(
               path: ':id',
               builder: (_, state) =>
                   ProjectDetailPage(projectId: state.pathParameters['id']!),
+              routes: [
+                GoRoute(
+                  path: 'model',
+                  builder: (_, state) =>
+                      ModelPage(projectId: state.pathParameters['id']!),
+                  routes: [
+                    GoRoute(
+                      path: 'geometry',
+                      builder: (_, state) => GeometryWizardPage(
+                        projectId: state.pathParameters['id']!,
+                      ),
+                    ),
+                    GoRoute(
+                      path: 'assign',
+                      builder: (_, state) =>
+                          AssignPage(projectId: state.pathParameters['id']!),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ],
         ),
         GoRoute(path: 'settings', builder: (_, _) => const SettingsPage()),
+        GoRoute(
+          path: 'sections',
+          builder: (_, _) => const SectionBrowserPage(),
+          routes: [
+            GoRoute(
+              path: 'pick',
+              builder: (_, state) => SectionBrowserPage(
+                pick: true,
+                units: state.uri.queryParameters['units'],
+              ),
+            ),
+          ],
+        ),
         GoRoute(
           path: 'module/:key',
           builder: (_, state) =>

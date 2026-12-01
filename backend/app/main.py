@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from steel_engine import __version__ as engine_version
 
+from app.api.v1.modelling import router as modelling_router
 from app.api.v1.routes import router
 from app.config import Settings
 from app.db.session import make_engine, session_factory
@@ -33,6 +34,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     engine = make_engine(settings.database_url)
     application.state.session_factory = session_factory(engine)
     application.include_router(router)
+    application.include_router(modelling_router)
     return application
 
 

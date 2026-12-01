@@ -36,9 +36,23 @@ def _from_0_9_0(doc: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _from_1_0_0(doc: dict[str, Any]) -> dict[str, Any]:
+    """1.0.0 -> 1.1.0: structural model items defined; add ``plane`` and ``template``.
+
+    1.0.0 files could only hold empty model collections, so no data changes.
+    """
+    out = copy.deepcopy(doc)
+    model = out.setdefault("model", {})
+    model.setdefault("plane", "3D")
+    model.setdefault("template", None)
+    out["schema_version"] = "1.1.0"
+    return out
+
+
 # from_version -> (to_version, function)
 MIGRATIONS: dict[str, tuple[str, Migration]] = {
     "0.9.0": ("1.0.0", _from_0_9_0),
+    "1.0.0": ("1.1.0", _from_1_0_0),
 }
 
 

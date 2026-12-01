@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
 import '../data/models.dart';
+import '../data/structural.dart';
 
 /// Error raised for any failed API call, with a message safe to show the user.
 class ApiException implements Exception {
@@ -154,4 +155,62 @@ class ApiClient {
     );
     return ProjectEnvelope.fromJson(r.data!);
   });
+
+  // ---------------------------------------------------------------- Phase 2
+
+  Future<List<MaterialInfo>> materials() => _call(() async {
+    final r = await _dio.get<List<dynamic>>('/materials');
+    return r.data!.map((e) => MaterialInfo(e as Map<String, dynamic>)).toList();
+  });
+
+  Future<List<SectionFamily>> sectionFamilies() => _call(() async {
+    final r = await _dio.get<List<dynamic>>('/sections/families');
+    return r.data!
+        .map((e) => SectionFamily.fromJson(e as Map<String, dynamic>))
+        .toList();
+  });
+
+  /// Searches a catalogue: [source] is `aisc` or `en`.
+  Future<List<SectionProps>> searchSections(
+    String source, {
+    String? family,
+    String query = '',
+    int limit = 200,
+  }) => _call(() async {
+    final r = await _dio.get<List<dynamic>>(
+      '/sections/$source',
+      queryParameters: {'family': ?family, 'q': query, 'limit': limit},
+    );
+    return r.data!.map((e) => SectionProps(e as Map<String, dynamic>)).toList();
+  });
+
+  /// Properties of a project section definition (any kind).
+  Future<SectionProps> sectionProperties(Map<String, dynamic> section) =>
+      _call(() async {
+        final r = await _dio.post<Map<String, dynamic>>(
+          '/sections/properties',
+          data: section,
+        );
+        return SectionProps(r.data!);
+      });
+
+  /// Runs a geometry template (`frame-building`, `canopy` or `truss`).
+  Future<TemplateResult> generateTemplate(
+    String name,
+    Map<String, dynamic> params,
+  ) => _call(() async {
+    final r = await _dio.post<Map<String, dynamic>>(
+      '/templates/$name',
+      data: params,
+    );
+    return TemplateResult.fromJson(r.data!);
+  });
+
+  Future<List<ModelIssue>> checkModel(Map<String, dynamic> model) =>
+      _call(() async {
+        final r = await _dio.post<List<dynamic>>('/model/check', data: model);
+        return r.data!
+            .map((e) => ModelIssue.fromJson(e as Map<String, dynamic>))
+            .toList();
+      });
 }

@@ -127,5 +127,181 @@
   "step12": "Generate drawings",
   "step13": "PDF report",
   "done": "Done",
-  "edit": "Edit"
+  "edit": "Edit",
+  "andMore": "…and {count} more",
+  "@andMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "assignHelp": "Choose a section and a material for each member type. All members of that type get the same assignment. Sections are checked by the engine when you save.",
+  "assignmentsSaved": "Sections and materials saved",
+  "baseFixed": "Fixed",
+  "basePinned": "Pinned",
+  "calculateProperties": "Calculate properties",
+  "choose": "Choose",
+  "chooseSection": "Choose a section",
+  "coldFormedNote": "Out-to-out dimensions with base-metal thickness t and inside bend radius R. Gross-section properties only; effective widths (AISI S100) are part of member design in Phase 5.",
+  "dashedUnassigned": "Dashed: no section yet",
+  "dimBottomFlangeThickness": "Bottom flange thickness",
+  "dimBottomFlangeWidth": "Bottom flange width",
+  "dimDepth": "Depth",
+  "dimFlangeWidth": "Flange width",
+  "dimInsideRadius": "Inside bend radius R",
+  "dimLip": "Lip",
+  "dimThickness": "Thickness t",
+  "dimTopFlangeThickness": "Top flange thickness",
+  "dimTopFlangeWidth": "Top flange width",
+  "dimWebThickness": "Web thickness",
+  "elementFrame": "Frame element",
+  "elementTruss": "Truss element (axial only)",
+  "fieldBase": "Column bases",
+  "fieldBays": "Number of bays",
+  "fieldBracingBays": "Braced bays",
+  "fieldCantileverLeft": "Cantilever left",
+  "fieldCantileverRight": "Cantilever right",
+  "fieldColumnHeight": "Column height",
+  "fieldDepth": "Truss depth",
+  "fieldEaveHeight": "Eave height",
+  "fieldLength": "Building length",
+  "fieldPanels": "Number of panels",
+  "fieldPattern": "Truss type",
+  "fieldRidgeHeight": "Ridge height",
+  "fieldRoof": "Roof shape",
+  "fieldSingleFrame": "One 2D frame only",
+  "fieldSlope": "Roof slope",
+  "fieldSpan": "Span",
+  "fieldSpans": "Spans across the width",
+  "fieldWidth": "Building width",
+  "generateGeometry": "Generate geometry",
+  "generatePreview": "Generate preview",
+  "geometrySaved": "Geometry saved to the project",
+  "geometryWizard": "Geometry templates",
+  "helpBracingBays": "Bay numbers with roof and wall X-bracing, e.g. 1, 8",
+  "helpRidgeHeight": "For a mono-slope roof: the high eave",
+  "helpSlope": "Rise per run toward +X, e.g. 5 = 5 %",
+  "helpSpans": "Leave empty for one span, or list widths, e.g. 12, 12",
+  "invalidList": "Check the list in “{field}”",
+  "@invalidList": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "invalidNumber": "Enter a number",
+  "issueCount": "{code} · {count}",
+  "@issueCount": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lengthLabel": "Length",
+  "material": "Material",
+  "member": "Member",
+  "memberCount": "{count} members",
+  "@memberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mixed": "Mixed",
+  "modelCheck": "Model check",
+  "modelCheckOffline": "The model check needs the engine server.",
+  "modelCheckPassed": "No problems found in the model",
+  "modelCheckSummary": "{errors} errors · {warnings} warnings",
+  "@modelCheckSummary": {
+    "placeholders": {
+      "errors": {
+        "type": "int"
+      },
+      "warnings": {
+        "type": "int"
+      }
+    }
+  },
+  "modelCounts": "{nodes} nodes · {members} members · {supports} supports",
+  "@modelCounts": {
+    "placeholders": {
+      "nodes": {
+        "type": "int"
+      },
+      "members": {
+        "type": "int"
+      },
+      "supports": {
+        "type": "int"
+      }
+    }
+  },
+  "mustBePositive": "Must be greater than zero",
+  "noGeometry": "No geometry yet",
+  "noGeometryHelp": "Generate a frame building, canopy or truss from a template.",
+  "noSectionSources": "No section sources are available on the engine server.",
+  "noSectionsFound": "No sections found",
+  "nodes": "Nodes",
+  "notAssigned": "Not assigned",
+  "notImported": "not imported",
+  "notValidated": "NOT VALIDATED",
+  "plane2d": "2D frame (XZ)",
+  "plane3d": "3D model",
+  "preview": "Preview",
+  "regenerateGeometry": "Change geometry",
+  "replace": "Replace",
+  "replaceGeometryBody": "The project already has {count} members. Saving replaces its nodes, members and supports, including their section assignments. Section definitions are kept.",
+  "@replaceGeometryBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "replaceGeometryTitle": "Replace the existing geometry?",
+  "resetView": "Reset view",
+  "roleBeam": "Beams",
+  "roleBrace": "Bracing",
+  "roleColumn": "Columns",
+  "roleEaveStrut": "Eave struts",
+  "roleOther": "Other",
+  "roleRafter": "Rafters",
+  "roleStrut": "Struts",
+  "roleTrussChord": "Truss chords",
+  "roleTrussWeb": "Truss web members",
+  "roofFlat": "Flat",
+  "roofGable": "Gable (two slopes)",
+  "roofMonoSlope": "Mono-slope",
+  "saveToProject": "Save to project",
+  "searchSections": "Search, e.g. W18 or IPE 300",
+  "section": "Section",
+  "sectionFamily": "Section type",
+  "sectionsAndMaterials": "Sections and materials",
+  "sourceLabel": "Source",
+  "structuralModel": "Structural model",
+  "sumFrameSpacing": "Frame spacing",
+  "sumFrames": "Frames",
+  "sumPanelLength": "Panel length",
+  "sumRoofSlope": "Roof slope",
+  "sumRoofSlopeLeft": "Left roof slope",
+  "sumRoofSlopeRight": "Right roof slope",
+  "sumSpans": "Spans",
+  "templateCanopy": "Canopy",
+  "templateFrameBuilding": "Frame building",
+  "templateNote": "Templates create nodes, members and supports only. Sections, loads and analysis come next; nothing here is a design result.",
+  "templateTruss": "Truss",
+  "useSection": "Use this section",
+  "view3d": "3D view",
+  "viewFront": "Front view (XZ)",
+  "viewHint2d": "Drag to pan · pinch or scroll to zoom · tap a member",
+  "viewHint3d": "Drag to rotate · two fingers to pan · pinch or scroll to zoom · tap a member",
+  "viewPlan": "Plan view (XY)",
+  "viewSide": "Side view (YZ)"
 }

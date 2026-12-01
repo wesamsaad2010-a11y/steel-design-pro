@@ -163,9 +163,7 @@ def archive(project_id: str, session: SessionDep) -> ProjectEnvelope:
     return _set_archived(session, project_id, True)
 
 
-@router.post(
-    "/projects/{project_id}/unarchive", response_model=ProjectEnvelope, tags=["projects"]
-)
+@router.post("/projects/{project_id}/unarchive", response_model=ProjectEnvelope, tags=["projects"])
 def unarchive(project_id: str, session: SessionDep) -> ProjectEnvelope:
     return _set_archived(session, project_id, False)
 
@@ -175,9 +173,12 @@ def export(project_id: str, session: SessionDep) -> Response:
     record = _get_or_404(session, project_id)
     # HTTP headers are Latin-1: send an ASCII fallback name plus the UTF-8 name
     # (RFC 6266 / RFC 5987) so Arabic project names survive.
-    ascii_name = "".join(
-        c if (c.isascii() and c.isalnum()) or c in "-_" else "_" for c in record.name
-    )[:60].strip("_") or "project"
+    ascii_name = (
+        "".join(c if (c.isascii() and c.isalnum()) or c in "-_" else "_" for c in record.name)[
+            :60
+        ].strip("_")
+        or "project"
+    )
     utf8_name = quote(f"{record.name[:60]}{FILE_EXTENSION}", safe="")
     return Response(
         content=record.document.encode("utf-8"),
@@ -191,12 +192,8 @@ def export(project_id: str, session: SessionDep) -> Response:
     )
 
 
-@router.post(
-    "/projects/import", response_model=ProjectEnvelope, status_code=201, tags=["projects"]
-)
-def import_project(
-    session: SessionDep, raw: Annotated[dict[str, Any], Body()]
-) -> ProjectEnvelope:
+@router.post("/projects/import", response_model=ProjectEnvelope, status_code=201, tags=["projects"])
+def import_project(session: SessionDep, raw: Annotated[dict[str, Any], Body()]) -> ProjectEnvelope:
     """Import a .sdp.json document. Older schema versions are migrated.
 
     If a project with the same id already exists, the import is stored as a

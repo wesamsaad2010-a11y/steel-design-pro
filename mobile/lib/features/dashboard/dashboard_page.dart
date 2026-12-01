@@ -47,8 +47,8 @@ class DashboardPage extends ConsumerWidget {
           key: Key('tile-${m.key}'),
           icon: m.icon,
           label: m.label(t),
-          disabled: true,
-          onTap: () => context.go('/module/${m.key}'),
+          disabled: m.route == null,
+          onTap: () => context.go(m.route ?? '/module/${m.key}'),
         ),
       _Tile(
         key: const Key('tile-settings'),

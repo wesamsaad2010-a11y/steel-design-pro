@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
@@ -12,8 +13,10 @@ import 'project_actions.dart';
 import 'project_form.dart';
 
 /// Workflow steps (section 13 of the product brief) with the phase that
-/// implements each one. Only step 1 exists in Phase 1.
-const _workflowPhases = <int>[1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8];
+/// implements each one. Steps 1-4 exist after Phase 2. Step 5: base supports
+/// are set by the geometry templates; connections arrive in Phase 6.
+const _workflowPhases = <int>[1, 2, 2, 2, 6, 3, 3, 4, 4, 5, 6, 7, 8];
+const _implementedPhase = 2;
 
 class ProjectDetailPage extends ConsumerWidget {
   const ProjectDetailPage({super.key, required this.projectId});
@@ -197,13 +200,32 @@ class _ProjectViewState extends ConsumerState<_ProjectView> {
                   label: Text(t.save),
                 ),
               const SizedBox(height: 24),
+              Card(
+                child: ListTile(
+                  key: const Key('open-model'),
+                  leading: const Icon(Icons.view_in_ar),
+                  title: Text(t.structuralModel),
+                  subtitle: Text(
+                    _doc.model.isEmpty
+                        ? t.noGeometry
+                        : t.modelCounts(
+                            _doc.model.nodes.length,
+                            _doc.model.members.length,
+                            _doc.model.supports.length,
+                          ),
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/projects/${_doc.id}/model'),
+                ),
+              ),
+              const SizedBox(height: 16),
               Text(t.workflow, style: Theme.of(context).textTheme.titleMedium),
               for (var i = 0; i < steps.length; i++)
                 ListTile(
                   dense: true,
                   leading: CircleAvatar(radius: 14, child: Text('${i + 1}')),
                   title: Text(steps[i]),
-                  trailing: _workflowPhases[i] == 1
+                  trailing: _workflowPhases[i] <= _implementedPhase
                       ? const Icon(Icons.check_circle, color: StatusColors.pass)
                       : NotImplementedChip(phase: _workflowPhases[i]),
                 ),

@@ -38,6 +38,19 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 API documentation is then at http://localhost:8000/docs.
 
+**Section catalogues (one time, before starting the server).** The AISC and
+ArcelorMittal tables are licensed data, so they are not stored on GitHub.
+Import your own copies (same terminal, venv active, from the repository root):
+
+```powershell
+python tools\import_aisc_shapes.py "C:\path\to\SHAPE160.xlsx"
+python tools\import_arcelormittal.py "C:\path\to\Sections and Merchant Bars-ArcelorMittal_V2026-2.xlsx"
+```
+
+Each import writes a CSV plus a manifest (source file name, SHA-256, date) to
+`engine/steel_engine/data/sections/`. Without them the app still works with
+built-up and cold-formed sections and marks the catalogues as "not imported".
+
 **Terminal 2 – app:**
 
 ```powershell

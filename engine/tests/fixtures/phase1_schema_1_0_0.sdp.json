@@ -1,0 +1,45 @@
+{
+  "codes": {
+    "loads": "ASCE 7-22",
+    "method": "LRFD",
+    "steel": "AISC 360-22"
+  },
+  "engine_version": "0.1.0",
+  "model": {
+    "combinations": [],
+    "load_cases": [],
+    "materials": [],
+    "members": [],
+    "nodes": [],
+    "sections": [],
+    "supports": []
+  },
+  "outputs": {
+    "drawings": [],
+    "reports": []
+  },
+  "project": {
+    "archived": false,
+    "building_type": "warehouse",
+    "client": "",
+    "created_at": "2026-12-01T10:47:16Z",
+    "description": "",
+    "engineer": "",
+    "id": "3f1c2b9e-8a2d-4c55-9b1e-2a7d0c6e4f11",
+    "location": "Dammam",
+    "name": "Phase 1 warehouse",
+    "revision": "A",
+    "risk_category": "II",
+    "updated_at": "2026-12-01T10:47:16Z"
+  },
+  "results": {
+    "analysis": [],
+    "design": []
+  },
+  "schema_version": "1.0.0",
+  "settings": {
+    "analysis": {},
+    "serviceability": {},
+    "units": "SI"
+  }
+}

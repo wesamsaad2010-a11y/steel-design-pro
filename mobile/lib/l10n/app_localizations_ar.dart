@@ -283,4 +283,369 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get edit => 'تعديل';
+
+  @override
+  String andMore(int count) {
+    return '…و$count أخرى';
+  }
+
+  @override
+  String get assignHelp =>
+      'اختر قطاعًا ومادة لكل نوع من العناصر. كل عناصر هذا النوع تأخذ نفس الاختيار. المحرك يراجع القطاعات عند الحفظ.';
+
+  @override
+  String get assignmentsSaved => 'تم حفظ القطاعات والمواد';
+
+  @override
+  String get baseFixed => 'موثوق (ثابت)';
+
+  @override
+  String get basePinned => 'مفصلي';
+
+  @override
+  String get calculateProperties => 'احسب الخواص';
+
+  @override
+  String get choose => 'اختيار';
+
+  @override
+  String get chooseSection => 'اختر قطاعًا';
+
+  @override
+  String get coldFormedNote =>
+      'الأبعاد من الخارج للخارج مع سمك المعدن t ونصف قطر الثني الداخلي R. هذه خواص القطاع الكامل فقط؛ العروض الفعالة (AISI S100) تُحسب ضمن تصميم العناصر في المرحلة 5.';
+
+  @override
+  String get dashedUnassigned => 'متقطع: بدون قطاع بعد';
+
+  @override
+  String get dimBottomFlangeThickness => 'سمك الشفة السفلية';
+
+  @override
+  String get dimBottomFlangeWidth => 'عرض الشفة السفلية';
+
+  @override
+  String get dimDepth => 'العمق';
+
+  @override
+  String get dimFlangeWidth => 'عرض الشفة';
+
+  @override
+  String get dimInsideRadius => 'نصف قطر الثني الداخلي R';
+
+  @override
+  String get dimLip => 'الشفة الطرفية (Lip)';
+
+  @override
+  String get dimThickness => 'السمك t';
+
+  @override
+  String get dimTopFlangeThickness => 'سمك الشفة العلوية';
+
+  @override
+  String get dimTopFlangeWidth => 'عرض الشفة العلوية';
+
+  @override
+  String get dimWebThickness => 'سمك الجذع';
+
+  @override
+  String get elementFrame => 'عنصر إطاري';
+
+  @override
+  String get elementTruss => 'عنصر جمالون (محوري فقط)';
+
+  @override
+  String get fieldBase => 'قواعد الأعمدة';
+
+  @override
+  String get fieldBays => 'عدد البواكي';
+
+  @override
+  String get fieldBracingBays => 'البواكي المربوطة (Bracing)';
+
+  @override
+  String get fieldCantileverLeft => 'الكابولي يسار';
+
+  @override
+  String get fieldCantileverRight => 'الكابولي يمين';
+
+  @override
+  String get fieldColumnHeight => 'ارتفاع العمود';
+
+  @override
+  String get fieldDepth => 'عمق الجمالون';
+
+  @override
+  String get fieldEaveHeight => 'ارتفاع الحافة (Eave)';
+
+  @override
+  String get fieldLength => 'طول المبنى';
+
+  @override
+  String get fieldPanels => 'عدد الألواح (Panels)';
+
+  @override
+  String get fieldPattern => 'نوع الجمالون';
+
+  @override
+  String get fieldRidgeHeight => 'ارتفاع القمة (Ridge)';
+
+  @override
+  String get fieldRoof => 'شكل السقف';
+
+  @override
+  String get fieldSingleFrame => 'إطار ثنائي الأبعاد واحد فقط';
+
+  @override
+  String get fieldSlope => 'ميل السقف';
+
+  @override
+  String get fieldSpan => 'البحر';
+
+  @override
+  String get fieldSpans => 'البحور على العرض';
+
+  @override
+  String get fieldWidth => 'عرض المبنى';
+
+  @override
+  String get generateGeometry => 'إنشاء الشكل الهندسي';
+
+  @override
+  String get generatePreview => 'معاينة';
+
+  @override
+  String get geometrySaved => 'تم حفظ الشكل الهندسي في المشروع';
+
+  @override
+  String get geometryWizard => 'قوالب الشكل الهندسي';
+
+  @override
+  String get helpBracingBays =>
+      'أرقام البواكي التي بها تربيط X للسقف والحوائط، مثل 1, 8';
+
+  @override
+  String get helpRidgeHeight => 'للسقف أحادي الميل: الحافة العالية';
+
+  @override
+  String get helpSlope => 'الارتفاع لكل مسافة أفقية باتجاه +X، مثل 5 = 5 %';
+
+  @override
+  String get helpSpans => 'اتركه فارغًا لبحر واحد، أو اكتب العروض مثل 12, 12';
+
+  @override
+  String invalidList(String field) {
+    return 'راجع القائمة في “$field”';
+  }
+
+  @override
+  String get invalidNumber => 'أدخل رقمًا';
+
+  @override
+  String issueCount(String code, int count) {
+    return '$code · $count';
+  }
+
+  @override
+  String get lengthLabel => 'الطول';
+
+  @override
+  String get material => 'المادة';
+
+  @override
+  String get member => 'العنصر';
+
+  @override
+  String memberCount(int count) {
+    return '$count عنصر';
+  }
+
+  @override
+  String get mixed => 'مختلط';
+
+  @override
+  String get modelCheck => 'فحص النموذج';
+
+  @override
+  String get modelCheckOffline => 'فحص النموذج يحتاج خادم المحرك.';
+
+  @override
+  String get modelCheckPassed => 'لا توجد مشاكل في النموذج';
+
+  @override
+  String modelCheckSummary(int errors, int warnings) {
+    return '$errors أخطاء · $warnings تحذيرات';
+  }
+
+  @override
+  String modelCounts(int nodes, int members, int supports) {
+    return '$nodes عقدة · $members عنصر · $supports ركيزة';
+  }
+
+  @override
+  String get mustBePositive => 'يجب أن يكون أكبر من صفر';
+
+  @override
+  String get noGeometry => 'لا يوجد شكل هندسي بعد';
+
+  @override
+  String get noGeometryHelp => 'أنشئ مبنى إطارات أو مظلة أو جمالون من قالب.';
+
+  @override
+  String get noSectionSources => 'لا توجد مصادر قطاعات متاحة على خادم المحرك.';
+
+  @override
+  String get noSectionsFound => 'لا توجد قطاعات مطابقة';
+
+  @override
+  String get nodes => 'العقد';
+
+  @override
+  String get notAssigned => 'غير محدد';
+
+  @override
+  String get notImported => 'غير مستورد';
+
+  @override
+  String get notValidated => 'غير متحقق منه';
+
+  @override
+  String get plane2d => 'إطار ثنائي الأبعاد (XZ)';
+
+  @override
+  String get plane3d => 'نموذج ثلاثي الأبعاد';
+
+  @override
+  String get preview => 'معاينة';
+
+  @override
+  String get regenerateGeometry => 'تغيير الشكل الهندسي';
+
+  @override
+  String get replace => 'استبدال';
+
+  @override
+  String replaceGeometryBody(int count) {
+    return 'المشروع به $count عنصر بالفعل. الحفظ يستبدل العقد والعناصر والركائز ومعها اختيارات القطاعات. تعريفات القطاعات تبقى كما هي.';
+  }
+
+  @override
+  String get replaceGeometryTitle => 'استبدال الشكل الهندسي الحالي؟';
+
+  @override
+  String get resetView => 'إعادة ضبط العرض';
+
+  @override
+  String get roleBeam => 'الكمرات';
+
+  @override
+  String get roleBrace => 'التربيط';
+
+  @override
+  String get roleColumn => 'الأعمدة';
+
+  @override
+  String get roleEaveStrut => 'مدادات الحافة';
+
+  @override
+  String get roleOther => 'أخرى';
+
+  @override
+  String get roleRafter => 'الرافترات';
+
+  @override
+  String get roleStrut => 'المدادات';
+
+  @override
+  String get roleTrussChord => 'أوتار الجمالون';
+
+  @override
+  String get roleTrussWeb => 'أعضاء جذع الجمالون';
+
+  @override
+  String get roofFlat => 'مسطح';
+
+  @override
+  String get roofGable => 'جمالوني (ميلين)';
+
+  @override
+  String get roofMonoSlope => 'أحادي الميل';
+
+  @override
+  String get saveToProject => 'حفظ في المشروع';
+
+  @override
+  String get searchSections => 'ابحث، مثل W18 أو IPE 300';
+
+  @override
+  String get section => 'القطاع';
+
+  @override
+  String get sectionFamily => 'نوع القطاع';
+
+  @override
+  String get sectionsAndMaterials => 'القطاعات والمواد';
+
+  @override
+  String get sourceLabel => 'المصدر';
+
+  @override
+  String get structuralModel => 'النموذج الإنشائي';
+
+  @override
+  String get sumFrameSpacing => 'المسافة بين الإطارات';
+
+  @override
+  String get sumFrames => 'الإطارات';
+
+  @override
+  String get sumPanelLength => 'طول اللوح';
+
+  @override
+  String get sumRoofSlope => 'ميل السقف';
+
+  @override
+  String get sumRoofSlopeLeft => 'ميل السقف الأيسر';
+
+  @override
+  String get sumRoofSlopeRight => 'ميل السقف الأيمن';
+
+  @override
+  String get sumSpans => 'البحور';
+
+  @override
+  String get templateCanopy => 'مظلة';
+
+  @override
+  String get templateFrameBuilding => 'مبنى إطارات';
+
+  @override
+  String get templateNote =>
+      'القوالب تنشئ العقد والعناصر والركائز فقط. القطاعات والأحمال والتحليل تأتي بعد ذلك؛ لا شيء هنا نتيجة تصميم.';
+
+  @override
+  String get templateTruss => 'جمالون';
+
+  @override
+  String get useSection => 'استخدم هذا القطاع';
+
+  @override
+  String get view3d => 'عرض ثلاثي الأبعاد';
+
+  @override
+  String get viewFront => 'واجهة أمامية (XZ)';
+
+  @override
+  String get viewHint2d =>
+      'اسحب للتحريك · قرّب بإصبعين أو بالعجلة · المس عنصرًا';
+
+  @override
+  String get viewHint3d =>
+      'اسحب للتدوير · إصبعان للتحريك · قرّب بإصبعين أو بالعجلة · المس عنصرًا';
+
+  @override
+  String get viewPlan => 'مسقط أفقي (XY)';
+
+  @override
+  String get viewSide => 'واجهة جانبية (YZ)';
 }

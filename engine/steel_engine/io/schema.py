@@ -1,13 +1,12 @@
-"""Project file schema (``.sdp.json``), version 1.0.0.
+"""Project file schema (``.sdp.json``), version 1.1.0.
 
 The project file is the source of truth for a project. It is a single JSON
 document validated by these Pydantic models; ``schema/project.schema.json`` is
 generated from them by ``tools/export_schema.py``.
 
-Phase 1 defines the project envelope (information, codes, settings). The
-structural model collections (nodes, members, loads, ...) are present so that
-the file layout is stable, but their item schemas are defined in later phases.
-Until then they must be empty lists and are rejected otherwise.
+1.0.0 (Phase 1) defined the project envelope. 1.1.0 (Phase 2) adds the
+structural model: materials, sections, nodes, members and supports. Load cases
+and combinations are defined in Phase 3 and must be empty until then.
 """
 
 from __future__ import annotations
@@ -15,7 +14,7 @@ from __future__ import annotations
 import uuid
 from datetime import UTC, datetime
 from enum import Enum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -26,8 +25,9 @@ from steel_engine.core.codes import (
     is_supported_edition_set,
 )
 from steel_engine.core.units import UnitSystem
+from steel_engine.model.elements import Material, Member, Node, SectionDef, Support
 
-CURRENT_SCHEMA_VERSION = "1.0.0"
+CURRENT_SCHEMA_VERSION = "1.1.0"
 
 
 def _utcnow() -> datetime:
@@ -110,25 +110,44 @@ class ProjectSettings(StrictModel):
     analysis: dict[str, Any] = Field(default_factory=dict)
 
 
-class ModelData(StrictModel):
-    """Structural model collections. Item schemas arrive in Phase 2-3."""
+class TemplateRecord(StrictModel):
+    """The template and parameters a model was generated from (for regeneration)."""
 
-    materials: list[dict[str, Any]] = Field(default_factory=list)
-    sections: list[dict[str, Any]] = Field(default_factory=list)
-    nodes: list[dict[str, Any]] = Field(default_factory=list)
-    members: list[dict[str, Any]] = Field(default_factory=list)
-    supports: list[dict[str, Any]] = Field(default_factory=list)
+    name: Literal["frame_building", "canopy", "truss"]
+    params: dict[str, Any]
+
+
+class ModelData(StrictModel):
+    """Structural model (schema 1.1.0). Units: mm, MPa, kg/m^3, degrees."""
+
+    plane: Literal["3D", "XZ"] = "3D"
+    template: TemplateRecord | None = None
+    materials: list[Material] = Field(default_factory=list)
+    sections: list[SectionDef] = Field(default_factory=list)
+    nodes: list[Node] = Field(default_factory=list)
+    members: list[Member] = Field(default_factory=list)
+    supports: list[Support] = Field(default_factory=list)
+    # Load items are defined in Phase 3.
     load_cases: list[dict[str, Any]] = Field(default_factory=list)
     combinations: list[dict[str, Any]] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def _empty_until_defined(self) -> ModelData:
-        filled = [name for name, value in self if value]
-        if filled:
+    def _consistency(self) -> ModelData:
+        if self.load_cases or self.combinations:
             raise ValueError(
-                "Schema 1.0.0 does not yet define structural model items; "
-                f"these collections must be empty: {', '.join(filled)}"
+                "Schema 1.1.0 does not yet define load cases or combinations; they must be empty"
             )
+        groups: list[tuple[str, list[str]]] = [
+            ("material", [m.id for m in self.materials]),
+            ("section", [s.id for s in self.sections]),
+            ("node", [str(n.id) for n in self.nodes]),
+            ("member", [str(m.id) for m in self.members]),
+            ("support node", [str(s.node) for s in self.supports]),
+        ]
+        for label, ids in groups:
+            dupes = sorted({i for i in ids if ids.count(i) > 1})
+            if dupes:
+                raise ValueError(f"Duplicate {label} ids: {', '.join(dupes)}")
         return self
 
 
