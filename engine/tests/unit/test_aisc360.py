@@ -116,7 +116,7 @@ def test_compression_e3_e7():
     assert r.nominal == pytest.approx(fcr * s.A)
     assert r.available("LRFD") == pytest.approx(0.9 * fcr * s.A)
     long = A.compression(s, E, G, FY, 6000.0, 6000.0, 6000.0)  # Fy / Fe > 2.25: E3-3
-    assert long.details["Fcr"] == pytest.approx(0.877 * long.details["Fe"])
+    assert long.details["Fn"] == pytest.approx(0.877 * long.details["Fe"])
     # E3-2 and E3-3 meet at Fy/Fe = 2.25
     assert 0.658**2.25 * FY == pytest.approx(0.877 * FY / 2.25, rel=3e-3)
     # torsional buckling governs a long torsional length
@@ -125,7 +125,7 @@ def test_compression_e3_e7():
     # slender web: effective width by E7-2 / E7-3 with c1 = 0.18, c2 = 1.31
     s5 = bu(800, 300, 16, 6)
     r5 = A.compression(s5, E, G, FY, 1000.0, 1000.0, 1000.0)
-    fcr5 = r5.details["Fcr"]
+    fcr5 = r5.details["Fn"]
     lam, lr = s5.h / s5.tw, 1.49 * math.sqrt(E / FY)
     fel = (1.31 * lr / lam) ** 2 * FY
     be = s5.h * (1 - 0.18 * math.sqrt(fel / fcr5)) * math.sqrt(fel / fcr5)
@@ -190,3 +190,21 @@ def test_aisc_manual_design_tables():
     assert A.compression(w14b, e, g, fy, lc, lc, lc).available("LRFD") / KIP == pytest.approx(
         892, abs=1.5
     )
+
+
+def test_minor_axis_flexure_and_shear_slender_flanges():
+    """F6-3/F6-4 with Fcr = 0.70E/(b/tf)^2 and G6 with Cv2 from G2-9 to G2-11."""
+    s = bu(400, 400, 8, 10)  # bf/2tf = 25 > 1.0 sqrt(E/Fy) = 24.1
+    r = A.flexure_minor(s, E, FY)
+    assert r.clause.endswith("F6-3, F6-4")
+    assert r.nominal == pytest.approx(0.70 * E / 25**2 * s.Sy)
+    # Cv2 regimes with kv = 1.2: limits 1.10 and 1.37 sqrt(kv E / Fy)
+    k = math.sqrt(1.2 * E / FY)
+    assert A._cv2(1.10 * k, 1.2, E, FY) == pytest.approx(1.0)
+    assert A._cv2(1.2 * k, 1.2, E, FY) == pytest.approx(1.10 / 1.2)
+    # G2-10 and G2-11 meet at 1.37 sqrt(kv E/Fy) (1.10/1.37 vs 1.51/1.37^2)
+    assert A._cv2(1.37 * k, 1.2, E, FY) == pytest.approx(1.10 / 1.37)
+    assert A._cv2(2 * k, 1.2, E, FY) == pytest.approx(1.51 / 4)
+    v = A.shear_minor(s, E, FY)
+    assert 25 < 1.10 * k  # Cv2 = 1 even for this slender flange
+    assert v.nominal == pytest.approx(2 * 0.6 * FY * 400 * 8)

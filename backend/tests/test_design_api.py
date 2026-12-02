@@ -30,8 +30,8 @@ def test_design_run_reports_every_member(client):
     assert r.status_code == 200, r.text
     res = r.json()
     assert res["method"] == "LRFD" and "Direct Analysis Method" in res["label"]
-    assert res["status"] == "NOT_VALIDATED"  # until checked against the AISC 360-22 text
-    assert any("NOT VALIDATED" in w for w in res["warnings"])
+    assert res["status"] == "VALIDATED"  # AISC 360-22 checked, load cases validated
+    assert not any("NOT VALIDATED" in w for w in res["warnings"])
     assert len(res["members"]) == len(model["members"])
     for m in res["members"]:
         assert m["status"] in ("PASS", "FAIL")

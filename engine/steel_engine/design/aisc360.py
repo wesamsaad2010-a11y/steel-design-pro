@@ -25,9 +25,11 @@ from steel_engine.sections.properties import SectionProperties
 
 Method = Literal["LRFD", "ASD"]
 
-# Set True once every equation and limit in this module has been checked
-# against the text of ANSI/AISC 360-22.
-AISC360_VERIFIED = False
+# Every equation, limit and factor in this module was checked against the text
+# of ANSI/AISC 360-22 (August 1, 2022) on 2026-12-02: B4.1 (Tables B4.1a and
+# B4.1b), C2, D2, E1, E3, E4(a), E7 (Table E7.1), F1 to F6, F13.2, G1, G2.1,
+# G2.2 (Cv2), G6 and H1. See docs/phases/phase-5-report.md.
+AISC360_VERIFIED = True
 
 # Rolled I-shape families (AISC database and the European catalogue)
 I_SHAPES = {"W", "M", "S", "HP", "IPE", "HE", "HD", "HL", "HP_EN", "UB", "UC"}
@@ -215,7 +217,7 @@ _E7_OTHER = (0.22, 1.49)  # case (c): all other elements
 
 
 def critical_stress(Fy: float, Fe: float) -> tuple[float, str]:
-    """Fcr from Eq. E3-2 or E3-3."""
+    """Nominal stress Fn from Eq. E3-2 or E3-3 (called Fcr before AISC 360-22)."""
     if Fy / Fe <= 2.25:
         return 0.658 ** (Fy / Fe) * Fy, "E3-2"
     return 0.877 * Fe, "E3-3"
@@ -269,7 +271,7 @@ def compression(
     torsional = mode == "torsional buckling"
     clause = ("E4, Eq. E4-2; " if torsional else "E3, ") + f"Eq. {eq}"
     if slender:
-        clause = f"E7, Eq. E7-1 (slender elements); Fcr: {clause}"
+        clause = f"E7, Eq. E7-1 (slender elements); Fn: {clause}"
     for name, lc, r in (("x-x", Lcx, s.rx), ("y-y", Lcy, s.ry)):
         if lc / r > 200:
             notes.append(f"Lc/r about {name} = {lc / r:.0f} exceeds 200 (E2 user note)")
@@ -283,7 +285,7 @@ def compression(
             "Lcx/rx": Lcx / s.rx,
             "Lcy/ry": Lcy / s.ry,
             "Fe": fe,
-            "Fcr": fcr,
+            "Fn": fcr,
             "Ag": s.A,
             "Ae": ae,
             "bf/2tf": fl.ratio,
@@ -445,6 +447,10 @@ def _f5(
             f"h/tw = {wb.ratio:.0f} exceeds 0.40E/Fy = {limit:.0f} (F13.2(b)) for webs "
             "without transverse stiffeners"
         )
+    if wb.ratio > 260:
+        notes.append(f"h/tw = {wb.ratio:.0f} exceeds 260 for unstiffened girders (F13.2)")
+    if _rt(s)[1] > 10:
+        notes.append(f"aw = {_rt(s)[1]:.1f} exceeds 10 (F13.2)")
     lp = 1.1 * rt * math.sqrt(E / Fy)  # F4-7 (F5.2)
     lr = math.pi * rt * math.sqrt(E / (0.7 * Fy))  # F5-5
     if Lb <= lp:
@@ -489,7 +495,7 @@ def flexure_minor(s: ISection, E: float, Fy: float) -> Strength:
         mn = mp - (mp - 0.7 * Fy * s.Sy) * (fl.ratio - lp) / (lr - lp)  # F6-2
         cands.append((mn, "flange local buckling", "F6-2"))
     elif fl.ratio > lr:
-        fcr = 0.69 * E / fl.ratio**2  # F6-4
+        fcr = 0.70 * E / fl.ratio**2  # F6-4
         cands.append((fcr * s.Sy, "flange local buckling", "F6-3, F6-4"))
     mn, state, eq = min(cands, key=lambda c: c[0])
     return Strength(mn, PHI_B, OMEGA_B, f"F6, Eq. {eq}", state, {"bf/2tf": fl.ratio, "Mp": mp})
@@ -524,9 +530,19 @@ def shear_major(s: ISection, E: float, Fy: float) -> Strength:
     )
 
 
+def _cv2(ratio: float, kv: float, E: float, Fy: float) -> float:
+    """Web shear buckling coefficient Cv2, Eq. G2-9 to G2-11."""
+    if ratio <= 1.10 * math.sqrt(kv * E / Fy):
+        return 1.0  # G2-9
+    if ratio <= 1.37 * math.sqrt(kv * E / Fy):
+        return 1.10 * math.sqrt(kv * E / Fy) / ratio  # G2-10
+    return 1.51 * kv * E / (ratio**2 * Fy)  # G2-11
+
+
 def shear_minor(s: ISection, E: float, Fy: float) -> Strength:
-    """Weak-axis shear in the flanges, Section G6 (kv = 1.2, h/tw = bf/2tf)."""
-    cv2 = _cv(s.flange_ratio, 1.2, E, Fy)
+    """Weak-axis shear in the flanges, Section G6 (Cv2 of G2.2 with h/tw = bf/2tf,
+    kv = 1.2), summed over both flanges."""
+    cv2 = _cv2(s.flange_ratio, 1.2, E, Fy)
     return Strength(
         2 * 0.6 * Fy * s.bf * s.tf * cv2,
         0.90,

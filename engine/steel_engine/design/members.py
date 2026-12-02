@@ -168,9 +168,12 @@ def _material(model: ModelData, mid: str | None) -> Material | None:
 
 
 def _cb_segments(
-    xs: np.ndarray, m: np.ndarray, length: float, lb: float
+    xs: np.ndarray, m: np.ndarray, length: float, lb: float, cantilever: bool = False
 ) -> list[tuple[float, float, float]]:
-    """Unbraced segments (a, b, Cb) for a flange with unbraced length lb."""
+    """Unbraced segments (a, b, Cb) for a flange with unbraced length lb.
+
+    Eq. F1-1 needs both ends of the segment braced; for a cantilever with an
+    unbraced free end Cb = 1.0 (F1(c)), taken here for the whole member."""
     n = max(1, math.ceil(length / lb - 1e-9))
     seg = length / n
     out = []
@@ -180,7 +183,7 @@ def _cb_segments(
         inside = m[(xs >= a - 1e-6) & (xs <= b + 1e-6)]
         ends = np.interp([a, b], xs, m)
         m_max = float(np.max(np.abs(np.concatenate([inside, ends, q]))))
-        out.append((a, b, A.cb(m_max, q[0], q[1], q[2])))
+        out.append((a, b, 1.0 if cantilever else A.cb(m_max, q[0], q[1], q[2])))
     return out
 
 
@@ -192,6 +195,7 @@ def design_member(
     model: ModelData,
     params: MemberDesignParams | None,
     method: Literal["LRFD", "ASD"],
+    cantilever: bool = False,
 ) -> MemberDesign:
     """Design one member from its station forces in every analysed combination.
 
@@ -223,6 +227,8 @@ def design_member(
     lb_neg = p.lb_neg or L
     lengths = {"Lcx": lcx, "Lcy": lcy, "Lcz": lcz, "Lb+z": lb_pos, "Lb-z": lb_neg}
     notes: list[str] = []
+    if cantilever:
+        notes.append("Free end not supported or connected: cantilever, Cb = 1.0 (F1(c))")
     tension = A.tension_yielding(props.A, Fy)
     try:
         sec = A.i_section(props)
@@ -293,8 +299,8 @@ def design_member(
         worst["flexure_minor"].offer(check("flexure_minor", minor, mz[k], cid, float(xs[k])))
         # major-axis strength at each station from the compression flange's segment
         segs = {
-            1: _cb_segments(xs, my, L, lb_pos),  # My > 0: +z fibre in compression
-            -1: _cb_segments(xs, my, L, lb_neg),
+            1: _cb_segments(xs, my, L, lb_pos, cantilever),  # My > 0: +z in compression
+            -1: _cb_segments(xs, my, L, lb_neg, cantilever),
         }
         lbs = {1: lb_pos, -1: lb_neg}
         mc = np.zeros(len(xs))
@@ -417,12 +423,29 @@ def run_design(
             )
         )
     members = {m.id: m for m in model.members}
+    degree: dict[int, int] = {}
+    for m in model.members:
+        for nd in (m.node_i, m.node_j):
+            degree[nd] = degree.get(nd, 0) + 1
+    supported = {s.node for s in model.supports}
+
+    def free(nd: int) -> bool:
+        return degree.get(nd, 0) == 1 and nd not in supported
+
     out = []
     for mp in sm.members:
         xs = np.array([x for x, _ in mp.stations])
+        m = members[mp.id]
         out.append(
             design_member(
-                members[mp.id], mp.length, xs, per_member[mp.id], model, params.get(mp.id), method
+                m,
+                mp.length,
+                xs,
+                per_member[mp.id],
+                model,
+                params.get(mp.id),
+                method,
+                cantilever=free(m.node_i) or free(m.node_j),
             )
         )
     warnings = list(sm.warnings)
