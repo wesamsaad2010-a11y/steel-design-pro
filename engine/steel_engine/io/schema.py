@@ -30,7 +30,7 @@ from steel_engine.model.design import MemberDesignParams
 from steel_engine.model.elements import Material, Member, Node, SectionDef, Support
 from steel_engine.model.loads import Combination, LoadCase
 
-CURRENT_SCHEMA_VERSION = "1.3.0"
+CURRENT_SCHEMA_VERSION = "1.4.0"
 
 
 def _utcnow() -> datetime:
@@ -111,6 +111,9 @@ class ProjectSettings(StrictModel):
     # Serviceability and analysis settings are defined in Phases 4-5.
     serviceability: dict[str, Any] = Field(default_factory=dict)
     analysis: dict[str, Any] = Field(default_factory=dict)
+    # Purlin and girt design inputs (schema 1.4.0): {"roof": {...}, "wall": {...}}
+    # in the fields of steel_engine.coldformed.purlin.PurlinInput plus "wind" inputs.
+    purlins: dict[str, Any] = Field(default_factory=dict)
 
 
 class TemplateRecord(StrictModel):

@@ -180,3 +180,23 @@ def test_serviceability_vertical_deflection_and_drift():
     assert d.value == pytest.approx(0.5 * hw * h**3 / (3 * MAT.E * SEC_IX), rel=1e-3)
     assert d.limit == pytest.approx(h / 150, rel=1e-3)
     assert ServiceabilityLimits.from_settings({"drift_ratio": 60, "x": 1}).drift_ratio == 60
+
+
+def test_cantilever_takes_cb_one():
+    """F1(c): a cantilever with an unbraced free end has Cb = 1.0."""
+    lc = 3000.0
+    m = model(
+        {1: (0, 0, 0), 2: (lc, 0, 0)},
+        {1: (1, 2, {"role": "beam"})},
+        [{"node": 1, **FIXED}],
+        [{"id": "D", "type": "D", "member_loads": [{"member": 1, "direction": "GZ", "w1": W}]}],
+        plane="XZ",
+        combinations=[{"id": "C1", "method": "LRFD", "factors": {"D": 1.0}}],
+    )
+    md = run_design(m, "LRFD").members[0]
+    fx = _check(md, "flexure_major")
+    assert fx.details["Cb"] == 1.0
+    assert fx.capacity == pytest.approx(
+        A.flexure_major(S, MAT.E, MAT.Fy, lc, 1.0).available("LRFD"), rel=1e-6
+    )
+    assert any("cantilever" in n for n in md.notes)

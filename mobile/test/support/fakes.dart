@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:steel_design_pro/core/api_client.dart';
 import 'package:steel_design_pro/data/analysis.dart';
+import 'package:steel_design_pro/data/coldformed.dart';
 import 'package:steel_design_pro/data/design.dart';
 import 'package:steel_design_pro/data/models.dart';
 import 'package:steel_design_pro/data/structural.dart';
@@ -635,6 +636,73 @@ class FakeApiClient implements ApiClient {
           'status': 'PASS',
         },
       ],
+    });
+  }
+
+  final windCCRequests = <Map<String, dynamic>>[];
+  final purlinRequests = <Map<String, dynamic>>[];
+
+  @override
+  Future<CCPressures> windCC(Map<String, dynamic> body) async {
+    _check();
+    windCCRequests.add(body);
+    final wall = body['surface'] == 'wall';
+    return CCPressures.fromJson({
+      'figure': wall ? 'Figure 30.3-1' : 'Figure 30.3-2A',
+      'qh_kpa': 1.15,
+      'area_m2': 12.0,
+      'gcpi': 0.18,
+      'zones': [
+        for (final (z, neg)
+            in wall
+                ? [('4', -0.9), ('5', -1.1)]
+                : [('1', -1.4), ('2', -1.85), ('3', -2.0)])
+          {
+            'zone': z,
+            'gcp_pos': 0.2,
+            'gcp_neg': neg,
+            'p_in': 0.77,
+            'p_out': 0.98 * (neg - 0.18),
+          },
+      ],
+      'notes': ['Eq. 30.3-1 (fake)'],
+    });
+  }
+
+  @override
+  Future<PurlinResult> designPurlin(Map<String, dynamic> body) async {
+    _check();
+    purlinRequests.add(body);
+    Map<String, dynamic> check(String name, double ratio, String clause) => {
+      'name': name,
+      'clause': clause,
+      'combination': 'L3',
+      'demand': ratio * 1e7,
+      'capacity': 1e7,
+      'ratio': ratio,
+      'x': 3000.0,
+      'details': {'Mne': 1.2e7},
+    };
+    return PurlinResult.fromJson({
+      'status': 'FAIL',
+      'label': 'AISI S100-16 (2020) Direct Strength Method, LRFD (fake)',
+      'ratio': 1.23,
+      'governing': 'flexure_out',
+      'checks': [
+        check('flexure_in', 0.87, 'F4.1'),
+        check('flexure_out', 1.23, 'F2.1'),
+      ],
+      'deflections': [check('deflection', 0.5, 'L2')],
+      'buckling': {'My': 1.5e7, 'Mcrl/My': 1.58, 'Lcrl': 111.0},
+      'combinations': [
+        {
+          'id': 'L3',
+          'name': '1.2D + 1.6Lr',
+          'factors': {'D': 1.2, 'Lr': 1.6},
+        },
+      ],
+      'warnings': <String>[],
+      'notes': ['Web crippling (G5) is not checked'],
     });
   }
 }

@@ -1129,4 +1129,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get designLengthsSaved => 'Design lengths saved';
+
+  @override
+  String get purlins => 'Purlins and girts';
+
+  @override
+  String get purlinsSubtitle => 'Cold-formed C and Z sections, AISI S100-16';
+
+  @override
+  String get purlinsIntro =>
+      'Simple-span design of a cold-formed roof purlin or wall girt to AISI S100-16 (2020) by the Direct Strength Method. Local and distortional buckling are found by the finite strip method. Site wind values are entered by you.';
+
+  @override
+  String get purlinRoof => 'Roof purlin';
+
+  @override
+  String get purlinWall => 'Wall girt';
+
+  @override
+  String get cfLippedC => 'Lipped C';
+
+  @override
+  String get cfLippedZ => 'Lipped Z';
+
+  @override
+  String get cfDepth => 'Depth D';
+
+  @override
+  String get cfFlange => 'Flange width B';
+
+  @override
+  String get cfLip => 'Lip';
+
+  @override
+  String get cfThickness => 'Thickness t';
+
+  @override
+  String get cfRadius => 'Inner bend radius R';
+
+  @override
+  String get purlinSpacing => 'Spacing (tributary width)';
+
+  @override
+  String get bridgingLines => 'Bridging lines per span';
+
+  @override
+  String get loadsUnfactored => 'Loads (unfactored, on the cladding surface)';
+
+  @override
+  String get deadCladding =>
+      'Dead load: cladding and services, without self-weight';
+
+  @override
+  String get roofLive => 'Roof live load Lr';
+
+  @override
+  String get windToward => 'Wind toward the cladding (0 or more)';
+
+  @override
+  String get windAway => 'Wind away from the cladding (0 or less)';
+
+  @override
+  String get windCcHelper => 'Wind pressures from ASCE 7-22 Chapter 30';
+
+  @override
+  String get windCcHelp =>
+      'Components and cladding, Part 1 (h up to 18.3 m). The effective wind area is the span times the larger of the spacing and span / 3. Pick the zone the member is in to fill both wind pressures.';
+
+  @override
+  String get calculatePressures => 'Calculate pressures';
+
+  @override
+  String windZone(String zone) {
+    return 'Zone $zone';
+  }
+
+  @override
+  String get rMethod => 'Uplift by the R method (Section I6.2.1)';
+
+  @override
+  String get rMethodHelp =>
+      'Use only when the through-fastened panel and fastener conditions of Section I6.2.1 are met. Otherwise uplift is checked for lateral-torsional buckling between bridging lines.';
+
+  @override
+  String get insulationThickness => 'Insulation thickness';
+
+  @override
+  String get deflectionLimitLive => 'Deflection limit under Lr: span /';
+
+  @override
+  String get deflectionLimitWind => 'Deflection limit under wind: span /';
+
+  @override
+  String get purlinSaved => 'Purlin inputs saved';
+
+  @override
+  String get checkSection => 'Check section';
+
+  @override
+  String get purlinScope =>
+      'Not covered: continuous or lapped spans, web crippling at the supports (G5), wind on roofs steeper than 27°, and the rotational restraint of the sheeting.';
+
+  @override
+  String get checkFlexureIn => 'Bending, load toward the cladding';
+
+  @override
+  String get checkFlexureOut => 'Bending, load away from the cladding';
+
+  @override
+  String get checkShear => 'Shear';
+
+  @override
+  String get checkBendingShear => 'Bending and shear';
+
+  @override
+  String get checkDeflection => 'Deflection';
+
+  @override
+  String get elasticBuckling => 'Elastic buckling (finite strip method)';
+
+  @override
+  String get statusNotApplicable => 'NOT APPLICABLE';
+
+  @override
+  String get notesTitle => 'Notes';
+
+  @override
+  String get mustBeNonNegative => 'Must be 0 or more';
+
+  @override
+  String get mustBeNonPositive => 'Must be 0 or less';
+
+  @override
+  String get roofAngle => 'Roof angle (°)';
 }

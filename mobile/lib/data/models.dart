@@ -41,6 +41,10 @@ class ProjectDocument {
   Map<String, dynamic> get serviceability =>
       (_settings['serviceability'] as Map<String, dynamic>?) ?? const {};
 
+  /// Saved purlin and girt inputs: {"roof": {...}, "wall": {...}}.
+  Map<String, dynamic> get purlins =>
+      (_settings['purlins'] as Map<String, dynamic>?) ?? const {};
+
   /// Returns a copy with the given `project` info fields replaced.
   ProjectDocument withProjectInfo(Map<String, dynamic> changes) {
     final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
@@ -63,6 +67,16 @@ class ProjectDocument {
   ProjectDocument withModel(Map<String, dynamic> model) {
     final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
     copy['model'] = jsonDecode(jsonEncode(model));
+    return ProjectDocument(copy);
+  }
+
+  /// Returns a copy with the purlin inputs of [surface] replaced.
+  ProjectDocument withPurlins(String surface, Map<String, dynamic> inputs) {
+    final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
+    final settings = copy['settings'] as Map<String, dynamic>;
+    final all = (settings['purlins'] as Map<String, dynamic>?) ?? {};
+    all[surface] = jsonDecode(jsonEncode(inputs));
+    settings['purlins'] = all;
     return ProjectDocument(copy);
   }
 

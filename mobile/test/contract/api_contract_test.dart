@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:steel_design_pro/core/api_client.dart';
 import 'package:steel_design_pro/data/models.dart';
 import 'package:steel_design_pro/data/structural.dart';
+import 'package:steel_design_pro/features/coldformed/purlin_page.dart';
 import 'package:steel_design_pro/features/model/model_edits.dart';
 
 void main() {
@@ -209,6 +210,37 @@ void main() {
       expect(rafter.lengths['Lcy'], 1500.0);
       // wind cases from Chapter 27/28 are checked for column drift
       expect(design.serviceability.any((c) => c.kind == 'drift'), isTrue);
+
+      // Phase 5: cold-formed purlin with Chapter 30 wind pressures
+      final cc = await api.windCC({
+        'surface': 'roof',
+        'v': 45.0,
+        'exposure': 'C',
+        'enclosure': 'enclosed',
+        'eave_height': 7000.0,
+        'ridge_height': 8200.0,
+        'roof_angle': 5.7,
+        'span': 6000.0,
+        'spacing': 1500.0,
+      });
+      expect(cc.figure, 'Figure 30.3-2A');
+      final zone2 = cc.zones.firstWhere((z) => z.zone == '2');
+      expect(zone2.pOut, lessThan(-0.766));
+      final purlin = await api.designPurlin(
+        purlinRequest('roof', {
+          ...defaultPurlinInputs('roof'),
+          'slope_deg': 5.7,
+          'wind_in_kpa': zone2.pIn,
+          'wind_out_kpa': zone2.pOut,
+        }, 'LRFD'),
+      );
+      expect(['PASS', 'FAIL'], contains(purlin.status));
+      expect(purlin.label, contains('AISI S100-16'));
+      expect(
+        purlin.checks.map((c) => c.name),
+        containsAll(['flexure_in', 'flexure_out', 'shear', 'bending_shear']),
+      );
+      expect(purlin.buckling['Mcrd/My'], greaterThan(0));
     });
 
     test(

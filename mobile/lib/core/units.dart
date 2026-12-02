@@ -47,6 +47,9 @@ String speedUnit(String units) => isUs(units) ? 'mph' : 'm/s';
 double fromDisplaySpeed(double value, String units) =>
     isUs(units) ? value * mpsPerMph : value;
 
+double toDisplaySpeed(double mps, String units) =>
+    isUs(units) ? mps / mpsPerMph : mps;
+
 /// Force unit for results: kN (SI) or kip (US).
 String forceUnit(String units) => isUs(units) ? 'kip' : 'kN';
 

@@ -73,7 +73,7 @@ def material_by_id(material_id: str) -> Material | None:
 
 
 # Cold-formed sheet steels (purlins, girts). Specified minimums per the ASTM
-# specifications (steels listed as applicable in AISI S100-24, Chapter A).
+# specifications (steels listed as applicable in AISI S100-16, Section A2).
 COLD_FORMED_MATERIALS: tuple[Material, ...] = (
     _steel(
         "A1011-SS50",

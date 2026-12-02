@@ -1123,4 +1123,136 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get designLengthsSaved => 'تم حفظ أطوال التصميم';
+
+  @override
+  String get purlins => 'مدادات السقف والجدران';
+
+  @override
+  String get purlinsSubtitle => 'قطاعات C و Z مشكّلة على البارد، AISI S100-16';
+
+  @override
+  String get purlinsIntro =>
+      'تصميم مداد سقف أو مداد جدار مشكّل على البارد، بسيط الارتكاز، حسب AISI S100-16 (2020) بطريقة المقاومة المباشرة (DSM). الانبعاج الموضعي والتشوّهي يُحسبان بطريقة الشرائح المحدودة. قيم الرياح للموقع تدخلها أنت.';
+
+  @override
+  String get purlinRoof => 'مداد سقف';
+
+  @override
+  String get purlinWall => 'مداد جدار';
+
+  @override
+  String get cfLippedC => 'C بحافة مقواة';
+
+  @override
+  String get cfLippedZ => 'Z بحافة مقواة';
+
+  @override
+  String get cfDepth => 'العمق D';
+
+  @override
+  String get cfFlange => 'عرض الشفة B';
+
+  @override
+  String get cfLip => 'الحافة المقواة';
+
+  @override
+  String get cfThickness => 'السُمك t';
+
+  @override
+  String get cfRadius => 'نصف قطر الثني الداخلي R';
+
+  @override
+  String get purlinSpacing => 'التباعد (العرض المحمَّل)';
+
+  @override
+  String get bridgingLines => 'خطوط التربيط في البحر الواحد';
+
+  @override
+  String get loadsUnfactored => 'الأحمال (غير مصعّدة، على سطح التغطية)';
+
+  @override
+  String get deadCladding => 'الحمل الميت: التغطية والخدمات بدون الوزن الذاتي';
+
+  @override
+  String get roofLive => 'الحمل الحي للسقف Lr';
+
+  @override
+  String get windToward => 'الرياح باتجاه التغطية (صفر أو أكثر)';
+
+  @override
+  String get windAway => 'الرياح بعيدًا عن التغطية (صفر أو أقل)';
+
+  @override
+  String get windCcHelper => 'ضغوط الرياح من ASCE 7-22 الفصل 30';
+
+  @override
+  String get windCcHelp =>
+      'المكونات والتغطية، الجزء 1 (h حتى 18.3 م). مساحة الرياح الفعالة = البحر × الأكبر من التباعد و البحر/3. اختر المنطقة التي يقع فيها العنصر لملء ضغطي الرياح.';
+
+  @override
+  String get calculatePressures => 'احسب الضغوط';
+
+  @override
+  String windZone(String zone) {
+    return 'المنطقة $zone';
+  }
+
+  @override
+  String get rMethod => 'الرفع بطريقة R (البند I6.2.1)';
+
+  @override
+  String get rMethodHelp =>
+      'تُستخدم فقط إذا تحققت شروط الألواح والمسامير في البند I6.2.1. غير ذلك يُفحص الرفع للانبعاج الجانبي الالتوائي بين خطوط التربيط.';
+
+  @override
+  String get insulationThickness => 'سُمك العزل';
+
+  @override
+  String get deflectionLimitLive => 'حد الترخيم تحت Lr: البحر /';
+
+  @override
+  String get deflectionLimitWind => 'حد الترخيم تحت الرياح: البحر /';
+
+  @override
+  String get purlinSaved => 'تم حفظ مدخلات المداد';
+
+  @override
+  String get checkSection => 'افحص القطاع';
+
+  @override
+  String get purlinScope =>
+      'غير مشمول: البحور المستمرة أو المتداخلة، تكسّر العصب عند الركائز (G5)، رياح الأسقف الأكثر ميلًا من 27°، وتقييد الدوران من ألواح التغطية.';
+
+  @override
+  String get checkFlexureIn => 'الانحناء، الحمل باتجاه التغطية';
+
+  @override
+  String get checkFlexureOut => 'الانحناء، الحمل بعيدًا عن التغطية';
+
+  @override
+  String get checkShear => 'القص';
+
+  @override
+  String get checkBendingShear => 'الانحناء مع القص';
+
+  @override
+  String get checkDeflection => 'الترخيم';
+
+  @override
+  String get elasticBuckling => 'الانبعاج المرن (طريقة الشرائح المحدودة)';
+
+  @override
+  String get statusNotApplicable => 'غير قابل للتطبيق';
+
+  @override
+  String get notesTitle => 'ملاحظات';
+
+  @override
+  String get mustBeNonNegative => 'يجب أن تكون صفرًا أو أكثر';
+
+  @override
+  String get mustBeNonPositive => 'يجب أن تكون صفرًا أو أقل';
+
+  @override
+  String get roofAngle => 'زاوية السقف (°)';
 }

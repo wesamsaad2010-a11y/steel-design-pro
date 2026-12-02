@@ -218,6 +218,16 @@ class _ProjectViewState extends ConsumerState<_ProjectView> {
                   onTap: () => context.go('/projects/${_doc.id}/model'),
                 ),
               ),
+              Card(
+                child: ListTile(
+                  key: const Key('open-purlins'),
+                  leading: const Icon(Icons.horizontal_rule),
+                  title: Text(t.purlins),
+                  subtitle: Text(t.purlinsSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/projects/${_doc.id}/purlins'),
+                ),
+              ),
               const SizedBox(height: 16),
               Text(t.workflow, style: Theme.of(context).textTheme.titleMedium),
               for (var i = 0; i < steps.length; i++)
