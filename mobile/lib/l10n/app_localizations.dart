@@ -2107,6 +2107,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Design lengths saved'**
   String get designLengthsSaved;
+
+  /// No description provided for @purlins.
+  ///
+  /// In en, this message translates to:
+  /// **'Purlins and girts'**
+  String get purlins;
+
+  /// No description provided for @purlinsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold-formed C and Z sections, AISI S100-16'**
+  String get purlinsSubtitle;
+
+  /// No description provided for @purlinsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple-span design of a cold-formed roof purlin or wall girt to AISI S100-16 (2020) by the Direct Strength Method. Local and distortional buckling are found by the finite strip method. Site wind values are entered by you.'**
+  String get purlinsIntro;
+
+  /// No description provided for @purlinRoof.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof purlin'**
+  String get purlinRoof;
+
+  /// No description provided for @purlinWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Wall girt'**
+  String get purlinWall;
+
+  /// No description provided for @cfLippedC.
+  ///
+  /// In en, this message translates to:
+  /// **'Lipped C'**
+  String get cfLippedC;
+
+  /// No description provided for @cfLippedZ.
+  ///
+  /// In en, this message translates to:
+  /// **'Lipped Z'**
+  String get cfLippedZ;
+
+  /// No description provided for @cfDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth D'**
+  String get cfDepth;
+
+  /// No description provided for @cfFlange.
+  ///
+  /// In en, this message translates to:
+  /// **'Flange width B'**
+  String get cfFlange;
+
+  /// No description provided for @cfLip.
+  ///
+  /// In en, this message translates to:
+  /// **'Lip'**
+  String get cfLip;
+
+  /// No description provided for @cfThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Thickness t'**
+  String get cfThickness;
+
+  /// No description provided for @cfRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner bend radius R'**
+  String get cfRadius;
+
+  /// No description provided for @purlinSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Spacing (tributary width)'**
+  String get purlinSpacing;
+
+  /// No description provided for @bridgingLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Bridging lines per span'**
+  String get bridgingLines;
+
+  /// No description provided for @loadsUnfactored.
+  ///
+  /// In en, this message translates to:
+  /// **'Loads (unfactored, on the cladding surface)'**
+  String get loadsUnfactored;
+
+  /// No description provided for @deadCladding.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead load: cladding and services, without self-weight'**
+  String get deadCladding;
+
+  /// No description provided for @roofLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof live load Lr'**
+  String get roofLive;
+
+  /// No description provided for @windToward.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind toward the cladding (0 or more)'**
+  String get windToward;
+
+  /// No description provided for @windAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind away from the cladding (0 or less)'**
+  String get windAway;
+
+  /// No description provided for @windCcHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind pressures from ASCE 7-22 Chapter 30'**
+  String get windCcHelper;
+
+  /// No description provided for @windCcHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Components and cladding, Part 1 (h up to 18.3 m). The effective wind area is the span times the larger of the spacing and span / 3. Pick the zone the member is in to fill both wind pressures.'**
+  String get windCcHelp;
+
+  /// No description provided for @calculatePressures.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate pressures'**
+  String get calculatePressures;
+
+  /// No description provided for @windZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone {zone}'**
+  String windZone(String zone);
+
+  /// No description provided for @rMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Uplift by the R method (Section I6.2.1)'**
+  String get rMethod;
+
+  /// No description provided for @rMethodHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Use only when the through-fastened panel and fastener conditions of Section I6.2.1 are met. Otherwise uplift is checked for lateral-torsional buckling between bridging lines.'**
+  String get rMethodHelp;
+
+  /// No description provided for @insulationThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Insulation thickness'**
+  String get insulationThickness;
+
+  /// No description provided for @deflectionLimitLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Deflection limit under Lr: span /'**
+  String get deflectionLimitLive;
+
+  /// No description provided for @deflectionLimitWind.
+  ///
+  /// In en, this message translates to:
+  /// **'Deflection limit under wind: span /'**
+  String get deflectionLimitWind;
+
+  /// No description provided for @purlinSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Purlin inputs saved'**
+  String get purlinSaved;
+
+  /// No description provided for @checkSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Check section'**
+  String get checkSection;
+
+  /// No description provided for @purlinScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Not covered: continuous or lapped spans, web crippling at the supports (G5), wind on roofs steeper than 27°, and the rotational restraint of the sheeting.'**
+  String get purlinScope;
+
+  /// No description provided for @checkFlexureIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bending, load toward the cladding'**
+  String get checkFlexureIn;
+
+  /// No description provided for @checkFlexureOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Bending, load away from the cladding'**
+  String get checkFlexureOut;
+
+  /// No description provided for @checkShear.
+  ///
+  /// In en, this message translates to:
+  /// **'Shear'**
+  String get checkShear;
+
+  /// No description provided for @checkBendingShear.
+  ///
+  /// In en, this message translates to:
+  /// **'Bending and shear'**
+  String get checkBendingShear;
+
+  /// No description provided for @checkDeflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Deflection'**
+  String get checkDeflection;
+
+  /// No description provided for @elasticBuckling.
+  ///
+  /// In en, this message translates to:
+  /// **'Elastic buckling (finite strip method)'**
+  String get elasticBuckling;
+
+  /// No description provided for @statusNotApplicable.
+  ///
+  /// In en, this message translates to:
+  /// **'NOT APPLICABLE'**
+  String get statusNotApplicable;
+
+  /// No description provided for @notesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notesTitle;
+
+  /// No description provided for @mustBeNonNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be 0 or more'**
+  String get mustBeNonNegative;
+
+  /// No description provided for @mustBeNonPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be 0 or less'**
+  String get mustBeNonPositive;
+
+  /// No description provided for @roofAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roof angle (°)'**
+  String get roofAngle;
 }
 
 class _AppLocalizationsDelegate

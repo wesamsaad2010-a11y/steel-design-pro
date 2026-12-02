@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
 import '../data/analysis.dart';
+import '../data/coldformed.dart';
 import '../data/design.dart';
 import '../data/models.dart';
 import '../data/structural.dart';
@@ -277,4 +278,25 @@ class ApiClient {
     );
     return DesignResults.fromJson(r.data!);
   });
+
+  /// ASCE 7-22 Chapter 30 Part 1 components-and-cladding pressures for a
+  /// purlin (`roof`) or girt (`wall`).
+  Future<CCPressures> windCC(Map<String, dynamic> body) => _call(() async {
+    final r = await _dio.post<Map<String, dynamic>>(
+      '/coldformed/wind-cc',
+      data: body,
+    );
+    return CCPressures.fromJson(r.data!);
+  });
+
+  /// Designs a simple-span cold-formed purlin or girt to AISI S100-16.
+  Future<PurlinResult> designPurlin(Map<String, dynamic> body) =>
+      _call(() async {
+        final r = await _dio.post<Map<String, dynamic>>(
+          '/coldformed/purlin',
+          data: body,
+          options: Options(receiveTimeout: const Duration(minutes: 2)),
+        );
+        return PurlinResult.fromJson(r.data!);
+      });
 }

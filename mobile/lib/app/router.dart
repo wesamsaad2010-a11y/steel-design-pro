@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/analysis/analysis_page.dart';
+import '../features/coldformed/purlin_page.dart';
 import '../features/design/design_page.dart';
 import '../features/dashboard/dashboard_page.dart';
 import '../features/loads/loads_page.dart';
@@ -30,6 +31,11 @@ GoRouter buildRouter() => GoRouter(
               builder: (_, state) =>
                   ProjectDetailPage(projectId: state.pathParameters['id']!),
               routes: [
+                GoRoute(
+                  path: 'purlins',
+                  builder: (_, state) =>
+                      PurlinPage(projectId: state.pathParameters['id']!),
+                ),
                 GoRoute(
                   path: 'model',
                   builder: (_, state) =>

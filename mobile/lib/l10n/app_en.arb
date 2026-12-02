@@ -630,5 +630,54 @@
       }
     }
   },
-  "designLengthsSaved": "Design lengths saved"
+  "designLengthsSaved": "Design lengths saved",
+  "purlins": "Purlins and girts",
+  "purlinsSubtitle": "Cold-formed C and Z sections, AISI S100-16",
+  "purlinsIntro": "Simple-span design of a cold-formed roof purlin or wall girt to AISI S100-16 (2020) by the Direct Strength Method. Local and distortional buckling are found by the finite strip method. Site wind values are entered by you.",
+  "purlinRoof": "Roof purlin",
+  "purlinWall": "Wall girt",
+  "cfLippedC": "Lipped C",
+  "cfLippedZ": "Lipped Z",
+  "cfDepth": "Depth D",
+  "cfFlange": "Flange width B",
+  "cfLip": "Lip",
+  "cfThickness": "Thickness t",
+  "cfRadius": "Inner bend radius R",
+  "purlinSpacing": "Spacing (tributary width)",
+  "bridgingLines": "Bridging lines per span",
+  "loadsUnfactored": "Loads (unfactored, on the cladding surface)",
+  "deadCladding": "Dead load: cladding and services, without self-weight",
+  "roofLive": "Roof live load Lr",
+  "windToward": "Wind toward the cladding (0 or more)",
+  "windAway": "Wind away from the cladding (0 or less)",
+  "windCcHelper": "Wind pressures from ASCE 7-22 Chapter 30",
+  "windCcHelp": "Components and cladding, Part 1 (h up to 18.3 m). The effective wind area is the span times the larger of the spacing and span / 3. Pick the zone the member is in to fill both wind pressures.",
+  "calculatePressures": "Calculate pressures",
+  "windZone": "Zone {zone}",
+  "@windZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "rMethod": "Uplift by the R method (Section I6.2.1)",
+  "rMethodHelp": "Use only when the through-fastened panel and fastener conditions of Section I6.2.1 are met. Otherwise uplift is checked for lateral-torsional buckling between bridging lines.",
+  "insulationThickness": "Insulation thickness",
+  "deflectionLimitLive": "Deflection limit under Lr: span /",
+  "deflectionLimitWind": "Deflection limit under wind: span /",
+  "purlinSaved": "Purlin inputs saved",
+  "checkSection": "Check section",
+  "purlinScope": "Not covered: continuous or lapped spans, web crippling at the supports (G5), wind on roofs steeper than 27°, and the rotational restraint of the sheeting.",
+  "checkFlexureIn": "Bending, load toward the cladding",
+  "checkFlexureOut": "Bending, load away from the cladding",
+  "checkShear": "Shear",
+  "checkBendingShear": "Bending and shear",
+  "checkDeflection": "Deflection",
+  "elasticBuckling": "Elastic buckling (finite strip method)",
+  "statusNotApplicable": "NOT APPLICABLE",
+  "notesTitle": "Notes",
+  "mustBeNonNegative": "Must be 0 or more",
+  "mustBeNonPositive": "Must be 0 or less",
+  "roofAngle": "Roof angle (°)"
 }
