@@ -6,8 +6,8 @@ results are cross-checked in tests against independent closed-form results:
 thin-walled theory for J and, for sharp-cornered channels, AISC Design Guide 9
 formulas for Cw and the shear-centre offset.
 
-These are gross-section properties. AISI S100-24 effective section properties
-(local and distortional buckling) are calculated in the design phase.
+These are gross-section properties. AISI S100-16 (2020) member strengths
+(local and distortional buckling) are in steel_engine.coldformed.
 """
 
 from __future__ import annotations
