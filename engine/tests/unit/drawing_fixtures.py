@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from steel_engine.io.schema import ModelData, ProjectFile, ProjectInfo, TemplateRecord
 from steel_engine.materials import material_by_id
-from steel_engine.model.elements import AiscSection
+from steel_engine.model.elements import BuiltUpISection
 from steel_engine.model.templates import FrameBuildingParams, frame_building
 
 IN = 25.4
@@ -16,12 +16,17 @@ PARAMS = FrameBuildingParams(
     brace_section="ROD", strut_section="W8",
 )  # fmt: skip
 
+# welded sections: no licensed section database is needed by the tests
 SECTIONS = [
-    AiscSection(id="W12", designation="W12X40"),
-    AiscSection(id="W16", designation="W16X31"),
-    AiscSection(id="W8", designation="W8X10"),
-    AiscSection(id="ROD", designation="L3X3X1/4"),
-]
+    BuiltUpISection(id="W12", name="WI 300x200", d=300, bf_top=200, tf_top=12, bf_bot=200,
+                    tf_bot=12, tw=8),
+    BuiltUpISection(id="W16", name="WI 400x150", d=400, bf_top=150, tf_top=10, bf_bot=150,
+                    tf_bot=10, tw=6),
+    BuiltUpISection(id="W8", name="WI 200x100", d=200, bf_top=100, tf_top=6, bf_bot=100,
+                    tf_bot=6, tw=5),
+    BuiltUpISection(id="ROD", name="WI 100x100", d=100, bf_top=100, tf_top=6, bf_bot=100,
+                    tf_bot=6, tw=6),
+]  # fmt: skip
 
 CF = {"kind": "cf_lipped_c", "id": "P1", "D": 200, "B": 75, "lip": 20, "t": 2.0, "R": 3}
 
