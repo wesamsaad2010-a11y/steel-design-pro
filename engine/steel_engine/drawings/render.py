@@ -5,9 +5,19 @@ from __future__ import annotations
 
 import io
 import math
+from typing import Any
 from xml.sax.saxutils import escape
 
-from steel_engine.drawings.core import DASHES, LAYERS, Circle, Line, Polyline, Sheet, Text
+from steel_engine.drawings.core import (
+    DASHES,
+    LAYERS,
+    Circle,
+    Entity,
+    Line,
+    Polyline,
+    Sheet,
+    Text,
+)
 
 PT_PER_MM = 72 / 25.4
 
@@ -83,6 +93,48 @@ def _pdf_text(s: str) -> str:
     return s.encode("latin-1", "replace").decode("latin-1")
 
 
+def draw_entities(c: Any, entities: list[Entity]) -> None:
+    """Draws entities on a reportlab canvas whose user unit is the paper mm
+    (also used by the report figures)."""
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    for e in entities:
+        lay = LAYERS[e.layer]
+        r, g, b = (v / 255 for v in lay.color)
+        c.setStrokeColorRGB(r, g, b)
+        c.setFillColorRGB(r, g, b)
+        c.setLineWidth(lay.weight)
+        c.setDash(list(DASHES[lay.linetype]) or [], 0)
+        if isinstance(e, Line):
+            c.line(e.x1, e.y1, e.x2, e.y2)
+        elif isinstance(e, Polyline):
+            p = c.beginPath()
+            p.moveTo(*e.points[0])
+            for pt in e.points[1:]:
+                p.lineTo(*pt)
+            if e.closed:
+                p.close()
+            c.drawPath(p, stroke=1, fill=1 if e.fill else 0)
+        elif isinstance(e, Circle):
+            c.circle(e.cx, e.cy, e.r, stroke=1, fill=1 if e.fill else 0)
+        elif isinstance(e, Text):
+            c.setDash([], 0)
+            font = "Helvetica-Bold" if e.bold else "Helvetica"
+            c.setFont(font, e.height * 1.4)
+            c.saveState()
+            c.translate(e.x, e.y)
+            if e.rotation:
+                c.rotate(e.rotation)
+            s = _pdf_text(e.text)
+            if e.anchor == "middle":
+                c.drawCentredString(0, 0, s)
+            elif e.anchor == "end":
+                c.drawRightString(0, 0, s)
+            else:
+                c.drawString(0, 0, s)
+            c.restoreState()
+
+
 def to_pdf(sheets: list[Sheet]) -> bytes:
     """Vector PDF, one page per sheet. Text height = cap height × 1.4 font size."""
     from reportlab.pdfgen.canvas import Canvas  # type: ignore[import-untyped]
@@ -94,43 +146,7 @@ def to_pdf(sheets: list[Sheet]) -> bytes:
     for sheet in sheets:
         c.setPageSize((sheet.width * PT_PER_MM, sheet.height * PT_PER_MM))
         c.scale(PT_PER_MM, PT_PER_MM)
-        c.setLineCap(1)
-        c.setLineJoin(1)
-        for e in sheet.entities:
-            lay = LAYERS[e.layer]
-            r, g, b = (v / 255 for v in lay.color)
-            c.setStrokeColorRGB(r, g, b)
-            c.setFillColorRGB(r, g, b)
-            c.setLineWidth(lay.weight)
-            c.setDash(list(DASHES[lay.linetype]) or [], 0)
-            if isinstance(e, Line):
-                c.line(e.x1, e.y1, e.x2, e.y2)
-            elif isinstance(e, Polyline):
-                p = c.beginPath()
-                p.moveTo(*e.points[0])
-                for pt in e.points[1:]:
-                    p.lineTo(*pt)
-                if e.closed:
-                    p.close()
-                c.drawPath(p, stroke=1, fill=1 if e.fill else 0)
-            elif isinstance(e, Circle):
-                c.circle(e.cx, e.cy, e.r, stroke=1, fill=1 if e.fill else 0)
-            elif isinstance(e, Text):
-                c.setDash([], 0)
-                font = "Helvetica-Bold" if e.bold else "Helvetica"
-                c.setFont(font, e.height * 1.4)
-                c.saveState()
-                c.translate(e.x, e.y)
-                if e.rotation:
-                    c.rotate(e.rotation)
-                s = _pdf_text(e.text)
-                if e.anchor == "middle":
-                    c.drawCentredString(0, 0, s)
-                elif e.anchor == "end":
-                    c.drawRightString(0, 0, s)
-                else:
-                    c.drawString(0, 0, s)
-                c.restoreState()
+        draw_entities(c, sheet.entities)
         c.showPage()
     c.save()
     return buf.getvalue()

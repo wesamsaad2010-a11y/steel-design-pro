@@ -31,6 +31,6 @@ MODULES: tuple[EngineModule, ...] = (
         "connections", "Connection design (AISC 360-22 Chapter J)", 6, ModuleStatus.AVAILABLE
     ),
     EngineModule("drawings", "Drawing generation", 7, ModuleStatus.AVAILABLE),
-    EngineModule("reports", "PDF reports", 8, ModuleStatus.NOT_IMPLEMENTED),
+    EngineModule("reports", "PDF reports", 8, ModuleStatus.AVAILABLE),
     EngineModule("qa", "Validation and QA", 9, ModuleStatus.NOT_IMPLEMENTED),
 )
