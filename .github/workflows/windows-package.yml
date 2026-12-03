@@ -1,0 +1,74 @@
+name: Windows trial package
+
+on:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+
+      - name: Install engine and server
+        run: pip install ./engine ./backend openpyxl pyinstaller
+
+      - name: Licensed section tables must not be packaged
+        shell: bash
+        run: |
+          if ls engine/steel_engine/data/sections/aisc_shapes_v16_0.* engine/steel_engine/data/sections/en_sections.* 2>/dev/null; then
+            echo "Licensed section data found in the checkout"; exit 1
+          fi
+
+      - name: Freeze the server
+        run: >
+          pyinstaller tools/windows/server_main.py --name sdp-server --onedir --noconfirm
+          --paths tools
+          --hidden-import import_aisc_shapes --hidden-import import_arcelormittal
+          --collect-all steel_engine --collect-submodules app
+          --collect-all uvicorn --collect-all reportlab --collect-all pypdfium2
+          --collect-all ezdxf --collect-submodules openpyxl
+          --distpath build/pyi/dist --workpath build/pyi/work --specpath build/pyi
+
+      - name: Smoke test the frozen server
+        shell: bash
+        run: |
+          ./build/pyi/dist/sdp-server/sdp-server.exe &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8000/api/v1/health && break
+            sleep 2
+          done
+          curl -sf http://127.0.0.1:8000/api/v1/health
+
+      - name: Build the app
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter build windows --release
+
+      - name: Assemble the package
+        shell: pwsh
+        run: |
+          $out = "SteelDesignPro"
+          New-Item -ItemType Directory -Force "$out" | Out-Null
+          Copy-Item -Recurse build/pyi/dist/sdp-server "$out/server"
+          Copy-Item -Recurse mobile/build/windows/x64/runner/Release "$out/app"
+          foreach ($dll in "msvcp140.dll","vcruntime140.dll","vcruntime140_1.dll") {
+            Copy-Item "$env:WINDIR/System32/$dll" "$out/app/" -ErrorAction SilentlyContinue
+          }
+          Copy-Item "tools/windows/*.bat" "$out/"
+          Copy-Item "tools/windows/README.txt" "$out/"
+          $bad = Get-ChildItem -Recurse "$out" -Include "aisc_shapes_v16_0.*","en_sections.*"
+          if ($bad) { throw "Licensed section data in the package: $bad" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SteelDesignPro-windows
+          path: SteelDesignPro
+          retention-days: 30
