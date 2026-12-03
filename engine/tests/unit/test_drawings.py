@@ -91,7 +91,8 @@ def test_marks_grids_and_weights():
     assert all(r.role is MemberRole.BRACE for k, r in rows.items() if k.startswith("BR"))
     assert sum(len(r.members) for r in rows.values()) == len(doc.model.members)
     # weight = A x density x length, independently
-    a = ctx.props["W12"].A
+    a = 2 * 200 * 12 + (300 - 24) * 8  # welded I, no fillets
+    assert ctx.props["W12"].A == pytest.approx(a)
     assert ctx.mass_per_m("W12", "A992") == pytest.approx(a * 1e-6 * 7850, rel=1e-3)
 
 
@@ -204,3 +205,19 @@ def test_saved_inputs_in_the_app_format():
     assert info["CD-02"].available and info["CD-04"].available, info["CD-02"].reason
     t = texts(build(doc, "CD-04")[0])
     assert any("ASD" in x for x in t)
+
+
+def test_missing_section_database_is_reported_not_fatal(monkeypatch):
+    from steel_engine.drawings import context
+    from steel_engine.sections.aisc import SectionDatabaseMissing
+
+    def missing(section):
+        raise SectionDatabaseMissing("AISC Shapes Database v16.0 has not been imported")
+
+    monkeypatch.setattr(context, "resolve", missing)
+    doc = sample_project()
+    sched = build(doc, "GA-05")[0]
+    t = texts(sched)
+    assert "not resolved" in " ".join(t) and any(x.endswith(" *") for x in t)
+    ctx = context.build_context(doc)
+    assert any("has not been imported" in w for w in ctx.warnings)

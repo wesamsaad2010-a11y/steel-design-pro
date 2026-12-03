@@ -20,6 +20,7 @@ from steel_engine.model.elements import (
     Node,
     SectionDef,
 )
+from steel_engine.sections.aisc import SectionDatabaseMissing
 from steel_engine.sections.properties import SectionProperties
 from steel_engine.sections.resolve import SectionNotFound, resolve
 
@@ -208,7 +209,7 @@ def build_context(doc: ProjectFile, date: str | None = None) -> Context:
     for sid, s in sections.items():
         try:
             props[sid] = resolve(s)
-        except (SectionNotFound, ValueError) as exc:
+        except (SectionNotFound, SectionDatabaseMissing, ValueError) as exc:
             props[sid] = None
             warnings.append(f"Section {sid}: {exc}")
     cols = [m for m in model.members if m.role is MemberRole.COLUMN]
