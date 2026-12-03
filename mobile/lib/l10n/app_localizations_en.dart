@@ -1755,4 +1755,58 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get drawingsReviewNote =>
       'For review only: not for construction until checked and approved by the engineer of record.';
+
+  @override
+  String get reportsSubtitle =>
+      'Calculation report (PDF) with every result traceable to its combination and clause';
+
+  @override
+  String get reportIntro =>
+      'The report is generated from the saved project. The engine runs the analysis and the member, purlin and connection designs again, so save your changes first. Large 3D models take a few seconds.';
+
+  @override
+  String get reportContents => 'Contents';
+
+  @override
+  String get reportContentsList =>
+      'Cover and contents, project information, codes, assumptions, geometry, materials, sections, loads (wind, snow, seismic), combinations, analysis method, reactions, displacements, force diagrams (N, V, M, T), member design with governing checks, purlins and girts, connections, demand/capacity ratios, deflection checks, drawings, limitations and final summary.';
+
+  @override
+  String get reportIncludeDrawings => 'Attach the drawings';
+
+  @override
+  String get reportIncludeDrawingsHelp =>
+      'Adds the available drawing sheets as A3 pages at the end';
+
+  @override
+  String get reportGenerate => 'Generate report (PDF)';
+
+  @override
+  String get reportGenerating => 'Generating...';
+
+  @override
+  String get reportStatusPass => 'All checked items pass';
+
+  @override
+  String get reportStatusFail => 'Some items fail: see the report';
+
+  @override
+  String get reportStatusNotValidated =>
+      'Checked items pass, but some results are NOT VALIDATED';
+
+  @override
+  String get reportStatusIncomplete =>
+      'Incomplete: some calculations could not run or are not checked';
+
+  @override
+  String reportFacts(int pages, int items, int fails, String ratio) {
+    return '$pages pages · $items items designed · $fails failing · largest ratio $ratio';
+  }
+
+  @override
+  String get reportSaveAgain => 'Save PDF again';
+
+  @override
+  String get reportReviewNote =>
+      'Computer output: not checked, approved or stamped by an engineer. The engineer of record must review it before any use for construction.';
 }

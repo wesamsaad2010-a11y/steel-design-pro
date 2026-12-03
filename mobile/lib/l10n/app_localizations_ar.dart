@@ -1747,4 +1747,58 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get drawingsReviewNote =>
       'للمراجعة فقط: غير صالحة للتنفيذ حتى يراجعها ويعتمدها المهندس المسؤول.';
+
+  @override
+  String get reportsSubtitle =>
+      'تقرير الحسابات (PDF) وكل نتيجة مربوطة بالتركيبة والبند';
+
+  @override
+  String get reportIntro =>
+      'التقرير بيتعمل من المشروع المحفوظ. المحرك بيعيد التحليل وتصميم العناصر والمدادات والوصلات، فاحفظ تعديلاتك الأول. النماذج ثلاثية الأبعاد الكبيرة بتاخد ثواني.';
+
+  @override
+  String get reportContents => 'المحتويات';
+
+  @override
+  String get reportContentsList =>
+      'الغلاف والفهرس، بيانات المشروع، الأكواد، الفرضيات، الهندسة، المواد، القطاعات، الأحمال (رياح، ثلج، زلازل)، التركيبات، طريقة التحليل، ردود الأفعال، الإزاحات، مخططات القوى (N وV وM وT)، تصميم العناصر والفحوص الحاكمة، المدادات، الوصلات، نسب الإجهاد، فحوص الترخيم، الرسومات، القيود والملخص النهائي.';
+
+  @override
+  String get reportIncludeDrawings => 'إرفاق الرسومات';
+
+  @override
+  String get reportIncludeDrawingsHelp =>
+      'يضيف لوحات الرسومات المتاحة كصفحات A3 في آخر التقرير';
+
+  @override
+  String get reportGenerate => 'إنشاء التقرير (PDF)';
+
+  @override
+  String get reportGenerating => 'جاري الإنشاء...';
+
+  @override
+  String get reportStatusPass => 'كل العناصر المفحوصة ناجحة';
+
+  @override
+  String get reportStatusFail => 'فيه عناصر فاشلة: راجع التقرير';
+
+  @override
+  String get reportStatusNotValidated =>
+      'العناصر المفحوصة ناجحة، لكن فيه نتائج NOT VALIDATED';
+
+  @override
+  String get reportStatusIncomplete =>
+      'غير مكتمل: فيه حسابات ما اشتغلتش أو بنود مش مفحوصة';
+
+  @override
+  String reportFacts(int pages, int items, int fails, String ratio) {
+    return '$pages صفحة · $items عنصر مصمم · $fails فاشل · أكبر نسبة $ratio';
+  }
+
+  @override
+  String get reportSaveAgain => 'حفظ الـ PDF تاني';
+
+  @override
+  String get reportReviewNote =>
+      'مخرجات برنامج: لم يراجعها أو يعتمدها أو يختمها مهندس. لازم يراجعها المهندس المسؤول قبل أي استخدام في التنفيذ.';
 }

@@ -9,6 +9,7 @@ import 'package:steel_design_pro/data/connections.dart';
 import 'package:steel_design_pro/data/design.dart';
 import 'package:steel_design_pro/data/drawings.dart';
 import 'package:steel_design_pro/data/models.dart';
+import 'package:steel_design_pro/data/reports.dart';
 import 'package:steel_design_pro/data/structural.dart';
 
 Map<String, dynamic> sampleDocument({
@@ -794,6 +795,30 @@ class FakeApiClient implements ApiClient {
           : Uint8List.fromList(utf8.encode('%PDF fake')),
       fileName: 'Shed_$number.$format',
       sheetCount: number == 'GA-05' ? 2 : 1,
+    );
+  }
+
+  // ---------------------------------------------------------------- Phase 8
+
+  /// includeDrawings of every report request.
+  final reportRequests = <bool>[];
+
+  @override
+  Future<ReportFile> generateReport(
+    Map<String, dynamic> document, {
+    bool includeDrawings = true,
+  }) async {
+    _check();
+    reportRequests.add(includeDrawings);
+    final name = (document['project'] as Map)['name'] as String;
+    return ReportFile(
+      bytes: Uint8List.fromList(utf8.encode('%PDF fake report')),
+      fileName: '${name}_RevA_report.pdf',
+      pages: includeDrawings ? 30 : 24,
+      status: 'FAIL',
+      items: 12,
+      fails: 2,
+      maxRatio: 1.957,
     );
   }
 

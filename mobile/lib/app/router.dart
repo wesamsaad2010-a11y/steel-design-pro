@@ -14,6 +14,7 @@ import '../features/modules/module_status_page.dart';
 import '../features/projects/new_project_page.dart';
 import '../features/projects/project_detail_page.dart';
 import '../features/projects/projects_page.dart';
+import '../features/reports/reports_page.dart';
 import '../features/sections/section_browser_page.dart';
 import '../features/settings/settings_page.dart';
 
@@ -42,6 +43,11 @@ GoRouter buildRouter() => GoRouter(
                   path: 'drawings',
                   builder: (_, state) =>
                       DrawingsPage(projectId: state.pathParameters['id']!),
+                ),
+                GoRoute(
+                  path: 'reports',
+                  builder: (_, state) =>
+                      ReportsPage(projectId: state.pathParameters['id']!),
                 ),
                 GoRoute(
                   path: 'purlins',
