@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steel_design_pro/app/settings.dart';
+import 'package:steel_design_pro/data/models.dart';
 
 import '../support/fakes.dart';
 import '../support/harness.dart';
@@ -34,12 +35,24 @@ void main() {
     expect(find.text('Engine offline'), findsOneWidget);
   });
 
-  testWidgets('unimplemented modules say so explicitly', (tester) async {
-    await pumpApp(tester);
-    await tester.tap(find.byKey(const Key('tile-analysis')));
+  testWidgets('module tiles ask for a project, then open its screen', (
+    tester,
+  ) async {
+    final api = FakeApiClient();
+    await pumpApp(tester, api: api);
+    await tester.tap(find.byKey(const Key('tile-drawings')));
     await tester.pumpAndSettle();
-    expect(find.text('Not implemented yet'), findsOneWidget);
-    expect(find.text('Planned for Phase 4'), findsOneWidget);
+    expect(find.text('Create or open a project first'), findsOneWidget);
+
+    final env = await api.createProject(NewProjectRequest(name: 'Shed'));
+    await pumpApp(tester, api: api);
+    await tester.tap(find.byKey(const Key('tile-drawings')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('project-picker')), findsOneWidget);
+    await tester.tap(find.byKey(Key('pick-${env.document.id}')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('btn-export-set')), findsOneWidget);
+    expect(find.text('Not implemented yet'), findsNothing);
   });
 
   testWidgets('new project: validation, create, then edit and save', (

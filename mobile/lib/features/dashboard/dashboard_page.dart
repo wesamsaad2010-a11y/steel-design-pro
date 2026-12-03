@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../../core/widgets/engine_status.dart';
+import '../../core/widgets/feedback.dart';
 import '../../l10n/app_localizations.dart';
 import '../modules/module_catalog.dart';
 import '../projects/project_actions.dart';
@@ -47,8 +48,10 @@ class DashboardPage extends ConsumerWidget {
           key: Key('tile-${m.key}'),
           icon: m.icon,
           label: m.label(t),
-          disabled: m.route == null,
-          onTap: () => context.go(m.route ?? '/module/${m.key}'),
+          disabled: !m.implemented,
+          onTap: () => m.projectPath != null
+              ? _pickProject(context, ref, m)
+              : context.go(m.route ?? '/module/${m.key}'),
         ),
       _Tile(
         key: const Key('tile-settings'),
@@ -84,6 +87,50 @@ class DashboardPage extends ConsumerWidget {
         ],
       ),
     );
+  }
+}
+
+/// Modules that work inside a project: choose the project, then open the
+/// module's screen in it.
+Future<void> _pickProject(
+  BuildContext context,
+  WidgetRef ref,
+  ModuleEntry m,
+) async {
+  final t = AppLocalizations.of(context);
+  final projects = await ref.read(projectListProvider.future);
+  if (!context.mounted) return;
+  final list = projects.value.where((p) => !p.archived).toList();
+  if (list.isEmpty) {
+    showMessage(context, t.createProjectFirst);
+    return;
+  }
+  final id = await showModalBottomSheet<String>(
+    context: context,
+    builder: (context) => SafeArea(
+      child: ListView(
+        key: const Key('project-picker'),
+        shrinkWrap: true,
+        children: [
+          ListTile(
+            title: Text(
+              t.chooseProjectFor(m.label(t)),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          for (final p in list)
+            ListTile(
+              key: Key('pick-${p.id}'),
+              leading: const Icon(Icons.apartment),
+              title: Text(p.name),
+              onTap: () => Navigator.of(context).pop(p.id),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (id != null && context.mounted) {
+    context.go('/projects/$id/${m.projectPath}');
   }
 }
 

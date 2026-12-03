@@ -3433,6 +3433,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Assign sections and materials'**
   String get assignSectionsNow;
+
+  /// No description provided for @createProjectFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Create or open a project first'**
+  String get createProjectFirst;
+
+  /// No description provided for @chooseProjectFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{module}: choose a project'**
+  String chooseProjectFor(String module);
 }
 
 class _AppLocalizationsDelegate
