@@ -1704,4 +1704,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ccAnchorInteraction => 'تداخل الشد والقص (ACI 17.8)';
+
+  @override
+  String get drawingsSubtitle =>
+      'مخططات عامة وجداول وتفاصيل وصلات بصيغ PDF وDXF وSVG وPNG';
+
+  @override
+  String get drawingsIntro =>
+      'تُنتج المخططات من آخر نسخة محفوظة للمشروع، فاحفظ تعديلاتك قبل المعاينة أو التصدير.';
+
+  @override
+  String get drawingsKindGa => 'المخططات العامة';
+
+  @override
+  String get drawingsKindSchedule => 'الجداول';
+
+  @override
+  String get drawingsKindDetail => 'تفاصيل الوصلات';
+
+  @override
+  String get drawingNotAvailable => 'غير متاح';
+
+  @override
+  String drawingSheetOf(int n, int count) {
+    return 'اللوحة $n من $count';
+  }
+
+  @override
+  String get drawingExportSet => 'تصدير المجموعة كاملة (PDF)';
+
+  @override
+  String drawingSaved(String name) {
+    return 'تم حفظ $name';
+  }
+
+  @override
+  String get drawingSelect => 'اختر مخططًا لمعاينته';
+
+  @override
+  String get drawingPreviewZoom => 'قرّب بالإصبعين أو بعجلة الفأرة';
+
+  @override
+  String get drawingsReviewNote =>
+      'للمراجعة فقط: غير صالحة للتنفيذ حتى يراجعها ويعتمدها المهندس المسؤول.';
 }

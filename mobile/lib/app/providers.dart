@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/api_client.dart';
@@ -11,6 +14,25 @@ final apiClientProvider = Provider<ApiClient>(
   (ref) => ApiClient(
     baseUrl: ref.watch(settingsProvider.select((s) => s.serverUrl)),
   ),
+);
+
+/// Saves [bytes] as a user-chosen file (a download on the web); returns
+/// whether it was saved.
+typedef FileSaver = Future<bool> Function(
+  String fileName,
+  Uint8List bytes,
+  String mimeType,
+);
+
+final fileSaverProvider = Provider<FileSaver>(
+  (ref) =>
+      (name, bytes, mime) async =>
+          await FilePicker.saveFile(
+            fileName: name,
+            bytes: bytes,
+            mimeType: mime,
+          ) !=
+          null,
 );
 
 final projectRepositoryProvider = Provider<ProjectRepository>(

@@ -306,6 +306,77 @@ void main() {
       },
     );
 
+    test('drawings: list, preview, exports and errors', () async {
+      final params = <String, dynamic>{
+        'roof': 'gable',
+        'width': 20000,
+        'length': 30000,
+        'bays': 5,
+        'eave_height': 6000,
+        'ridge_height': 7000,
+        'bracing_bays': [1],
+      };
+      final gen = await api.generateTemplate('frame-building', params);
+      final created = await api.createProject(
+        NewProjectRequest(name: 'Dammam Shed'),
+      );
+      var model = applyTemplate(
+        created.document.model.json,
+        'frame-building',
+        params,
+        gen,
+      );
+      for (final role in ['column', 'rafter', 'brace', 'strut', 'eave_strut']) {
+        model = assignRole(
+          model,
+          role,
+          section: {'kind': 'aisc', 'designation': 'W12X40'},
+          materialId: 'A992',
+        );
+      }
+      final doc = created.document
+          .withModel(model)
+          .withConnection('base_plate', connectionDefaults('base_plate'))
+          .withConnection('end_plate', connectionDefaults('end_plate'));
+      final saved = await api.saveProject(
+        doc,
+        expectedVersion: created.version,
+      );
+      final json = saved.document.json;
+      final list = {for (final d in await api.listDrawings(json)) d.number: d};
+      for (final n in [
+        'GA-01',
+        'GA-02',
+        'GA-03',
+        'GA-04',
+        'GA-05',
+        'CD-01',
+        'CD-02',
+      ]) {
+        expect(list[n]!.available, isTrue, reason: '$n ${list[n]!.reason}');
+      }
+      expect(list['CD-03']!.available, isFalse);
+      expect(list['CD-03']!.reason, contains('No saved design'));
+      final png = await api.renderDrawing(json, 'GA-02', 'png', dpi: 60);
+      expect(png.bytes.sublist(1, 4), 'PNG'.codeUnits);
+      expect(png.fileName, 'Dammam_Shed_GA-02.png');
+      final pdf = await api.renderDrawing(json, 'ALL', 'pdf');
+      expect(String.fromCharCodes(pdf.bytes.sublist(0, 4)), '%PDF');
+      expect(pdf.sheetCount, 7);
+      final dxf = await api.renderDrawing(json, 'CD-02', 'dxf');
+      expect(utf8.decode(dxf.bytes), contains('S-BOLT'));
+      await expectLater(
+        api.renderDrawing(json, 'CD-03', 'png'),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.message,
+            'message',
+            contains('not available'),
+          ),
+        ),
+      );
+    });
+
     test('server validation errors reach the client', () async {
       await expectLater(
         api.createProject(NewProjectRequest(name: '')),

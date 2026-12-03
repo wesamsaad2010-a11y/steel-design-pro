@@ -7,6 +7,7 @@ import 'package:steel_design_pro/data/analysis.dart';
 import 'package:steel_design_pro/data/coldformed.dart';
 import 'package:steel_design_pro/data/connections.dart';
 import 'package:steel_design_pro/data/design.dart';
+import 'package:steel_design_pro/data/drawings.dart';
 import 'package:steel_design_pro/data/models.dart';
 import 'package:steel_design_pro/data/structural.dart';
 
@@ -740,5 +741,67 @@ class FakeApiClient implements ApiClient {
       'warnings': <String>[],
       'notes': ['fake note'],
     });
+  }
+
+  // ---------------------------------------------------------------- Phase 7
+
+  static final tinyPng = base64Decode(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC',
+  );
+
+  /// (number, format, sheet) of every render request.
+  final renderRequests = <(String, String, int)>[];
+
+  @override
+  Future<List<DrawingInfo>> listDrawings(Map<String, dynamic> document) async {
+    _check();
+    final saved =
+        ((document['settings'] as Map?)?['connections'] as Map?) ?? const {};
+    DrawingInfo d(String n, String t, String k, bool ok, [String r = '']) =>
+        DrawingInfo.fromJson({
+          'number': n,
+          'title': t,
+          'kind': k,
+          'available': ok,
+          'reason': r,
+        });
+    return [
+      d('GA-01', 'Column and anchor rod layout', 'ga', true),
+      d('GA-05', 'Member and section schedules', 'schedule', true),
+      d(
+        'CD-01',
+        'Typical column base plate detail',
+        'detail',
+        saved.containsKey('base_plate'),
+        'No saved design for this connection (Connections screen > Save).',
+      ),
+    ];
+  }
+
+  @override
+  Future<DrawingFile> renderDrawing(
+    Map<String, dynamic> document,
+    String number,
+    String format, {
+    int sheet = 0,
+    int dpi = 150,
+  }) async {
+    _check();
+    renderRequests.add((number, format, sheet));
+    return DrawingFile(
+      bytes: format == 'png'
+          ? tinyPng
+          : Uint8List.fromList(utf8.encode('%PDF fake')),
+      fileName: 'Shed_$number.$format',
+      sheetCount: number == 'GA-05' ? 2 : 1,
+    );
+  }
+
+  /// Files "saved" through the file saver: (name, bytes, mime type).
+  final savedFiles = <(String, Uint8List, String)>[];
+
+  Future<bool> saveFile(String name, Uint8List bytes, String mime) async {
+    savedFiles.add((name, bytes, mime));
+    return true;
   }
 }

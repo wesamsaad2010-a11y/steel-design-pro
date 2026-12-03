@@ -13,10 +13,10 @@ import 'project_actions.dart';
 import 'project_form.dart';
 
 /// Workflow steps (section 13 of the product brief) with the phase that
-/// implements each one (steps 1-11 exist after Phase 6). Step 5: base supports
+/// implements each one (steps 1-12 exist after Phase 7). Step 5: base supports
 /// are set by the geometry templates.
 const _workflowPhases = <int>[1, 2, 2, 2, 6, 3, 3, 4, 4, 5, 6, 7, 8];
-const _implementedPhase = 6;
+const _implementedPhase = 7;
 
 class ProjectDetailPage extends ConsumerWidget {
   const ProjectDetailPage({super.key, required this.projectId});
@@ -236,6 +236,16 @@ class _ProjectViewState extends ConsumerState<_ProjectView> {
                   subtitle: Text(t.connectionsSubtitle),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.go('/projects/${_doc.id}/connections'),
+                ),
+              ),
+              Card(
+                child: ListTile(
+                  key: const Key('open-drawings'),
+                  leading: const Icon(Icons.architecture),
+                  title: Text(t.drawings),
+                  subtitle: Text(t.drawingsSubtitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/projects/${_doc.id}/drawings'),
                 ),
               ),
               const SizedBox(height: 16),

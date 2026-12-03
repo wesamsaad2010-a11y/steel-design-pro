@@ -524,5 +524,17 @@
   "ccAnchorSteelShear": "حديد المسمار في القص (ACI)",
   "ccAnchorBreakoutShear": "انفصال الخرسانة في القص",
   "ccAnchorPryout": "اقتلاع الخرسانة",
-  "ccAnchorInteraction": "تداخل الشد والقص (ACI 17.8)"
+  "ccAnchorInteraction": "تداخل الشد والقص (ACI 17.8)",
+  "drawingsSubtitle": "مخططات عامة وجداول وتفاصيل وصلات بصيغ PDF وDXF وSVG وPNG",
+  "drawingsIntro": "تُنتج المخططات من آخر نسخة محفوظة للمشروع، فاحفظ تعديلاتك قبل المعاينة أو التصدير.",
+  "drawingsKindGa": "المخططات العامة",
+  "drawingsKindSchedule": "الجداول",
+  "drawingsKindDetail": "تفاصيل الوصلات",
+  "drawingNotAvailable": "غير متاح",
+  "drawingSheetOf": "اللوحة {n} من {count}",
+  "drawingExportSet": "تصدير المجموعة كاملة (PDF)",
+  "drawingSaved": "تم حفظ {name}",
+  "drawingSelect": "اختر مخططًا لمعاينته",
+  "drawingPreviewZoom": "قرّب بالإصبعين أو بعجلة الفأرة",
+  "drawingsReviewNote": "للمراجعة فقط: غير صالحة للتنفيذ حتى يراجعها ويعتمدها المهندس المسؤول."
 }

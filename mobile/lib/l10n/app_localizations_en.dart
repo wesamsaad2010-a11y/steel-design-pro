@@ -1712,4 +1712,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ccAnchorInteraction => 'Tension and shear interaction (ACI 17.8)';
+
+  @override
+  String get drawingsSubtitle =>
+      'GA drawings, schedules and connection details: PDF, DXF, SVG, PNG';
+
+  @override
+  String get drawingsIntro =>
+      'Drawings are generated from the saved project. Save your changes before you preview or export.';
+
+  @override
+  String get drawingsKindGa => 'General arrangement';
+
+  @override
+  String get drawingsKindSchedule => 'Schedules';
+
+  @override
+  String get drawingsKindDetail => 'Connection details';
+
+  @override
+  String get drawingNotAvailable => 'Not available';
+
+  @override
+  String drawingSheetOf(int n, int count) {
+    return 'Sheet $n of $count';
+  }
+
+  @override
+  String get drawingExportSet => 'Export full set (PDF)';
+
+  @override
+  String drawingSaved(String name) {
+    return 'Saved $name';
+  }
+
+  @override
+  String get drawingSelect => 'Select a drawing to preview it';
+
+  @override
+  String get drawingPreviewZoom => 'Pinch or scroll to zoom';
+
+  @override
+  String get drawingsReviewNote =>
+      'For review only: not for construction until checked and approved by the engineer of record.';
 }

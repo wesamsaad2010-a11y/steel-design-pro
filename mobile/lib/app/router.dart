@@ -4,6 +4,7 @@ import '../features/analysis/analysis_page.dart';
 import '../features/coldformed/purlin_page.dart';
 import '../features/connections/connections_page.dart';
 import '../features/design/design_page.dart';
+import '../features/drawings/drawings_page.dart';
 import '../features/dashboard/dashboard_page.dart';
 import '../features/loads/loads_page.dart';
 import '../features/model/assign_page.dart';
@@ -36,6 +37,11 @@ GoRouter buildRouter() => GoRouter(
                   path: 'connections',
                   builder: (_, state) =>
                       ConnectionsPage(projectId: state.pathParameters['id']!),
+                ),
+                GoRoute(
+                  path: 'drawings',
+                  builder: (_, state) =>
+                      DrawingsPage(projectId: state.pathParameters['id']!),
                 ),
                 GoRoute(
                   path: 'purlins',
