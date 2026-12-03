@@ -13,9 +13,10 @@ frames, canopies, trusses) to **AISC 360-22** and **ASCE/SEI 7-22**.
 | Mobile app | `mobile/` | Flutter 3.50 (Android, iOS; web and Windows for development) |
 | Project file schema | `schema/project.schema.json` | JSON Schema of `.sdp.json` files |
 
-Current status: **Phase 6 – Connection design** (part A done: AISC 360-22
-Chapter J limit states, shear tab, brace gusset, pinned base plate; part B
-waits for AISC Design Guides 1 and 16 and ACI 318). See
+Current status: **Phase 6 – Connection design** (AISC 360-22 Chapter J:
+shear tab, brace gusset; pinned base plate with AISC Design Guide 1 plate
+bending and ACI 318-19 Chapter 17 anchorage; extended end plates 4E / 4ES /
+8ES to AISC Design Guide 4). See
 [docs/phases/phase-6-report.md](docs/phases/phase-6-report.md) (earlier:
 [Phase 5](docs/phases/phase-5-report.md),
 [Phase 1](docs/phases/phase-1-report.md), [Phase 2](docs/phases/phase-2-report.md),

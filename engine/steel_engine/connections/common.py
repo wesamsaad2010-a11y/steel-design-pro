@@ -75,6 +75,7 @@ def result(
     notes: list[str],
     not_checked: list[str] | None = None,
     geometry: dict[str, float] | None = None,
+    label: str | None = None,
 ) -> ConnectionResult:
     gov = max(checks, key=lambda c: c.ratio) if checks else None
     missing = not_checked or []
@@ -87,7 +88,7 @@ def result(
     return ConnectionResult(
         connection=connection,
         status=status,
-        label=f"AISC 360-22 Chapter J, {method}",
+        label=label or f"AISC 360-22 Chapter J, {method}",
         ratio=gov.ratio if gov else None,
         governing=gov.name if gov else None,
         checks=checks,

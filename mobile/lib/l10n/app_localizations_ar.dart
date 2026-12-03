@@ -1267,11 +1267,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get connectionsSubtitle =>
-      'وصلة القص والـ gusset ولوح القاعدة، AISC 360-22 الفصل J';
+      'لوح القص، لوح التربيط، لوح القاعدة واللوح الطرفي';
 
   @override
   String get connectionsIntro =>
-      'تصميم الوصلات حسب AISC 360-22 الفصل J. أدخل القوى المطلوبة من التحليل (مصعّدة في LRFD، وتوفيقات ASD في ASD). أي حالة حدية غير منفذة تظهر NOT IMPLEMENTED والوصلة تظهر INCOMPLETE.';
+      'تصميم الوصلات حسب AISC 360-22 الفصل J ودليلي التصميم AISC 1 و4 وACI 318-19 الفصل 17. أدخل القوى المطلوبة من التحليل (مصعّدة لـ LRFD، وتوليفات أحمال الخدمة لـ ASD). أي حالة حدية غير منفّذة تظهر كـ «غير منفّذ» وتُعلَّم الوصلة «غير مكتملة».';
 
   @override
   String get connShearTab => 'وصلة قص بلوح';
@@ -1302,7 +1302,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get basePlateScope =>
-      'قاعدة مفصلية (قوة محورية وقص). غير مفحوص حاليًا: انحناء لوح القاعدة (يحتاج AISC Design Guide 1)، وتثبيت المسامير في الخرسانة (يحتاج ACI 318 الفصل 17).';
+      'قاعدة مفصلية لعمود مقطع I (قوة محورية وقص بدون عزم). المسامير في خطين على جانبي الجذع. تثبيت المسامير في الخرسانة (ACI 318-19 الفصل 17) يستخدم الأحمال المصعّدة، لذلك يُفحص بطريقة LRFD فقط.';
 
   @override
   String get checkConnection => 'افحص الوصلة';
@@ -1499,4 +1499,209 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ccRodCombined => 'شد مسمار التثبيت مع القص';
+
+  @override
+  String get endPlateScope =>
+      'لوح طرفي ممتد (دليل التصميم AISC 4، لوح سميك): الجمالون مع شفة العمود (الركبة) أو الجمالون مع الجمالون (وصلة الكمرة). العزم والقص فقط؛ القوة المحورية في الجمالون غير مأخوذة.';
+
+  @override
+  String get connEndPlate => 'لوح طرفي';
+
+  @override
+  String get connBeam => 'الكمرة (الجمالون)';
+
+  @override
+  String get connColumn => 'العمود';
+
+  @override
+  String get cfConfiguration => 'نوع الوصلة (4E، 4ES، 8ES)';
+
+  @override
+  String get cfMoment => 'العزم عند وجه العمود';
+
+  @override
+  String get cfBeamDepth => 'عمق الكمرة d';
+
+  @override
+  String get cfBeamFlangeWidth => 'عرض شفة الكمرة bf';
+
+  @override
+  String get cfBeamFlangeThickness => 'سمك شفة الكمرة tf';
+
+  @override
+  String get cfEndPlateWidth => 'عرض اللوح الطرفي bp';
+
+  @override
+  String get cfPfOuter => 'من الشفة إلى صف المسامير الخارجي pfo';
+
+  @override
+  String get cfPfInner => 'من الشفة إلى صف المسامير الداخلي pfi';
+
+  @override
+  String get cfEdgeDe => 'من الصف الخارجي إلى حافة اللوح de';
+
+  @override
+  String get cfPb => 'المسافة بين صفي المسامير pb (8ES)';
+
+  @override
+  String get cfStiffenerThickness => 'سمك مقوّي اللوح الطرفي (4ES، 8ES)';
+
+  @override
+  String get cfStiffenerMaterial => 'مادة المقوّي';
+
+  @override
+  String get cfFlangeWeld => 'لحام شفة زاوي (0 = لحام اختراق كامل)';
+
+  @override
+  String get cfWebWeld => 'لحام الجذع الزاوي (من الجانبين)';
+
+  @override
+  String get cfSplice => 'وصلة مع لوح طرفي مماثل (بدون عمود)';
+
+  @override
+  String get cfColumnDepth => 'عمق العمود dc';
+
+  @override
+  String get cfColumnFlangeWidth => 'عرض شفة العمود bfc';
+
+  @override
+  String get cfColumnFlangeThickness => 'سمك شفة العمود tfc';
+
+  @override
+  String get cfColumnWeb => 'سمك جذع العمود twc';
+
+  @override
+  String get cfColumnK => 'kc للعمود (من وجه الشفة إلى نهاية لحام الجذع)';
+
+  @override
+  String get cfColumnMaterial => 'مادة العمود';
+
+  @override
+  String get cfColumnStiffened => 'مقوّيات العمود (ألواح الاستمرارية)';
+
+  @override
+  String get cfColumnStiffenerThickness => 'سمك مقوّيات العمود';
+
+  @override
+  String get cfNearColumnTop => 'شفة الكمرة أقرب من dc لأعلى العمود';
+
+  @override
+  String get cfColumnAxial => 'القوة المحورية في العمود';
+
+  @override
+  String get cfColDepth => 'عمق العمود d';
+
+  @override
+  String get cfColFlangeWidth => 'عرض شفة العمود bf';
+
+  @override
+  String get cfColWeb => 'سمك جذع العمود tw';
+
+  @override
+  String get cfRodGauge => 'المسافة بين خطي المسامير عبر الجذع';
+
+  @override
+  String get cfRodPitch => 'المسافة بين المسامير على امتداد الجذع';
+
+  @override
+  String get cfEmbedment => 'طول التثبيت الفعّال hef';
+
+  @override
+  String get cfBearingArea => 'مساحة الارتكاز الصافية للصامولة Abrg';
+
+  @override
+  String get cfCracked => 'خرسانة متشققة تحت أحمال الخدمة';
+
+  @override
+  String get cfSupplementary => 'يوجد تسليح إضافي';
+
+  @override
+  String get cfGroutPad => 'طبقة جراوت تحت اللوح';
+
+  @override
+  String get cfConcreteDepth => 'عمق الخرسانة ha';
+
+  @override
+  String get cfShearAlongN => 'القص في اتجاه طول اللوح N';
+
+  @override
+  String get ccBoltRupture => 'انقطاع المسامير بدون رفع';
+
+  @override
+  String get ccEndPlateYielding => 'خضوع اللوح الطرفي (لوح سميك)';
+
+  @override
+  String get ccExtShearYielding => 'خضوع الجزء الممتد بالقص';
+
+  @override
+  String get ccExtShearRupture => 'انقطاع الجزء الممتد بالقص';
+
+  @override
+  String get ccStiffenerThickness => 'سمك المقوّي';
+
+  @override
+  String get ccStiffenerBuckling => 'الانبعاج الموضعي للمقوّي';
+
+  @override
+  String get ccBoltShear => 'مسامير الضغط في القص';
+
+  @override
+  String get ccPlateBearing => 'ارتكاز المسامير على اللوح الطرفي';
+
+  @override
+  String get ccColumnFlangeBearing => 'ارتكاز المسامير على شفة العمود';
+
+  @override
+  String get ccFlangeWeld => 'لحام الشفة';
+
+  @override
+  String get ccWebWeldTension => 'لحام الجذع عند مسامير الشد';
+
+  @override
+  String get ccWebWeldShear => 'لحام الجذع في القص';
+
+  @override
+  String get ccColumnFlangeYielding => 'خضوع شفة العمود';
+
+  @override
+  String get ccColumnWebYielding => 'الخضوع الموضعي لجذع العمود';
+
+  @override
+  String get ccColumnWebBuckling => 'انبعاج جذع العمود';
+
+  @override
+  String get ccColumnWebCrippling => 'تكسّر جذع العمود';
+
+  @override
+  String get ccPanelZone => 'قص منطقة اللوح';
+
+  @override
+  String get ccPlateBendingCompression => 'انحناء لوح القاعدة (الارتكاز)';
+
+  @override
+  String get ccPlateBendingUplift => 'انحناء لوح القاعدة (الشد)';
+
+  @override
+  String get ccAnchorSteelTension => 'حديد المسمار في الشد (ACI)';
+
+  @override
+  String get ccAnchorBreakoutTension => 'انفصال الخرسانة في الشد';
+
+  @override
+  String get ccAnchorPullout => 'انسحاب المسمار';
+
+  @override
+  String get ccAnchorSideBlowout => 'انفجار الوجه الجانبي';
+
+  @override
+  String get ccAnchorSteelShear => 'حديد المسمار في القص (ACI)';
+
+  @override
+  String get ccAnchorBreakoutShear => 'انفصال الخرسانة في القص';
+
+  @override
+  String get ccAnchorPryout => 'اقتلاع الخرسانة';
+
+  @override
+  String get ccAnchorInteraction => 'تداخل الشد والقص (ACI 17.8)';
 }

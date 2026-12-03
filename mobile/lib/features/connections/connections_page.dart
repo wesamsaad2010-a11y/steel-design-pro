@@ -46,6 +46,8 @@ class _ConnectionsPageState extends ConsumerState<ConnectionsPage> {
     Conv.force => toDisplayForce(v, u),
     Conv.dim => toDisplayDim(v, u),
     Conv.stress => toDisplayStress(v, u),
+    Conv.moment => toDisplayMoment(v, u),
+    Conv.area => toDisplayArea(v, u),
     Conv.none => v,
   };
 
@@ -53,6 +55,8 @@ class _ConnectionsPageState extends ConsumerState<ConnectionsPage> {
     Conv.force => fromDisplayForce(v, u),
     Conv.dim => fromDisplayDim(v, u),
     Conv.stress => fromDisplayStress(v, u),
+    Conv.moment => fromDisplayMoment(v, u),
+    Conv.area => fromDisplayArea(v, u),
     Conv.none => v,
   };
 
@@ -60,6 +64,8 @@ class _ConnectionsPageState extends ConsumerState<ConnectionsPage> {
     Conv.force => ' (${forceUnit(u)})',
     Conv.dim => ' (${dimUnit(u)})',
     Conv.stress => ' (${stressUnit(u)})',
+    Conv.moment => ' (${momentUnit(u)})',
+    Conv.area => ' (${areaUnit(u)})',
     Conv.none => '',
   };
 
@@ -168,7 +174,7 @@ class _ConnectionsPageState extends ConsumerState<ConnectionsPage> {
   }
 
   Widget _field(AppLocalizations t, FieldSpec f, String units) {
-    final label = '${fieldLabel(t, f.key)}${_unit(f.conv, units)}';
+    final label = '${fieldLabel(t, f.key, _type)}${_unit(f.conv, units)}';
     void changed(Object v) => setState(() {
       _values[f.key] = v;
       _result = null;
@@ -240,7 +246,7 @@ class _ConnectionsPageState extends ConsumerState<ConnectionsPage> {
                     width:
                         f.kind == Kind.toggle ||
                             (cols == 2 &&
-                                fieldLabel(t, f.key).length +
+                                fieldLabel(t, f.key, _type).length +
                                         _unit(f.conv, units).length >
                                     22)
                         ? box.maxWidth
@@ -296,11 +302,11 @@ class _ConnectionsPageState extends ConsumerState<ConnectionsPage> {
                         }),
                 ),
               ),
-              if (_type == 'base_plate')
+              if (_type == 'base_plate' || _type == 'end_plate')
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    t.basePlateScope,
+                    _type == 'base_plate' ? t.basePlateScope : t.endPlateScope,
                     key: const Key('conn-scope'),
                     style: Theme.of(context).textTheme.bodySmall
                         ?.copyWith(color: StatusColors.warning),
@@ -349,15 +355,24 @@ class _ConnectionsPageState extends ConsumerState<ConnectionsPage> {
   // ------------------------------------------------------------- results
 
   String _value(ConnectionCheck c, double v, String units) {
-    if (c.name.startsWith('plate_flex')) {
-      return '${formatNumber(toDisplayMoment(v, units))} ${momentUnit(units)}';
-    }
-    if (c.name == 'weld' && _result?.connection == 'shear_tab') {
-      // force per unit length: N/mm = kN/m; kip/in for US
-      final perLen = isUs(units) ? toDisplayForce(v, units) * mmPerInch : v;
-      return '${formatNumber(perLen)} ${isUs(units) ? 'kip/in' : 'kN/m'}';
-    }
-    return '${formatNumber(toDisplayForce(v, units))} ${forceUnit(units)}';
+    final us = isUs(units);
+    return switch (resultUnit(_result?.connection ?? '', c.name)) {
+      ResultUnit.moment =>
+        '${formatNumber(toDisplayMoment(v, units))} ${momentUnit(units)}',
+      // N·mm/mm = 1e-3 kN·m/m; kip·in/in for US
+      ResultUnit.momentPerLength =>
+        '${formatNumber(us ? toDisplayForce(v, units) : v / 1e3)} '
+            '${us ? 'kip·in/in' : 'kN·m/m'}',
+      // N/mm = kN/m; kip/in for US
+      ResultUnit.forcePerLength =>
+        '${formatNumber(us ? toDisplayForce(v, units) * mmPerInch : v)} '
+            '${us ? 'kip/in' : 'kN/m'}',
+      ResultUnit.length =>
+        '${formatNumber(toDisplayDim(v, units))} ${dimUnit(units)}',
+      ResultUnit.ratio => formatNumber(v),
+      ResultUnit.force =>
+        '${formatNumber(toDisplayForce(v, units))} ${forceUnit(units)}',
+    };
   }
 
   List<Widget> _results(

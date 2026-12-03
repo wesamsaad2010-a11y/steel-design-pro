@@ -70,6 +70,83 @@ or in. Screenshots: `shear-tab.png`, `base-plate.png`.
 | Flutter ↔ live server contract tests | 5 passed (include all three connections) |
 | ruff, mypy (strict), flutter analyze | no issues |
 
+## Part B (2026-12-03): end plates, base plate bending, anchorage
+
+Sources supplied by the person (used for checking only, not stored in the
+repository): AISC Design Guide 4 2nd ed., AISC Design Guide 1 2nd ed.,
+ACI 318-19 (SI) Chapter 17. Every equation was read from these texts; the
+scanned ACI pages were read as images.
+
+### Extended end plate (`engine/steel_engine/connections/end_plate.py`)
+
+4E, 4ES and 8ES, rafter to column flange (knee) or rafter to rafter (splice),
+DG4 thick-plate procedure:
+
+| Check | Source |
+| --- | --- |
+| Bolt rupture, no prying: Mnp = 2Pt Σh, φ 0.75 | DG4 Eq. 3.7 – 3.9, Ft = Fnt (Table J3.2) |
+| End plate yielding: φb Fyp tp² Yp ≥ 1.11 φMnp | DG4 Eq. 3.10, Tables 3.1 – 3.3 |
+| Extended part shear yielding / rupture (4E) | DG4 Eq. 3.12, 3.13 |
+| End plate stiffener thickness and local buckling (4ES, 8ES) | DG4 Eq. 3.15, 3.16 |
+| Compression bolts: shear, bearing / tearout on plate and column flange | DG4 Eq. 3.17 – 3.19, J3-1, J3-6 |
+| Flange weld (max(Ffu, 0.6FyAfb)), web weld develops 0.6Fy·tw, web weld in shear | DG4 Step 13, J2-4, J2-5 |
+| Column flange yielding, unstiffened or stiffened | DG4 Eq. 3.20, Tables 3.4, 3.5 |
+| Column web local yielding, buckling, crippling | DG4 Eq. 3.24, 3.26, 3.29 – 3.31 (J10-8, J10-4/5) |
+| Panel-zone shear (demand Ffu) | J10.6 |
+
+Also: effective plate width ≤ bf + 25.4 mm, gauge ≤ bf, pf minimum, Group
+120/150 only, DG4 Table 3.7 tested ranges (warnings).
+
+### Base plate (`base_plate.py`)
+
+| Check | Source |
+| --- | --- |
+| Plate yielding on the bearing side (m, n, λn′) | DG1 3.1.2 |
+| Plate bending from uplift, rods inside the flanges (45° spread about the web) | DG1 Example 4.5 |
+
+### Anchorage in concrete (`anchors_aci.py`), LRFD only
+
+| Check | ACI 318-19 |
+| --- | --- |
+| Steel in tension, Nsa = Ase futa (futa ≤ 1.9fya, 860 MPa) | 17.6.1.2 |
+| Concrete breakout in tension, hef limit near 3+ edges, ψed, ψc | 17.6.2 |
+| Pullout of headed rods, Np = 8 Abrg f′c, ψc,P | 17.6.3 |
+| Side-face blowout (single or along an edge) | 17.6.4 |
+| Steel in shear 0.6 Ase futa, × 0.8 on a grout pad | 17.7.1.2b, 17.7.1.2.1 |
+| Concrete breakout in shear, narrow member limit, ψed, ψc, ψh | 17.7.2 |
+| Pryout, kcp | 17.7.3 |
+| Interaction ≤ 1.2 | 17.8 |
+| φ factors (with or without supplementary reinforcement) | Table 17.5.3(a – c) |
+
+### Validation
+
+| Test | Reference | Agreement |
+| --- | --- | --- |
+| 4E Example A: Mnp 11,251 k-in, Yp 148.2, tp,req 1.19 in., Yc 170.1 / 309.1, web 309 / 330 / 268 kips | DG4 Chapter 4 | ≤ 0.1 % |
+| 4E Example B: Mnp 5,735 k-in, φMnp 4,301, tp,req 0.85 in., Rn 213 kips | DG4 Chapter 4 | ≤ 0.1 % |
+| 4ES: Yp 194.6, tp,req 1.03 in., hst/ts 9.67 | DG4 Chapter 4 | ≤ 0.1 % |
+| 8ES: Mnp 11,470 k-in, Yp 277.6, Yc 224.6 / 377.7, tp,req 0.87 in. | DG4 Chapter 4 | ≤ 0.1 % |
+| Base plate Example 4.2: φPp 716 kips, m 3.97, λn′ 3.11 in. | DG1 Chapter 4 | ≤ 0.1 % |
+| Uplift Example 4.5: lever arm 1.825 in., beff 3.65 in., Mu = T·a | DG1 Chapter 4 | exact |
+| ACI breakout, pullout, steel, shear breakout, pryout, interaction | hand calculation | 1e-9 |
+
+Notes: DG4 bolt shear and net areas differ from the examples because
+AISC 360-22 uses larger holes for 1 in. and above and Fnv = 54/68 ksi; DG1
+Example 4.2 prints n with B = 18.5 in. while the plate is 18 in.; the
+program uses 18 in.
+
+### Test results (run 2026-12-03, part B)
+
+| Suite | Result |
+| --- | --- |
+| Engine unit tests | 184 passed |
+| Backend API tests | 34 passed |
+| Flutter unit + widget tests | 48 passed (5 skipped without a server) |
+| Flutter ↔ live server contract tests | 5 passed (all four connections, app defaults PASS) |
+| ruff, mypy (strict), flutter analyze | no issues |
+
+Screenshots: `end-plate.png`, `base-plate-6b.png`.
+
 ## Known limitations
 
 - Forces are entered by the engineer; they are not yet taken from the
@@ -77,13 +154,15 @@ or in. Screenshots: `shear-tab.png`, `base-plate.png`.
 - Shear tab: elastic bolt-group method (conservative compared with the
   instantaneous centre method of the AISC Manual); coped beams not covered.
 - Gusset: the weld takes the brace force only (no uniform force method).
-- Base plate: plate bending and concrete anchorage not checked (INCOMPLETE).
-
-## Next (part B)
-
-Needs these texts from the person:
-
-1. AISC Design Guide 1 – base plate bending, fixed bases.
-2. AISC Design Guide 16 (or 4) – end-plate moment connections (rafter to
-   column, ridge splice).
-3. ACI 318-19 Chapter 17 – anchorage in concrete.
+- End plate: thick-plate behaviour only (thin plates with prying need DG16,
+  not supplied); axial force in the rafter not included; column continuity
+  plates (DG13) not designed, reported NOT IMPLEMENTED when used; ASD is a
+  φ → Ω conversion of the LRFD guide (NOT VALIDATED).
+- Base plate: pinned only (no moment, DG1 3.3 / 3.4); shear by friction or a
+  shear lug and the column-to-plate weld for uplift are reported NOT
+  IMPLEMENTED; rods outside the column flanges under uplift not covered.
+- Anchorage: cast-in headed rods only, concentric load, cracked or uncracked
+  normal-weight concrete; anchor reinforcement (17.5.2.1) and the seismic
+  requirements of 17.10 (SDC C to F) are not included; LRFD only. A plain
+  pedestal often fails in breakout: such designs need anchor reinforcement,
+  which the program does not design.

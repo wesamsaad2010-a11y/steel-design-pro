@@ -250,12 +250,11 @@ void main() {
           connectionRequest(connectionDefaults(c.key), 'LRFD'),
         );
         expect(r.connection, c.key);
-        expect(r.label, contains('Chapter J'));
+        expect(r.label, contains('AISC'));
         expect(r.checks, isNotEmpty);
-        expect(
-          r.status,
-          c.key == 'base_plate' ? 'INCOMPLETE' : anyOf('PASS', 'FAIL'),
-        );
+        // the app's defaults are complete designs in LRFD
+        expect(r.status, 'PASS', reason: c.key);
+        expect(r.notChecked, isEmpty, reason: c.key);
       }
     });
 
