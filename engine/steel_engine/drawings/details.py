@@ -610,6 +610,19 @@ def gusset_detail(ctx: Context, inp: GussetInput, res: ConnectionResult) -> Shee
 # ------------------------------------------------------------------ registry
 
 
+def app_inputs(block: dict[str, Any], method: str) -> dict[str, Any]:
+    """Saved connection inputs as the app stores them (no method, the end
+    plate support as a `splice` toggle, gusset shear planes as text) mapped to
+    the design input fields, as the app does before a design request."""
+    out = dict(block)
+    if "splice" in out:
+        out["support"] = "splice" if out.pop("splice") else "column"
+    if "shear_planes" in out:
+        out["shear_planes"] = int(out["shear_planes"])
+    out.setdefault("method", method)
+    return out
+
+
 @dataclass(frozen=True)
 class Detail:
     number: str
@@ -624,7 +637,7 @@ class Detail:
         if block is None:
             return "No saved design for this connection (Connections screen > Save)."
         try:
-            inp = self.model.model_validate(block)
+            inp = self.model.model_validate(app_inputs(block, ctx.doc.codes.method.value))
             return inp, self.design(inp)
         except (ValidationError, ConnectionError, ValueError) as exc:
             return f"The saved design inputs are not valid: {str(exc).splitlines()[0]}"

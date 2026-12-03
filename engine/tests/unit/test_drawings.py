@@ -191,3 +191,16 @@ def test_exports():
     assert "GA-01" in texts_dxf
     x0, y0, x1, y1 = bounds(s)
     assert x0 >= 0 and y0 >= 0 and x1 <= 420 and y1 <= 297 + 4
+
+
+def test_saved_inputs_in_the_app_format():
+    doc = sample_project()
+    doc.codes.method = doc.codes.method.__class__("ASD")
+    ep = dict(doc.settings.connections["end_plate"])
+    ep["splice"] = False  # the app stores the support as a toggle
+    gu = dict(doc.settings.connections["gusset"], shear_planes="2")
+    doc.settings.connections = {**doc.settings.connections, "end_plate": ep, "gusset": gu}
+    info = {d.number: d for d in catalogue(doc)}
+    assert info["CD-02"].available and info["CD-04"].available, info["CD-02"].reason
+    t = texts(build(doc, "CD-04")[0])
+    assert any("ASD" in x for x in t)

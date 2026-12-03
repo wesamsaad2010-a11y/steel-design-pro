@@ -3247,6 +3247,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tension and shear interaction (ACI 17.8)'**
   String get ccAnchorInteraction;
+
+  /// No description provided for @drawingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GA drawings, schedules and connection details: PDF, DXF, SVG, PNG'**
+  String get drawingsSubtitle;
+
+  /// No description provided for @drawingsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawings are generated from the saved project. Save your changes before you preview or export.'**
+  String get drawingsIntro;
+
+  /// No description provided for @drawingsKindGa.
+  ///
+  /// In en, this message translates to:
+  /// **'General arrangement'**
+  String get drawingsKindGa;
+
+  /// No description provided for @drawingsKindSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedules'**
+  String get drawingsKindSchedule;
+
+  /// No description provided for @drawingsKindDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection details'**
+  String get drawingsKindDetail;
+
+  /// No description provided for @drawingNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get drawingNotAvailable;
+
+  /// No description provided for @drawingSheetOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet {n} of {count}'**
+  String drawingSheetOf(int n, int count);
+
+  /// No description provided for @drawingExportSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Export full set (PDF)'**
+  String get drawingExportSet;
+
+  /// No description provided for @drawingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {name}'**
+  String drawingSaved(String name);
+
+  /// No description provided for @drawingSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a drawing to preview it'**
+  String get drawingSelect;
+
+  /// No description provided for @drawingPreviewZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinch or scroll to zoom'**
+  String get drawingPreviewZoom;
+
+  /// No description provided for @drawingsReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'For review only: not for construction until checked and approved by the engineer of record.'**
+  String get drawingsReviewNote;
 }
 
 class _AppLocalizationsDelegate

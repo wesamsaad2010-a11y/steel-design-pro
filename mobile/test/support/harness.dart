@@ -28,6 +28,7 @@ Future<FakeApiClient> pumpApp(
         sharedPreferencesProvider.overrideWithValue(SharedPreferencesAsync()),
         initialSettingsProvider.overrideWithValue(settings),
         apiClientProvider.overrideWithValue(fake),
+        fileSaverProvider.overrideWithValue(fake.saveFile),
       ],
       child: const SteelDesignProApp(),
     ),

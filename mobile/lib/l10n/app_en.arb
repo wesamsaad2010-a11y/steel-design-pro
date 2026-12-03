@@ -827,5 +827,34 @@
   "ccAnchorSteelShear": "Anchor steel in shear (ACI)",
   "ccAnchorBreakoutShear": "Concrete breakout in shear",
   "ccAnchorPryout": "Concrete pryout",
-  "ccAnchorInteraction": "Tension and shear interaction (ACI 17.8)"
+  "ccAnchorInteraction": "Tension and shear interaction (ACI 17.8)",
+  "drawingsSubtitle": "GA drawings, schedules and connection details: PDF, DXF, SVG, PNG",
+  "drawingsIntro": "Drawings are generated from the saved project. Save your changes before you preview or export.",
+  "drawingsKindGa": "General arrangement",
+  "drawingsKindSchedule": "Schedules",
+  "drawingsKindDetail": "Connection details",
+  "drawingNotAvailable": "Not available",
+  "drawingSheetOf": "Sheet {n} of {count}",
+  "@drawingSheetOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "drawingExportSet": "Export full set (PDF)",
+  "drawingSaved": "Saved {name}",
+  "@drawingSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawingSelect": "Select a drawing to preview it",
+  "drawingPreviewZoom": "Pinch or scroll to zoom",
+  "drawingsReviewNote": "For review only: not for construction until checked and approved by the engineer of record."
 }

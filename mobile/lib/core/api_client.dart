@@ -7,6 +7,7 @@ import '../data/analysis.dart';
 import '../data/coldformed.dart';
 import '../data/connections.dart';
 import '../data/design.dart';
+import '../data/drawings.dart';
 import '../data/models.dart';
 import '../data/structural.dart';
 
@@ -53,9 +54,16 @@ class ApiClient {
       if (response == null) {
         throw ApiException('Cannot reach the engine server', offline: true);
       }
-      final detail = response.data is Map
-          ? (response.data as Map)['detail']
-          : null;
+      Object? data = response.data;
+      if (data is List<int>) {
+        // binary endpoints (drawings) return their errors as JSON bytes
+        try {
+          data = jsonDecode(utf8.decode(data));
+        } on FormatException {
+          data = null;
+        }
+      }
+      final detail = data is Map ? data['detail'] : null;
       String message;
       if (detail is String) {
         message = detail;
@@ -314,5 +322,52 @@ class ApiClient {
       data: body,
     );
     return ConnectionResult.fromJson(r.data!);
+  });
+
+  // ---------------------------------------------------------------- Phase 7
+
+  /// Drawings that can be produced for [document], with the reason for those
+  /// that cannot.
+  Future<List<DrawingInfo>> listDrawings(Map<String, dynamic> document) =>
+      _call(() async {
+        final r = await _dio.post<List<dynamic>>(
+          '/drawings/list',
+          data: {'document': document},
+        );
+        return r.data!
+            .map((e) => DrawingInfo.fromJson(e as Map<String, dynamic>))
+            .toList();
+      });
+
+  /// Renders drawing [number] (or `ALL`, PDF only) as [format]: `pdf`,
+  /// `dxf`, `svg` or `png`. [sheet] selects a sheet of a multi-sheet drawing.
+  Future<DrawingFile> renderDrawing(
+    Map<String, dynamic> document,
+    String number,
+    String format, {
+    int sheet = 0,
+    int dpi = 150,
+  }) => _call(() async {
+    final r = await _dio.post<List<int>>(
+      '/drawings/render',
+      data: {
+        'document': document,
+        'number': number,
+        'format': format,
+        'sheet': sheet,
+        'dpi': dpi,
+      },
+      options: Options(
+        responseType: ResponseType.bytes,
+        receiveTimeout: const Duration(minutes: 2),
+      ),
+    );
+    final cd = r.headers.value('content-disposition') ?? '';
+    final name = RegExp(r'filename="([^"]+)"').firstMatch(cd)?.group(1);
+    return DrawingFile(
+      bytes: Uint8List.fromList(r.data!),
+      fileName: name ?? '$number.$format',
+      sheetCount: int.tryParse(r.headers.value('x-sheet-count') ?? '') ?? 1,
+    );
   });
 }
