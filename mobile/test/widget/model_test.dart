@@ -45,6 +45,9 @@ void main() {
     expect(find.byKey(const Key('model-canvas')), findsOneWidget);
     expect(find.text('5 nodes · 4 members · 2 supports'), findsOneWidget);
     expect(find.text('0 errors · 4 warnings'), findsOneWidget);
+    // the preview explains that sections are assigned after saving
+    expect(find.byKey(const Key('sections-next-step')), findsOneWidget);
+    expect(find.byKey(const Key('btn-assign-now')), findsNothing);
 
     await _tapKey(tester, 'btn-save-geometry');
     final saved = api.store[id]!.document;
@@ -57,6 +60,7 @@ void main() {
     expect(find.textContaining('2D frame (XZ)'), findsOneWidget);
     expect(find.text('0 errors · 4 warnings'), findsOneWidget);
     expect(api.checkedModels, isNotEmpty);
+    expect(find.byKey(const Key('btn-assign-now')), findsOneWidget);
 
     // Tap the left column in the view to select it
     final canvas = tester.getRect(find.byKey(const Key('model-canvas')));

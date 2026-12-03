@@ -1809,4 +1809,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportReviewNote =>
       'Computer output: not checked, approved or stamped by an engineer. The engineer of record must review it before any use for construction.';
+
+  @override
+  String sectionsNextStep(int count) {
+    return '$count members have no section yet';
+  }
+
+  @override
+  String get sectionsNextStepPreview =>
+      'This is normal after generating the geometry: the templates create the members without sizes. Save to project, then open Sections and materials on the model screen and assign a section and a material to each role (columns, rafters, bracing, struts). Analysis and design need them.';
+
+  @override
+  String get sectionsNextStepModel =>
+      'Assign a section and a material to each role (columns, rafters, bracing, struts) in Sections and materials. Analysis and design need them.';
+
+  @override
+  String get assignSectionsNow => 'Assign sections and materials';
 }

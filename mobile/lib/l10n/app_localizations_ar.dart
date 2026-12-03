@@ -1801,4 +1801,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reportReviewNote =>
       'مخرجات برنامج: لم يراجعها أو يعتمدها أو يختمها مهندس. لازم يراجعها المهندس المسؤول قبل أي استخدام في التنفيذ.';
+
+  @override
+  String sectionsNextStep(int count) {
+    return '$count عنصر لسه من غير قطاع';
+  }
+
+  @override
+  String get sectionsNextStepPreview =>
+      'ده طبيعي بعد إنشاء الهندسة: القوالب بتعمل العناصر من غير مقاسات. اضغط حفظ في المشروع، وبعدين من شاشة النموذج افتح «القطاعات والمواد» وحدد قطاع ومادة لكل نوع (الأعمدة، الرفترات، التربيط، الـ struts). التحليل والتصميم محتاجينهم.';
+
+  @override
+  String get sectionsNextStepModel =>
+      'حدد قطاع ومادة لكل نوع (الأعمدة، الرفترات، التربيط، الـ struts) من «القطاعات والمواد». التحليل والتصميم محتاجينهم.';
+
+  @override
+  String get assignSectionsNow => 'تحديد القطاعات والمواد';
 }

@@ -3409,6 +3409,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Computer output: not checked, approved or stamped by an engineer. The engineer of record must review it before any use for construction.'**
   String get reportReviewNote;
+
+  /// No description provided for @sectionsNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members have no section yet'**
+  String sectionsNextStep(int count);
+
+  /// No description provided for @sectionsNextStepPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'This is normal after generating the geometry: the templates create the members without sizes. Save to project, then open Sections and materials on the model screen and assign a section and a material to each role (columns, rafters, bracing, struts). Analysis and design need them.'**
+  String get sectionsNextStepPreview;
+
+  /// No description provided for @sectionsNextStepModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign a section and a material to each role (columns, rafters, bracing, struts) in Sections and materials. Analysis and design need them.'**
+  String get sectionsNextStepModel;
+
+  /// No description provided for @assignSectionsNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign sections and materials'**
+  String get assignSectionsNow;
 }
 
 class _AppLocalizationsDelegate

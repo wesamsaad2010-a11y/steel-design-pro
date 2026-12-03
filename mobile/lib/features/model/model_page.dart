@@ -164,7 +164,10 @@ class _ModelPageState extends ConsumerState<ModelPage> {
                     .when(
                       loading: () => const LinearProgressIndicator(),
                       error: (e, _) => Text(t.errorPrefix(e.toString())),
-                      data: (issues) => IssueList(issues: issues),
+                      data: (issues) => IssueList(
+                        issues: issues,
+                        onAssign: () => context.go('$base/assign'),
+                      ),
                     ),
             ],
           ],

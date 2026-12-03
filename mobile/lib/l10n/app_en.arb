@@ -887,5 +887,16 @@
     }
   },
   "reportSaveAgain": "Save PDF again",
-  "reportReviewNote": "Computer output: not checked, approved or stamped by an engineer. The engineer of record must review it before any use for construction."
+  "reportReviewNote": "Computer output: not checked, approved or stamped by an engineer. The engineer of record must review it before any use for construction.",
+  "sectionsNextStep": "{count} members have no section yet",
+  "sectionsNextStepPreview": "This is normal after generating the geometry: the templates create the members without sizes. Save to project, then open Sections and materials on the model screen and assign a section and a material to each role (columns, rafters, bracing, struts). Analysis and design need them.",
+  "sectionsNextStepModel": "Assign a section and a material to each role (columns, rafters, bracing, struts) in Sections and materials. Analysis and design need them.",
+  "assignSectionsNow": "Assign sections and materials",
+  "@sectionsNextStep": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
