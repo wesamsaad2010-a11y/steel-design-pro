@@ -13,10 +13,11 @@ frames, canopies, trusses) to **AISC 360-22** and **ASCE/SEI 7-22**.
 | Mobile app | `mobile/` | Flutter 3.50 (Android, iOS; web and Windows for development) |
 | Project file schema | `schema/project.schema.json` | JSON Schema of `.sdp.json` files |
 
-Current status: **Phase 5 – Member design** complete (AISC 360-22 members by
-the Direct Analysis Method; AISI S100-16 cold-formed purlins and girts with
-ASCE 7-22 Chapter 30 wind), waiting for approval. See
-[docs/phases/phase-5-report.md](docs/phases/phase-5-report.md) (earlier:
+Current status: **Phase 6 – Connection design** (part A done: AISC 360-22
+Chapter J limit states, shear tab, brace gusset, pinned base plate; part B
+waits for AISC Design Guides 1 and 16 and ACI 318). See
+[docs/phases/phase-6-report.md](docs/phases/phase-6-report.md) (earlier:
+[Phase 5](docs/phases/phase-5-report.md),
 [Phase 1](docs/phases/phase-1-report.md), [Phase 2](docs/phases/phase-2-report.md),
 [Phase 3](docs/phases/phase-3-report.md), [Phase 4](docs/phases/phase-4-report.md)). Modules that are
 not implemented are shown as such in the app and in `GET /api/v1/health`.

@@ -94,6 +94,7 @@ def test_migration_from_0_9_0():
         "1.1.0 -> 1.2.0",
         "1.2.0 -> 1.3.0",
         "1.3.0 -> 1.4.0",
+        "1.4.0 -> 1.5.0",
     ]
     assert project.settings.units.value == "US"
 
@@ -136,7 +137,13 @@ def test_phase1_file_migrates_to_current():
 
     path = Path(__file__).resolve().parents[1] / "fixtures" / "phase1_schema_1_0_0.sdp.json"
     project, applied = load_project(path)
-    assert applied == ["1.0.0 -> 1.1.0", "1.1.0 -> 1.2.0", "1.2.0 -> 1.3.0", "1.3.0 -> 1.4.0"]
+    assert applied == [
+        "1.0.0 -> 1.1.0",
+        "1.1.0 -> 1.2.0",
+        "1.2.0 -> 1.3.0",
+        "1.3.0 -> 1.4.0",
+        "1.4.0 -> 1.5.0",
+    ]
     assert project.model.plane == "3D"
     assert project.model.nodes == []
     assert project.project.name == "Phase 1 warehouse"
@@ -150,7 +157,7 @@ def test_phase2_file_migrates_to_current():
 
     path = Path(__file__).resolve().parents[1] / "fixtures" / "phase2_schema_1_1_0.sdp.json"
     project, applied = load_project(path)
-    assert applied == ["1.1.0 -> 1.2.0", "1.2.0 -> 1.3.0", "1.3.0 -> 1.4.0"]
+    assert applied == ["1.1.0 -> 1.2.0", "1.2.0 -> 1.3.0", "1.3.0 -> 1.4.0", "1.4.0 -> 1.5.0"]
     assert len(project.model.members) == 76
     assert project.model.load_cases == [] and project.model.combinations == []
     assert project.model.template is not None

@@ -337,14 +337,35 @@ def compression_element(ag: float, fy: float, lc: float, r: float) -> Strength:
     )
 
 
-def plate_flexure_yielding(t: float, depth: float, fy: float) -> Strength:
-    """F11-1 for a rectangular bar bent about its major axis: Mn = FyZ <= 1.5FyS.
-    Lateral-torsional buckling does not apply when Lb d / t^2 <= 0.08E/Fy (F11.2(a));
-    the caller checks that limit."""
+def plate_flexure(t: float, depth: float, fy: float, lb: float = 0.0, cb: float = 1.0) -> Strength:
+    """F11 for a rectangular bar bent about its major axis: yielding (F11-1,
+    Mn = FyZ <= 1.5FySx) and lateral-torsional buckling (F11-3 to F11-5)."""
     z = t * depth**2 / 4
-    s = t * depth**2 / 6
+    sx = t * depth**2 / 6
+    mp = min(fy * z, 1.5 * fy * sx)
+    slender = lb * depth / t**2
+    if slender <= 0.08 * E / fy:
+        return Strength(
+            mp, 0.90, 1.67, "F11.1, Eq. F11-1", "flexural yielding", {"Z": z, "Lb·d/t²": slender}
+        )
+    if slender <= 1.9 * E / fy:
+        mn = min(cb * (1.52 - 0.274 * slender * fy / E) * fy * sx, mp)
+        return Strength(
+            mn,
+            0.90,
+            1.67,
+            "F11.2(b), Eq. F11-3",
+            "lateral-torsional buckling",
+            {"Lb·d/t²": slender},
+        )
+    fcr = 1.9 * E * cb / slender
     return Strength(
-        min(fy * z, 1.5 * fy * s), 0.90, 1.67, "F11.1, Eq. F11-1", "flexural yielding", {"Z": z}
+        min(fcr * sx, mp),
+        0.90,
+        1.67,
+        "F11.2(c), Eq. F11-4, F11-5",
+        "lateral-torsional buckling",
+        {"Fcr": fcr},
     )
 
 

@@ -104,6 +104,20 @@ def _tab(**kw):
     return design_shear_tab(ShearTabInput(**(base | kw)))
 
 
+def test_plate_flexure_regimes():
+    fy, t, d = 345.0, 10.0, 300.0
+    mp = fy * t * d**2 / 4
+    assert j.plate_flexure(t, d, fy).nominal == pytest.approx(mp)
+    lim1 = 0.08 * j.E / fy * t**2 / d
+    lim2 = 1.9 * j.E / fy * t**2 / d
+    # at 0.08E/Fy, F11-3 gives 1.498My against Mp = 1.5My (rounded constants);
+    # F11-3 and F11-4 both give 1.0My at 1.9E/Fy
+    assert j.plate_flexure(t, d, fy, lb=lim1 * 1.0001).nominal == pytest.approx(mp, rel=2e-3)
+    a = j.plate_flexure(t, d, fy, lb=lim2).nominal
+    b = j.plate_flexure(t, d, fy, lb=lim2 * 1.0001).nominal
+    assert a == pytest.approx(b, rel=2e-3)
+
+
 def test_shear_tab_hand_calculation():
     r = _tab()
     bolts = next(c for c in r.checks if c.name == "bolts")
@@ -115,10 +129,12 @@ def test_shear_tab_hand_calculation():
     lp = 2 * 75 + 80
     sy = next(c for c in r.checks if c.name == "plate_shear_yielding")
     assert sy.capacity == pytest.approx(0.6 * pl.Fy * lp * 10)
-    fy = next(c for c in r.checks if c.name == "plate_flexural_yielding")
-    assert fy.demand == pytest.approx(100e3 * 75) and fy.capacity == pytest.approx(
-        0.9 * pl.Fy * 10 * lp**2 / 4
-    )
+    fy = next(c for c in r.checks if c.name == "plate_flexure")
+    # Lb d / t^2 = 75 x 230 / 100 = 172.5 > 0.08E/Fy: F11-3 with Cb = 1
+    slender = 75 * lp / 10**2
+    mn = (1.52 - 0.274 * slender * pl.Fy / j.E) * pl.Fy * 10 * lp**2 / 6
+    assert "F11-3" in fy.clause
+    assert fy.demand == pytest.approx(100e3 * 75) and fy.capacity == pytest.approx(0.9 * mn)
     assert r.status in ("PASS", "FAIL") and not r.not_checked
     # too small a weld is reported
     assert any("Table J2.4" in w for w in _tab(weld=3.0).warnings)

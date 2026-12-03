@@ -78,6 +78,14 @@ def _from_1_3_0(doc: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _from_1_4_0(doc: dict[str, Any]) -> dict[str, Any]:
+    """1.4.0 -> 1.5.0: connection design inputs."""
+    out = copy.deepcopy(doc)
+    out.setdefault("settings", {}).setdefault("connections", {})
+    out["schema_version"] = "1.5.0"
+    return out
+
+
 # from_version -> (to_version, function)
 MIGRATIONS: dict[str, tuple[str, Migration]] = {
     "0.9.0": ("1.0.0", _from_0_9_0),
@@ -85,6 +93,7 @@ MIGRATIONS: dict[str, tuple[str, Migration]] = {
     "1.1.0": ("1.2.0", _from_1_1_0),
     "1.2.0": ("1.3.0", _from_1_2_0),
     "1.3.0": ("1.4.0", _from_1_3_0),
+    "1.4.0": ("1.5.0", _from_1_4_0),
 }
 
 

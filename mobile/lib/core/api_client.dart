@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 
 import '../data/analysis.dart';
 import '../data/coldformed.dart';
+import '../data/connections.dart';
 import '../data/design.dart';
 import '../data/models.dart';
 import '../data/structural.dart';
@@ -299,4 +300,19 @@ class ApiClient {
         );
         return PurlinResult.fromJson(r.data!);
       });
+
+  // ---------------------------------------------------------------- Phase 6
+
+  /// Designs a connection to AISC 360-22 Chapter J: [type] is `shear-tab`,
+  /// `gusset` or `base-plate`.
+  Future<ConnectionResult> designConnection(
+    String type,
+    Map<String, dynamic> body,
+  ) => _call(() async {
+    final r = await _dio.post<Map<String, dynamic>>(
+      '/connections/$type',
+      data: body,
+    );
+    return ConnectionResult.fromJson(r.data!);
+  });
 }

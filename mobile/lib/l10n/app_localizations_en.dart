@@ -1268,4 +1268,243 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mustBeAtMostOne => 'Must be 1 or less';
+
+  @override
+  String get connections => 'Connections';
+
+  @override
+  String get connectionsSubtitle =>
+      'Shear tab, brace gusset and base plate, AISC 360-22 Chapter J';
+
+  @override
+  String get connectionsIntro =>
+      'Connection design to AISC 360-22 Chapter J. Enter the required forces from the analysis (factored for LRFD, service-level combinations for ASD). A limit state that is not implemented is listed as NOT IMPLEMENTED and the connection is marked INCOMPLETE.';
+
+  @override
+  String get connShearTab => 'Shear tab';
+
+  @override
+  String get connGusset => 'Brace gusset';
+
+  @override
+  String get connBasePlate => 'Base plate';
+
+  @override
+  String get connForces => 'Required forces';
+
+  @override
+  String get connBolts => 'Bolts';
+
+  @override
+  String get connPlates => 'Plates and members';
+
+  @override
+  String get connWelds => 'Welds';
+
+  @override
+  String get connConcrete => 'Concrete support';
+
+  @override
+  String get connRods => 'Anchor rods';
+
+  @override
+  String get basePlateScope =>
+      'Pinned base (axial force and shear). Not checked yet: base plate bending (needs AISC Design Guide 1) and the anchorage of the rods in concrete (needs ACI 318 Chapter 17).';
+
+  @override
+  String get checkConnection => 'Check connection';
+
+  @override
+  String get connectionSaved => 'Connection inputs saved';
+
+  @override
+  String get statusIncomplete => 'INCOMPLETE';
+
+  @override
+  String get cfShear => 'Shear V';
+
+  @override
+  String get cfTension => 'Tension';
+
+  @override
+  String get cfCompression => 'Compression';
+
+  @override
+  String get cfBolt => 'Bolt size';
+
+  @override
+  String get cfBoltGroup => 'Bolt group (Table J3.2)';
+
+  @override
+  String get cfThreadsExcluded => 'Threads excluded from the shear planes';
+
+  @override
+  String get cfBoltsInLine => 'Number of bolts';
+
+  @override
+  String get cfPitch => 'Bolt spacing';
+
+  @override
+  String get cfGauge => 'Spacing between bolt lines';
+
+  @override
+  String get cfLines => 'Bolt lines across the force';
+
+  @override
+  String get cfBoltsPerLine => 'Bolts per line';
+
+  @override
+  String get cfShearPlanes => 'Shear planes';
+
+  @override
+  String get cfSlipCritical => 'Slip-critical (J3.9)';
+
+  @override
+  String get cfSurface => 'Faying surface class';
+
+  @override
+  String get cfDeformation =>
+      'Hole deformation at service load is a design consideration';
+
+  @override
+  String get cfPlateThickness => 'Plate thickness';
+
+  @override
+  String get cfPlateMaterial => 'Plate material';
+
+  @override
+  String get cfEdgeVertical => 'Plate top and bottom edge distance';
+
+  @override
+  String get cfEdgePlate => 'Plate edge beyond the bolt line';
+
+  @override
+  String get cfWeldToBolts => 'Weld line to bolt line, a';
+
+  @override
+  String get cfBeamWeb => 'Beam web thickness tw';
+
+  @override
+  String get cfBeamMaterial => 'Beam material';
+
+  @override
+  String get cfEdgeBeam => 'Beam end to bolt line';
+
+  @override
+  String get cfSupportThickness => 'Thickness of the support';
+
+  @override
+  String get cfGussetThickness => 'Gusset thickness';
+
+  @override
+  String get cfGussetMaterial => 'Gusset material';
+
+  @override
+  String get cfEdgeEnd => 'Gusset end distance';
+
+  @override
+  String get cfEdgeSide => 'Side edge distance (one line)';
+
+  @override
+  String get cfUnbracedLength => 'Gusset unbraced length L';
+
+  @override
+  String get cfKFactor => 'Effective length factor K';
+
+  @override
+  String get cfBraceThickness => 'Brace connected element thickness';
+
+  @override
+  String get cfBraceMaterial => 'Brace material';
+
+  @override
+  String get cfBraceEdgeEnd => 'Brace end distance';
+
+  @override
+  String get cfWeld => 'Fillet weld size';
+
+  @override
+  String get cfWeldLength => 'Weld length each side';
+
+  @override
+  String get cfWeldAngle => 'Angle between force and weld (°)';
+
+  @override
+  String get cfFexx => 'Electrode strength FEXX';
+
+  @override
+  String get cfPlateB => 'Plate width B';
+
+  @override
+  String get cfPlateN => 'Plate length N';
+
+  @override
+  String get cfPedestalB => 'Concrete support width';
+
+  @override
+  String get cfPedestalN => 'Concrete support length';
+
+  @override
+  String get cfFc => 'Concrete strength f\'c';
+
+  @override
+  String get cfRods => 'Number of anchor rods';
+
+  @override
+  String get cfRodDiameter => 'Rod diameter';
+
+  @override
+  String get cfRodGrade => 'Rod grade';
+
+  @override
+  String get cfShearByRods => 'Shear taken by the anchor rods';
+
+  @override
+  String get ccBolts => 'Bolts: shear, bearing and tearout';
+
+  @override
+  String get ccSlip => 'Slip resistance';
+
+  @override
+  String get ccPlateShearYielding => 'Plate shear yielding';
+
+  @override
+  String get ccPlateShearRupture => 'Plate shear rupture';
+
+  @override
+  String get ccBlockShear => 'Block shear';
+
+  @override
+  String get ccBraceBlockShear => 'Block shear of the brace';
+
+  @override
+  String get ccPlateFlexYielding =>
+      'Plate flexure (yielding or lateral-torsional buckling)';
+
+  @override
+  String get ccPlateFlexRupture => 'Plate flexural rupture';
+
+  @override
+  String get ccTensionYielding => 'Gusset tensile yielding (Whitmore)';
+
+  @override
+  String get ccTensionRupture => 'Gusset tensile rupture (Whitmore)';
+
+  @override
+  String get ccCompression => 'Gusset compression';
+
+  @override
+  String get ccWeld => 'Weld';
+
+  @override
+  String get ccConcreteBearing => 'Concrete bearing';
+
+  @override
+  String get ccRodTension => 'Anchor rod tension';
+
+  @override
+  String get ccRodShear => 'Anchor rod shear';
+
+  @override
+  String get ccRodCombined => 'Anchor rod tension with shear';
 }

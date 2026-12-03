@@ -11,7 +11,8 @@ Analysis (rational, conservative; the AISC Manual tables are not used):
   taken as the least edge or hole-to-hole distance in any direction.
 * The weld is also designed for V and V·a (elastic, kds = 1.0).
 * Plate: shear yielding and rupture (J4.2), block shear (J4.3, Ubs = 1),
-  flexural yielding (F11-1) and flexural rupture (Fu·Znet, J4.5 limit
+  flexure (F11 yielding or lateral-torsional buckling with Lb = a, Cb = 1)
+  and flexural rupture (Fu·Znet, J4.5 limit
   state) at the bolt line under V·a.
 """
 
@@ -112,15 +113,10 @@ def design_shear_tab(inp: ShearTabInput) -> ConnectionResult:
 
     # plate flexure at the bolt line
     mu = V * a
-    checks.append(check("plate_flexural_yielding", mu, j.plate_flexure_yielding(t, lp, pl.Fy), m))
+    checks.append(check("plate_flexure", mu, j.plate_flexure(t, lp, pl.Fy, lb=a), m))
     znet = t * lp**2 / 4 - sum(dn * t * abs(y) for y in ys)
     rup = j.Strength(pl.Fu * znet, 0.75, 2.00, "J4.5, Fu·Znet", "flexural rupture", {"Znet": znet})
     checks.append(check("plate_flexural_rupture", mu, rup, m))
-    if a * lp / t**2 > 0.08 * j.E / pl.Fy:
-        warnings.append(
-            "F11.2(a): Lb·d/t² > 0.08E/Fy, lateral-torsional buckling of the plate is not "
-            "checked; use a thicker plate or brace it"
-        )
 
     # weld, both sides, V and V·a, elastic
     unit = j.fillet_strength(inp.weld, 1.0, inp.fexx)

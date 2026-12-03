@@ -70,6 +70,20 @@ class ProjectDocument {
     return ProjectDocument(copy);
   }
 
+  /// Saved connection inputs by type: shear_tab, gusset, base_plate.
+  Map<String, dynamic> get connections =>
+      (_settings['connections'] as Map<String, dynamic>?) ?? const {};
+
+  /// Returns a copy with the inputs of connection [type] replaced.
+  ProjectDocument withConnection(String type, Map<String, dynamic> inputs) {
+    final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;
+    final settings = copy['settings'] as Map<String, dynamic>;
+    final all = (settings['connections'] as Map<String, dynamic>?) ?? {};
+    all[type] = jsonDecode(jsonEncode(inputs));
+    settings['connections'] = all;
+    return ProjectDocument(copy);
+  }
+
   /// Returns a copy with the purlin inputs of [surface] replaced.
   ProjectDocument withPurlins(String surface, Map<String, dynamic> inputs) {
     final copy = jsonDecode(jsonEncode(json)) as Map<String, dynamic>;

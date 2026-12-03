@@ -56,6 +56,9 @@ String forceUnit(String units) => isUs(units) ? 'kip' : 'kN';
 double toDisplayForce(double newtons, String units) =>
     newtons / (isUs(units) ? 4448.2216152605 : 1000.0);
 
+double fromDisplayForce(double value, String units) =>
+    value * (isUs(units) ? 4448.2216152605 : 1000.0);
+
 /// Moment unit for results: kN·m (SI) or kip·ft (US).
 String momentUnit(String units) => isUs(units) ? 'kip·ft' : 'kN·m';
 
@@ -66,6 +69,9 @@ String stressUnit(String units) => isUs(units) ? 'ksi' : 'MPa';
 
 double toDisplayStress(double mpa, String units) =>
     isUs(units) ? mpa / mpaPerKsi : mpa;
+
+double fromDisplayStress(double value, String units) =>
+    isUs(units) ? value * mpaPerKsi : value;
 
 /// A section property shown with its unit. [power] is the length exponent
 /// (1 for dimensions, 2 for area, 3 for moduli, 4 for inertia, 6 for warping).
