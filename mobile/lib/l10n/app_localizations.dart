@@ -2359,6 +2359,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Roof angle (°)'**
   String get roofAngle;
+
+  /// No description provided for @windDeflectionFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Factor on wind for deflection (0 to 1)'**
+  String get windDeflectionFactor;
+
+  /// No description provided for @mustBeAtMostOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be 1 or less'**
+  String get mustBeAtMostOne;
 }
 
 class _AppLocalizationsDelegate

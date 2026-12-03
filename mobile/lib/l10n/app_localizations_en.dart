@@ -1262,4 +1262,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roofAngle => 'Roof angle (°)';
+
+  @override
+  String get windDeflectionFactor => 'Factor on wind for deflection (0 to 1)';
+
+  @override
+  String get mustBeAtMostOne => 'Must be 1 or less';
 }

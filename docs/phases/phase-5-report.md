@@ -122,7 +122,8 @@ Exposure C, 60 second-order analyses in 0.9 s):
   lines (Cb per segment, F2.1.1-1 for C, F2.1.3-2 for Z) with local and
   distortional buckling.
 - Shear G2.1 with Vcr from G2.3 (kv = 5.34), bending and shear H2-1,
-  deflection with Ieff from L2-1 under Lr (L/180) and W (L/150).
+  deflection with Ieff from L2-1 under Lr (L/180) and W (L/150); the
+  factor on W for deflection (default 1.0) is editable on the screen.
 - Table B4.1-1 DSM limits are checked first; outside them the section is
   NOT APPLICABLE.
 - ASCE 7-22 Chapter 30 Part 1 pressures: Figure 30.3-1 (walls, zones 4 and

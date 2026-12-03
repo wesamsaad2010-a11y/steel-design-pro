@@ -113,7 +113,8 @@ values only; AISC 360-22 and ASCE 7-22 do not set these limits.
 `POST /api/v1/coldformed/purlin` in engine units (`kind`, `D`, `B`, `lip`,
 `t`, `R` in mm, `material`, `span`, `spacing` in mm, `slope_deg`,
 `dead_kpa`, `live_kpa`, `wind_in_kpa`, `wind_out_kpa`, `bridging`,
-`r_method`, `insulation_mm`, `deflection_live`, `deflection_wind`) and an
+`r_method`, `insulation_mm`, `deflection_live`, `deflection_wind`,
+`wind_factor` (factor on W for deflection, 0 to 1, default 1.0)) and an
 optional `wind` object with the Chapter 30 inputs (`v` m/s, `exposure`,
 `enclosure`, `eave_height`, `ridge_height` mm, `roof_angle`, `zone`).
 Migration 1.3.0 → 1.4.0 adds an empty `purlins`.

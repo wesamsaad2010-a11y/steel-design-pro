@@ -1255,4 +1255,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get roofAngle => 'زاوية السقف (°)';
+
+  @override
+  String get windDeflectionFactor => 'معامل الرياح للترخيم (0 إلى 1)';
+
+  @override
+  String get mustBeAtMostOne => 'يجب أن تكون 1 أو أقل';
 }

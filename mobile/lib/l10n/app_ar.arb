@@ -376,5 +376,7 @@
   "notesTitle": "ملاحظات",
   "mustBeNonNegative": "يجب أن تكون صفرًا أو أكثر",
   "mustBeNonPositive": "يجب أن تكون صفرًا أو أقل",
-  "roofAngle": "زاوية السقف (°)"
+  "roofAngle": "زاوية السقف (°)",
+  "windDeflectionFactor": "معامل الرياح للترخيم (0 إلى 1)",
+  "mustBeAtMostOne": "يجب أن تكون 1 أو أقل"
 }

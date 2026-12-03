@@ -679,5 +679,7 @@
   "notesTitle": "Notes",
   "mustBeNonNegative": "Must be 0 or more",
   "mustBeNonPositive": "Must be 0 or less",
-  "roofAngle": "Roof angle (°)"
+  "roofAngle": "Roof angle (°)",
+  "windDeflectionFactor": "Factor on wind for deflection (0 to 1)",
+  "mustBeAtMostOne": "Must be 1 or less"
 }

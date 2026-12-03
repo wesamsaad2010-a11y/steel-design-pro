@@ -56,12 +56,18 @@ void main() {
       '-1.85',
     );
 
+    expect(_text(tester, 'purlin-wind_factor'), '1');
+    await tester.enterText(find.byKey(const Key('purlin-wind_factor')), '1.2');
+    await _tap(tester, 'btn-run-purlin');
+    expect(api.purlinRequests, isEmpty);
+    await tester.enterText(find.byKey(const Key('purlin-wind_factor')), '0.7');
     await _tap(tester, 'btn-run-purlin');
     final body = api.purlinRequests.single;
     expect(body['member'], 'purlin');
     expect(body['section'], containsPair('kind', 'cf_lipped_z'));
     expect(body['wind_out_kpa'], -1.85);
     expect(body['method'], 'LRFD');
+    expect(body['wind_factor'], 0.7);
     expect(find.byKey(const Key('purlin-result')), findsOneWidget);
     expect(find.textContaining('FAIL · 1.230'), findsOneWidget);
     expect(find.byKey(const Key('purlin-buckling')), findsOneWidget);
@@ -69,6 +75,7 @@ void main() {
     await _tap(tester, 'btn-save-purlin');
     final saved = (await api.getProject(id)).document.purlins['roof'] as Map;
     expect(saved['wind_out_kpa'], -1.85);
+    expect(saved['wind_factor'], 0.7);
     expect((saved['wind'] as Map)['zone'], '2');
     expect((saved['wind'] as Map)['v'], 45.0);
   });

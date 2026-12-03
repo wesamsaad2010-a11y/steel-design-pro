@@ -32,6 +32,7 @@ Map<String, dynamic> defaultPurlinInputs(String surface) => {
   'insulation_mm': 0.0,
   'deflection_live': 180.0,
   'deflection_wind': 150.0,
+  'wind_factor': 1.0,
 };
 
 /// Request body of POST /coldformed/purlin from saved [inputs].
@@ -60,6 +61,7 @@ Map<String, dynamic> purlinRequest(
   'method': method,
   'deflection_live': inputs['deflection_live'],
   'deflection_wind': inputs['deflection_wind'],
+  'wind_factor': inputs['wind_factor'],
 };
 
 const _materials = {
@@ -110,6 +112,7 @@ class _PurlinPageState extends ConsumerState<PurlinPage> {
     'insulation_mm': _Conv.dim,
     'deflection_live': _Conv.none,
     'deflection_wind': _Conv.none,
+    'wind_factor': _Conv.none,
   };
 
   @override
@@ -280,6 +283,7 @@ class _PurlinPageState extends ConsumerState<PurlinPage> {
     String units, {
     bool allowZero = false,
     bool nonPositive = false,
+    bool maxOne = false,
   }) {
     final t = AppLocalizations.of(context);
     final unit = switch (_fields[key]!) {
@@ -302,6 +306,7 @@ class _PurlinPageState extends ConsumerState<PurlinPage> {
         if (v == null) return t.requiredField;
         if (nonPositive) return v > 0 ? t.mustBeNonPositive : null;
         if (allowZero) return v < 0 ? t.mustBeNonNegative : null;
+        if (maxOne && v > 1) return t.mustBeAtMostOne;
         return v <= 0 ? t.mustBePositive : null;
       },
     );
@@ -487,6 +492,12 @@ class _PurlinPageState extends ConsumerState<PurlinPage> {
                 if (roof)
                   _field('deflection_live', t.deflectionLimitLive, units),
                 _field('deflection_wind', t.deflectionLimitWind, units),
+                _field(
+                  'wind_factor',
+                  t.windDeflectionFactor,
+                  units,
+                  maxOne: true,
+                ),
               ]),
               const SizedBox(height: 16),
               Wrap(
