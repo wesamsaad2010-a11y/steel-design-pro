@@ -6,9 +6,13 @@ import '../../l10n/app_localizations.dart';
 
 /// Model check results grouped by issue type. Errors first; nothing hidden.
 class IssueList extends StatelessWidget {
-  const IssueList({super.key, required this.issues});
+  const IssueList({super.key, required this.issues, this.onAssign});
 
   final List<ModelIssue> issues;
+
+  /// Opens Sections and materials. Null in the geometry preview, where the
+  /// model must be saved first.
+  final VoidCallback? onAssign;
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +35,49 @@ class IssueList extends StatelessWidget {
         return ea != eb ? ea - eb : a.key.compareTo(b.key);
       });
     final errors = issues.where((i) => i.isError).length;
+    final unassigned = groups['section_unassigned']?.length ?? 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (unassigned > 0)
+          Card(
+            key: const Key('sections-next-step'),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.info_outline),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          t.sectionsNextStep(unassigned),
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    onAssign == null
+                        ? t.sectionsNextStepPreview
+                        : t.sectionsNextStepModel,
+                  ),
+                  if (onAssign != null) ...[
+                    const SizedBox(height: 8),
+                    FilledButton.icon(
+                      key: const Key('btn-assign-now'),
+                      onPressed: onAssign,
+                      icon: const Icon(Icons.table_chart_outlined),
+                      label: Text(t.assignSectionsNow),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
         Text(
           t.modelCheckSummary(errors, issues.length - errors),
           key: const Key('issues-summary'),
