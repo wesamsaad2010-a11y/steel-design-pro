@@ -21,7 +21,8 @@ def test_health_reports_codes_and_module_status(client):
     assert statuses["projects"] == "AVAILABLE"
     assert statuses["analysis"] == "AVAILABLE"
     assert statuses["design"] == "AVAILABLE"
-    assert statuses["connections"] == "NOT_IMPLEMENTED"
+    assert statuses["connections"] == "AVAILABLE"
+    assert statuses["drawings"] == "NOT_IMPLEMENTED"
 
 
 def test_create_and_get(client):
@@ -117,6 +118,7 @@ def test_import_migrates_old_schema(client):
         "1.1.0 -> 1.2.0",
         "1.2.0 -> 1.3.0",
         "1.3.0 -> 1.4.0",
+        "1.4.0 -> 1.5.0",
     ]
     assert r.json()["document"]["settings"]["units"] == "US"
 

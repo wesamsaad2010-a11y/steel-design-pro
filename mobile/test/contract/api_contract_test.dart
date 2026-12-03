@@ -13,6 +13,7 @@ import 'package:steel_design_pro/core/api_client.dart';
 import 'package:steel_design_pro/data/models.dart';
 import 'package:steel_design_pro/data/structural.dart';
 import 'package:steel_design_pro/features/coldformed/purlin_page.dart';
+import 'package:steel_design_pro/features/connections/connection_specs.dart';
 import 'package:steel_design_pro/features/model/model_edits.dart';
 
 void main() {
@@ -241,6 +242,21 @@ void main() {
         containsAll(['flexure_in', 'flexure_out', 'shear', 'bending_shear']),
       );
       expect(purlin.buckling['Mcrd/My'], greaterThan(0));
+
+      // Phase 6: connections, with the app's defaults
+      for (final c in connectionTypes) {
+        final r = await api.designConnection(
+          c.path,
+          connectionRequest(connectionDefaults(c.key), 'LRFD'),
+        );
+        expect(r.connection, c.key);
+        expect(r.label, contains('Chapter J'));
+        expect(r.checks, isNotEmpty);
+        expect(
+          r.status,
+          c.key == 'base_plate' ? 'INCOMPLETE' : anyOf('PASS', 'FAIL'),
+        );
+      }
     });
 
     test(

@@ -1261,4 +1261,242 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mustBeAtMostOne => 'يجب أن تكون 1 أو أقل';
+
+  @override
+  String get connections => 'الوصلات';
+
+  @override
+  String get connectionsSubtitle =>
+      'وصلة القص والـ gusset ولوح القاعدة، AISC 360-22 الفصل J';
+
+  @override
+  String get connectionsIntro =>
+      'تصميم الوصلات حسب AISC 360-22 الفصل J. أدخل القوى المطلوبة من التحليل (مصعّدة في LRFD، وتوفيقات ASD في ASD). أي حالة حدية غير منفذة تظهر NOT IMPLEMENTED والوصلة تظهر INCOMPLETE.';
+
+  @override
+  String get connShearTab => 'وصلة قص بلوح';
+
+  @override
+  String get connGusset => 'gusset التربيط';
+
+  @override
+  String get connBasePlate => 'لوح القاعدة';
+
+  @override
+  String get connForces => 'القوى المطلوبة';
+
+  @override
+  String get connBolts => 'المسامير';
+
+  @override
+  String get connPlates => 'الألواح والعناصر';
+
+  @override
+  String get connWelds => 'اللحام';
+
+  @override
+  String get connConcrete => 'الركيزة الخرسانية';
+
+  @override
+  String get connRods => 'مسامير التثبيت';
+
+  @override
+  String get basePlateScope =>
+      'قاعدة مفصلية (قوة محورية وقص). غير مفحوص حاليًا: انحناء لوح القاعدة (يحتاج AISC Design Guide 1)، وتثبيت المسامير في الخرسانة (يحتاج ACI 318 الفصل 17).';
+
+  @override
+  String get checkConnection => 'افحص الوصلة';
+
+  @override
+  String get connectionSaved => 'تم حفظ مدخلات الوصلة';
+
+  @override
+  String get statusIncomplete => 'غير مكتمل';
+
+  @override
+  String get cfShear => 'القص V';
+
+  @override
+  String get cfTension => 'الشد';
+
+  @override
+  String get cfCompression => 'الضغط';
+
+  @override
+  String get cfBolt => 'مقاس المسمار';
+
+  @override
+  String get cfBoltGroup => 'مجموعة المسمار (جدول J3.2)';
+
+  @override
+  String get cfThreadsExcluded => 'القلاووظ خارج مستوى القص';
+
+  @override
+  String get cfBoltsInLine => 'عدد المسامير';
+
+  @override
+  String get cfPitch => 'تباعد المسامير';
+
+  @override
+  String get cfGauge => 'التباعد بين خطوط المسامير';
+
+  @override
+  String get cfLines => 'خطوط المسامير عرضيًا';
+
+  @override
+  String get cfBoltsPerLine => 'مسامير في كل خط';
+
+  @override
+  String get cfShearPlanes => 'مستويات القص';
+
+  @override
+  String get cfSlipCritical => 'مقاوم للانزلاق (J3.9)';
+
+  @override
+  String get cfSurface => 'فئة سطح التلامس';
+
+  @override
+  String get cfDeformation => 'تشوّه الثقب عند حمل الخدمة معتبر في التصميم';
+
+  @override
+  String get cfPlateThickness => 'سُمك اللوح';
+
+  @override
+  String get cfPlateMaterial => 'مادة اللوح';
+
+  @override
+  String get cfEdgeVertical => 'مسافة الحافة العلوية والسفلية للوح';
+
+  @override
+  String get cfEdgePlate => 'مسافة حافة اللوح بعد خط المسامير';
+
+  @override
+  String get cfWeldToBolts => 'المسافة من خط اللحام لخط المسامير a';
+
+  @override
+  String get cfBeamWeb => 'سُمك عصب الكمرة tw';
+
+  @override
+  String get cfBeamMaterial => 'مادة الكمرة';
+
+  @override
+  String get cfEdgeBeam => 'المسافة من طرف الكمرة لخط المسامير';
+
+  @override
+  String get cfSupportThickness => 'سُمك العنصر الحامل';
+
+  @override
+  String get cfGussetThickness => 'سُمك الـ gusset';
+
+  @override
+  String get cfGussetMaterial => 'مادة الـ gusset';
+
+  @override
+  String get cfEdgeEnd => 'مسافة نهاية الـ gusset';
+
+  @override
+  String get cfEdgeSide => 'مسافة الحافة الجانبية (خط واحد)';
+
+  @override
+  String get cfUnbracedLength => 'طول الـ gusset غير المقيد L';
+
+  @override
+  String get cfKFactor => 'معامل الطول الفعال K';
+
+  @override
+  String get cfBraceThickness => 'سُمك عنصر التربيط الموصول';
+
+  @override
+  String get cfBraceMaterial => 'مادة التربيط';
+
+  @override
+  String get cfBraceEdgeEnd => 'مسافة نهاية التربيط';
+
+  @override
+  String get cfWeld => 'مقاس لحام الزاوية';
+
+  @override
+  String get cfWeldLength => 'طول اللحام في كل جانب';
+
+  @override
+  String get cfWeldAngle => 'الزاوية بين القوة واللحام (°)';
+
+  @override
+  String get cfFexx => 'مقاومة الإلكترود FEXX';
+
+  @override
+  String get cfPlateB => 'عرض اللوح B';
+
+  @override
+  String get cfPlateN => 'طول اللوح N';
+
+  @override
+  String get cfPedestalB => 'عرض الركيزة الخرسانية';
+
+  @override
+  String get cfPedestalN => 'طول الركيزة الخرسانية';
+
+  @override
+  String get cfFc => 'مقاومة الخرسانة f\'c';
+
+  @override
+  String get cfRods => 'عدد مسامير التثبيت';
+
+  @override
+  String get cfRodDiameter => 'قطر المسمار';
+
+  @override
+  String get cfRodGrade => 'رتبة المسمار';
+
+  @override
+  String get cfShearByRods => 'القص تتحمله مسامير التثبيت';
+
+  @override
+  String get ccBolts => 'المسامير: القص والارتكاز والتمزق';
+
+  @override
+  String get ccSlip => 'مقاومة الانزلاق';
+
+  @override
+  String get ccPlateShearYielding => 'خضوع اللوح بالقص';
+
+  @override
+  String get ccPlateShearRupture => 'تمزق اللوح بالقص';
+
+  @override
+  String get ccBlockShear => 'قص الكتلة';
+
+  @override
+  String get ccBraceBlockShear => 'قص الكتلة في التربيط';
+
+  @override
+  String get ccPlateFlexYielding =>
+      'انحناء اللوح (خضوع أو انبعاج جانبي التوائي)';
+
+  @override
+  String get ccPlateFlexRupture => 'تمزق اللوح بالانحناء';
+
+  @override
+  String get ccTensionYielding => 'خضوع الـ gusset بالشد (Whitmore)';
+
+  @override
+  String get ccTensionRupture => 'تمزق الـ gusset بالشد (Whitmore)';
+
+  @override
+  String get ccCompression => 'ضغط الـ gusset';
+
+  @override
+  String get ccWeld => 'اللحام';
+
+  @override
+  String get ccConcreteBearing => 'ارتكاز الخرسانة';
+
+  @override
+  String get ccRodTension => 'شد مسمار التثبيت';
+
+  @override
+  String get ccRodShear => 'قص مسمار التثبيت';
+
+  @override
+  String get ccRodCombined => 'شد مسمار التثبيت مع القص';
 }

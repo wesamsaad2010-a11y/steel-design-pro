@@ -1,4 +1,4 @@
-"""Project file schema (``.sdp.json``), version 1.3.0.
+"""Project file schema (``.sdp.json``), version 1.5.0.
 
 The project file is the source of truth for a project. It is a single JSON
 document validated by these Pydantic models; ``schema/project.schema.json`` is
@@ -7,7 +7,8 @@ generated from them by ``tools/export_schema.py``.
 1.0.0 (Phase 1) defined the project envelope. 1.1.0 (Phase 2) adds the
 structural model: materials, sections, nodes, members and supports. Load cases
 and combinations are defined in Phase 3 (1.2.0). 1.3.0 (Phase 5) adds the
-member design inputs (buckling and unbraced lengths).
+member design inputs (buckling and unbraced lengths), 1.4.0 purlin inputs
+and 1.5.0 (Phase 6) connection inputs.
 """
 
 from __future__ import annotations
@@ -30,7 +31,7 @@ from steel_engine.model.design import MemberDesignParams
 from steel_engine.model.elements import Material, Member, Node, SectionDef, Support
 from steel_engine.model.loads import Combination, LoadCase
 
-CURRENT_SCHEMA_VERSION = "1.4.0"
+CURRENT_SCHEMA_VERSION = "1.5.0"
 
 
 def _utcnow() -> datetime:
@@ -114,6 +115,9 @@ class ProjectSettings(StrictModel):
     # Purlin and girt design inputs (schema 1.4.0): {"roof": {...}, "wall": {...}}
     # in the fields of steel_engine.coldformed.purlin.PurlinInput plus "wind" inputs.
     purlins: dict[str, Any] = Field(default_factory=dict)
+    # Connection design inputs (schema 1.5.0): {"shear_tab": {...}, "gusset": {...},
+    # "base_plate": {...}} in the fields of the steel_engine.connections inputs.
+    connections: dict[str, Any] = Field(default_factory=dict)
 
 
 class TemplateRecord(StrictModel):

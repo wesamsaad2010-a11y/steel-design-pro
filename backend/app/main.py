@@ -12,6 +12,7 @@ from steel_engine import __version__ as engine_version
 
 from app.api.v1.analysis import router as analysis_router
 from app.api.v1.coldformed import router as coldformed_router
+from app.api.v1.connections import router as connections_router
 from app.api.v1.design import router as design_router
 from app.api.v1.loads import router as loads_router
 from app.api.v1.modelling import router as modelling_router
@@ -46,6 +47,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(analysis_router)
     application.include_router(design_router)
     application.include_router(coldformed_router)
+    application.include_router(connections_router)
     return application
 
 

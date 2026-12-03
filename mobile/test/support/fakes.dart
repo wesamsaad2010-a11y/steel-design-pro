@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:steel_design_pro/core/api_client.dart';
 import 'package:steel_design_pro/data/analysis.dart';
 import 'package:steel_design_pro/data/coldformed.dart';
+import 'package:steel_design_pro/data/connections.dart';
 import 'package:steel_design_pro/data/design.dart';
 import 'package:steel_design_pro/data/models.dart';
 import 'package:steel_design_pro/data/structural.dart';
@@ -703,6 +704,41 @@ class FakeApiClient implements ApiClient {
       ],
       'warnings': <String>[],
       'notes': ['Web crippling (G5) is not checked'],
+    });
+  }
+
+  final connectionRequests = <(String, Map<String, dynamic>)>[];
+
+  @override
+  Future<ConnectionResult> designConnection(
+    String type,
+    Map<String, dynamic> body,
+  ) async {
+    _check();
+    connectionRequests.add((type, body));
+    final base = type == 'base-plate';
+    return ConnectionResult.fromJson({
+      'connection': type.replaceAll('-', '_'),
+      'status': base ? 'INCOMPLETE' : 'PASS',
+      'label': 'AISC 360-22 Chapter J, ${body['method']} (fake)',
+      'ratio': 0.62,
+      'governing': base ? 'concrete_bearing' : 'bolts',
+      'checks': [
+        {
+          'name': base ? 'concrete_bearing' : 'bolts',
+          'clause': base ? 'J8, Eq. J8-2' : 'J3.7, Eq. J3-1',
+          'limit_state': base ? 'concrete crushing' : 'bolt shear rupture',
+          'demand': 62e3,
+          'capacity': 100e3,
+          'ratio': 0.62,
+          'details': {'Ab': 314.16},
+        },
+      ],
+      'not_checked': base
+          ? ['Base plate bending: needs AISC Design Guide 1']
+          : <String>[],
+      'warnings': <String>[],
+      'notes': ['fake note'],
     });
   }
 }
