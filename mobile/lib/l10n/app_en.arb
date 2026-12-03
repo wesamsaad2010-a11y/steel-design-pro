@@ -898,5 +898,14 @@
         "type": "int"
       }
     }
+  },
+  "createProjectFirst": "Create or open a project first",
+  "chooseProjectFor": "{module}: choose a project",
+  "@chooseProjectFor": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
   }
 }

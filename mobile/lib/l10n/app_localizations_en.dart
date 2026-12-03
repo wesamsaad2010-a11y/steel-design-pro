@@ -1825,4 +1825,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assignSectionsNow => 'Assign sections and materials';
+
+  @override
+  String get createProjectFirst => 'Create or open a project first';
+
+  @override
+  String chooseProjectFor(String module) {
+    return '$module: choose a project';
+  }
 }

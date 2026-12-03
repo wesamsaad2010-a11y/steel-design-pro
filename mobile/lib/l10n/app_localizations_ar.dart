@@ -1817,4 +1817,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assignSectionsNow => 'تحديد القطاعات والمواد';
+
+  @override
+  String get createProjectFirst => 'اعمل مشروع أو افتح مشروع الأول';
+
+  @override
+  String chooseProjectFor(String module) {
+    return '$module: اختار المشروع';
+  }
 }
