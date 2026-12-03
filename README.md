@@ -13,11 +13,11 @@ frames, canopies, trusses) to **AISC 360-22** and **ASCE/SEI 7-22**.
 | Mobile app | `mobile/` | Flutter 3.50 (Android, iOS; web and Windows for development) |
 | Project file schema | `schema/project.schema.json` | JSON Schema of `.sdp.json` files |
 
-Current status: **Phase 7 – Engineering drawings** (GA plans, elevations,
-frame section and schedules from the model; typical connection details from
-saved connection designs; PDF, DXF, SVG and PNG). See
-[docs/phases/phase-7-report.md](docs/phases/phase-7-report.md) (earlier:
-[Phase 6](docs/phases/phase-6-report.md), [Phase 5](docs/phases/phase-5-report.md),
+Current status: **Phase 8 – PDF reports** (structural calculation report with
+contents, numbered sections, tables and figures, every result traced to its
+load case or combination, member and clause; drawings attached). See
+[docs/phases/phase-8-report.md](docs/phases/phase-8-report.md) (earlier:
+[Phase 7](docs/phases/phase-7-report.md), [Phase 6](docs/phases/phase-6-report.md), [Phase 5](docs/phases/phase-5-report.md),
 [Phase 1](docs/phases/phase-1-report.md), [Phase 2](docs/phases/phase-2-report.md),
 [Phase 3](docs/phases/phase-3-report.md), [Phase 4](docs/phases/phase-4-report.md)). Modules that are
 not implemented are shown as such in the app and in `GET /api/v1/health`.

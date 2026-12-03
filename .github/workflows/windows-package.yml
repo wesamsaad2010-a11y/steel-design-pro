@@ -33,7 +33,8 @@ jobs:
           --hidden-import import_aisc_shapes --hidden-import import_arcelormittal
           --collect-all steel_engine --collect-submodules app
           --collect-all uvicorn --collect-all reportlab --collect-all pypdfium2
-          --collect-all ezdxf --collect-submodules openpyxl
+          --collect-all ezdxf --collect-all arabic_reshaper --collect-all bidi
+          --collect-submodules openpyxl
           --distpath build/pyi/dist --workpath build/pyi/work --specpath build/pyi
 
       - name: Smoke test the frozen server

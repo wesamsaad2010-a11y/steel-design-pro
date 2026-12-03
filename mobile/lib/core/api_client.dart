@@ -9,6 +9,7 @@ import '../data/connections.dart';
 import '../data/design.dart';
 import '../data/drawings.dart';
 import '../data/models.dart';
+import '../data/reports.dart';
 import '../data/structural.dart';
 
 /// Error raised for any failed API call, with a message safe to show the user.
@@ -368,6 +369,36 @@ class ApiClient {
       bytes: Uint8List.fromList(r.data!),
       fileName: name ?? '$number.$format',
       sheetCount: int.tryParse(r.headers.value('x-sheet-count') ?? '') ?? 1,
+    );
+  });
+
+  // ---------------------------------------------------------------- Phase 8
+
+  /// The structural calculation report (PDF) of a project document. Every
+  /// calculation is re-run by the engine.
+  Future<ReportFile> generateReport(
+    Map<String, dynamic> document, {
+    bool includeDrawings = true,
+  }) => _call(() async {
+    final r = await _dio.post<List<int>>(
+      '/reports/pdf',
+      data: {'document': document, 'include_drawings': includeDrawings},
+      options: Options(
+        responseType: ResponseType.bytes,
+        receiveTimeout: const Duration(minutes: 5),
+      ),
+    );
+    final cd = r.headers.value('content-disposition') ?? '';
+    final name = RegExp(r'filename="([^"]+)"').firstMatch(cd)?.group(1);
+    String h(String k) => r.headers.value(k) ?? '';
+    return ReportFile(
+      bytes: Uint8List.fromList(r.data!),
+      fileName: name ?? 'report.pdf',
+      pages: int.tryParse(h('x-report-pages')) ?? 0,
+      status: h('x-report-status'),
+      items: int.tryParse(h('x-report-items')) ?? 0,
+      fails: int.tryParse(h('x-report-fails')) ?? 0,
+      maxRatio: double.tryParse(h('x-report-max-ratio')),
     );
   });
 }

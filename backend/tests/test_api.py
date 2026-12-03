@@ -23,7 +23,7 @@ def test_health_reports_codes_and_module_status(client):
     assert statuses["design"] == "AVAILABLE"
     assert statuses["connections"] == "AVAILABLE"
     assert statuses["drawings"] == "AVAILABLE"
-    assert statuses["reports"] == "NOT_IMPLEMENTED"
+    assert statuses["reports"] == "AVAILABLE"
 
 
 def test_create_and_get(client):

@@ -3319,6 +3319,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For review only: not for construction until checked and approved by the engineer of record.'**
   String get drawingsReviewNote;
+
+  /// No description provided for @reportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation report (PDF) with every result traceable to its combination and clause'**
+  String get reportsSubtitle;
+
+  /// No description provided for @reportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The report is generated from the saved project. The engine runs the analysis and the member, purlin and connection designs again, so save your changes first. Large 3D models take a few seconds.'**
+  String get reportIntro;
+
+  /// No description provided for @reportContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get reportContents;
+
+  /// No description provided for @reportContentsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover and contents, project information, codes, assumptions, geometry, materials, sections, loads (wind, snow, seismic), combinations, analysis method, reactions, displacements, force diagrams (N, V, M, T), member design with governing checks, purlins and girts, connections, demand/capacity ratios, deflection checks, drawings, limitations and final summary.'**
+  String get reportContentsList;
+
+  /// No description provided for @reportIncludeDrawings.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach the drawings'**
+  String get reportIncludeDrawings;
+
+  /// No description provided for @reportIncludeDrawingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds the available drawing sheets as A3 pages at the end'**
+  String get reportIncludeDrawingsHelp;
+
+  /// No description provided for @reportGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate report (PDF)'**
+  String get reportGenerate;
+
+  /// No description provided for @reportGenerating.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating...'**
+  String get reportGenerating;
+
+  /// No description provided for @reportStatusPass.
+  ///
+  /// In en, this message translates to:
+  /// **'All checked items pass'**
+  String get reportStatusPass;
+
+  /// No description provided for @reportStatusFail.
+  ///
+  /// In en, this message translates to:
+  /// **'Some items fail: see the report'**
+  String get reportStatusFail;
+
+  /// No description provided for @reportStatusNotValidated.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked items pass, but some results are NOT VALIDATED'**
+  String get reportStatusNotValidated;
+
+  /// No description provided for @reportStatusIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete: some calculations could not run or are not checked'**
+  String get reportStatusIncomplete;
+
+  /// No description provided for @reportFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'{pages} pages · {items} items designed · {fails} failing · largest ratio {ratio}'**
+  String reportFacts(int pages, int items, int fails, String ratio);
+
+  /// No description provided for @reportSaveAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Save PDF again'**
+  String get reportSaveAgain;
+
+  /// No description provided for @reportReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer output: not checked, approved or stamped by an engineer. The engineer of record must review it before any use for construction.'**
+  String get reportReviewNote;
 }
 
 class _AppLocalizationsDelegate

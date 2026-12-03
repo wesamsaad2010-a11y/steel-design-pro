@@ -50,7 +50,9 @@ def main() -> int:
     import uvicorn
     from app.main import app
 
-    print("Steel Design Pro engine server on http://127.0.0.1:8000 (close this window to stop)")
+    print(
+        "Steel Design Pro engine server on http://127.0.0.1:8000 (close this window to stop)"
+    )
     uvicorn.run(app, host="127.0.0.1", port=8000, log_level="warning")
     return 0
 

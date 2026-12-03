@@ -306,7 +306,7 @@ void main() {
       },
     );
 
-    test('drawings: list, preview, exports and errors', () async {
+    test('drawings and report: list, preview, exports and errors', () async {
       final params = <String, dynamic>{
         'roof': 'gable',
         'width': 20000,
@@ -365,6 +365,17 @@ void main() {
       expect(pdf.sheetCount, 7);
       final dxf = await api.renderDrawing(json, 'CD-02', 'dxf');
       expect(utf8.decode(dxf.bytes), contains('S-BOLT'));
+      // Phase 8: the report of the same project
+      final rep = await api.generateReport(json, includeDrawings: false);
+      expect(String.fromCharCodes(rep.bytes.sublist(0, 4)), '%PDF');
+      expect(rep.fileName, 'Dammam_Shed_RevA_report.pdf');
+      expect(rep.pages, greaterThan(5));
+      expect([
+        'PASS',
+        'FAIL',
+        'NOT_VALIDATED',
+        'INCOMPLETE',
+      ], contains(rep.status));
       await expectLater(
         api.renderDrawing(json, 'CD-03', 'png'),
         throwsA(
