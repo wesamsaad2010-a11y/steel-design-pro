@@ -2381,13 +2381,13 @@ abstract class AppLocalizations {
   /// No description provided for @connectionsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Shear tab, brace gusset and base plate, AISC 360-22 Chapter J'**
+  /// **'Shear tab, brace gusset, base plate and end plate'**
   String get connectionsSubtitle;
 
   /// No description provided for @connectionsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Connection design to AISC 360-22 Chapter J. Enter the required forces from the analysis (factored for LRFD, service-level combinations for ASD). A limit state that is not implemented is listed as NOT IMPLEMENTED and the connection is marked INCOMPLETE.'**
+  /// **'Connection design to AISC 360-22 Chapter J, AISC Design Guides 1 and 4 and ACI 318-19 Chapter 17. Enter the required forces from the analysis (factored for LRFD, service-level combinations for ASD). A limit state that is not implemented is listed as NOT IMPLEMENTED and the connection is marked INCOMPLETE.'**
   String get connectionsIntro;
 
   /// No description provided for @connShearTab.
@@ -2447,7 +2447,7 @@ abstract class AppLocalizations {
   /// No description provided for @basePlateScope.
   ///
   /// In en, this message translates to:
-  /// **'Pinned base (axial force and shear). Not checked yet: base plate bending (needs AISC Design Guide 1) and the anchorage of the rods in concrete (needs ACI 318 Chapter 17).'**
+  /// **'Pinned base of an I-section column (axial force and shear, no moment). Rods in two lines, one on each side of the web. Anchorage in concrete (ACI 318-19 Chapter 17) uses factored loads, so it is checked with LRFD only.'**
   String get basePlateScope;
 
   /// No description provided for @checkConnection.
@@ -2839,6 +2839,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Anchor rod tension with shear'**
   String get ccRodCombined;
+
+  /// No description provided for @endPlateScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Extended end plate (AISC Design Guide 4, thick plate): rafter to column flange (knee) or rafter to rafter (splice). Moment and shear only; axial force in the rafter is not included.'**
+  String get endPlateScope;
+
+  /// No description provided for @connEndPlate.
+  ///
+  /// In en, this message translates to:
+  /// **'End plate'**
+  String get connEndPlate;
+
+  /// No description provided for @connBeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Beam (rafter)'**
+  String get connBeam;
+
+  /// No description provided for @connColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Column'**
+  String get connColumn;
+
+  /// No description provided for @cfConfiguration.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration (4E, 4ES, 8ES)'**
+  String get cfConfiguration;
+
+  /// No description provided for @cfMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'Moment at the column face'**
+  String get cfMoment;
+
+  /// No description provided for @cfBeamDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Beam depth d'**
+  String get cfBeamDepth;
+
+  /// No description provided for @cfBeamFlangeWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Beam flange width bf'**
+  String get cfBeamFlangeWidth;
+
+  /// No description provided for @cfBeamFlangeThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Beam flange thickness tf'**
+  String get cfBeamFlangeThickness;
+
+  /// No description provided for @cfEndPlateWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'End plate width bp'**
+  String get cfEndPlateWidth;
+
+  /// No description provided for @cfPfOuter.
+  ///
+  /// In en, this message translates to:
+  /// **'Flange to outer bolt row pfo'**
+  String get cfPfOuter;
+
+  /// No description provided for @cfPfInner.
+  ///
+  /// In en, this message translates to:
+  /// **'Flange to inner bolt row pfi'**
+  String get cfPfInner;
+
+  /// No description provided for @cfEdgeDe.
+  ///
+  /// In en, this message translates to:
+  /// **'Outer bolt row to plate edge de'**
+  String get cfEdgeDe;
+
+  /// No description provided for @cfPb.
+  ///
+  /// In en, this message translates to:
+  /// **'Spacing of bolt rows pb (8ES)'**
+  String get cfPb;
+
+  /// No description provided for @cfStiffenerThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'End plate stiffener thickness (4ES, 8ES)'**
+  String get cfStiffenerThickness;
+
+  /// No description provided for @cfStiffenerMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Stiffener material'**
+  String get cfStiffenerMaterial;
+
+  /// No description provided for @cfFlangeWeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Flange fillet weld (0 = full penetration)'**
+  String get cfFlangeWeld;
+
+  /// No description provided for @cfWebWeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Web fillet weld (both sides)'**
+  String get cfWebWeld;
+
+  /// No description provided for @cfSplice.
+  ///
+  /// In en, this message translates to:
+  /// **'Splice to an identical end plate (no column)'**
+  String get cfSplice;
+
+  /// No description provided for @cfColumnDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Column depth dc'**
+  String get cfColumnDepth;
+
+  /// No description provided for @cfColumnFlangeWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Column flange width bfc'**
+  String get cfColumnFlangeWidth;
+
+  /// No description provided for @cfColumnFlangeThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Column flange thickness tfc'**
+  String get cfColumnFlangeThickness;
+
+  /// No description provided for @cfColumnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Column web thickness twc'**
+  String get cfColumnWeb;
+
+  /// No description provided for @cfColumnK.
+  ///
+  /// In en, this message translates to:
+  /// **'Column kc (flange face to web fillet / weld toe)'**
+  String get cfColumnK;
+
+  /// No description provided for @cfColumnMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Column material'**
+  String get cfColumnMaterial;
+
+  /// No description provided for @cfColumnStiffened.
+  ///
+  /// In en, this message translates to:
+  /// **'Column stiffeners (continuity plates)'**
+  String get cfColumnStiffened;
+
+  /// No description provided for @cfColumnStiffenerThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Column stiffener thickness'**
+  String get cfColumnStiffenerThickness;
+
+  /// No description provided for @cfNearColumnTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Beam flange closer than dc to the column top'**
+  String get cfNearColumnTop;
+
+  /// No description provided for @cfColumnAxial.
+  ///
+  /// In en, this message translates to:
+  /// **'Column axial force'**
+  String get cfColumnAxial;
+
+  /// No description provided for @cfColDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Column depth d'**
+  String get cfColDepth;
+
+  /// No description provided for @cfColFlangeWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Column flange width bf'**
+  String get cfColFlangeWidth;
+
+  /// No description provided for @cfColWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Column web thickness tw'**
+  String get cfColWeb;
+
+  /// No description provided for @cfRodGauge.
+  ///
+  /// In en, this message translates to:
+  /// **'Rod gauge across the web'**
+  String get cfRodGauge;
+
+  /// No description provided for @cfRodPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Rod spacing along the web'**
+  String get cfRodPitch;
+
+  /// No description provided for @cfEmbedment.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective embedment hef'**
+  String get cfEmbedment;
+
+  /// No description provided for @cfBearingArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Net bearing area of nut / head Abrg'**
+  String get cfBearingArea;
+
+  /// No description provided for @cfCracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Cracked concrete at service loads'**
+  String get cfCracked;
+
+  /// No description provided for @cfSupplementary.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplementary reinforcement present'**
+  String get cfSupplementary;
+
+  /// No description provided for @cfGroutPad.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-up grout pad'**
+  String get cfGroutPad;
+
+  /// No description provided for @cfConcreteDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Concrete depth ha'**
+  String get cfConcreteDepth;
+
+  /// No description provided for @cfShearAlongN.
+  ///
+  /// In en, this message translates to:
+  /// **'Shear along the plate length N'**
+  String get cfShearAlongN;
+
+  /// No description provided for @ccBoltRupture.
+  ///
+  /// In en, this message translates to:
+  /// **'Bolt rupture without prying'**
+  String get ccBoltRupture;
+
+  /// No description provided for @ccEndPlateYielding.
+  ///
+  /// In en, this message translates to:
+  /// **'End plate yielding (thick plate)'**
+  String get ccEndPlateYielding;
+
+  /// No description provided for @ccExtShearYielding.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension shear yielding'**
+  String get ccExtShearYielding;
+
+  /// No description provided for @ccExtShearRupture.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension shear rupture'**
+  String get ccExtShearRupture;
+
+  /// No description provided for @ccStiffenerThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Stiffener thickness'**
+  String get ccStiffenerThickness;
+
+  /// No description provided for @ccStiffenerBuckling.
+  ///
+  /// In en, this message translates to:
+  /// **'Stiffener local buckling'**
+  String get ccStiffenerBuckling;
+
+  /// No description provided for @ccBoltShear.
+  ///
+  /// In en, this message translates to:
+  /// **'Compression bolts in shear'**
+  String get ccBoltShear;
+
+  /// No description provided for @ccPlateBearing.
+  ///
+  /// In en, this message translates to:
+  /// **'Bolt bearing on the end plate'**
+  String get ccPlateBearing;
+
+  /// No description provided for @ccColumnFlangeBearing.
+  ///
+  /// In en, this message translates to:
+  /// **'Bolt bearing on the column flange'**
+  String get ccColumnFlangeBearing;
+
+  /// No description provided for @ccFlangeWeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Flange weld'**
+  String get ccFlangeWeld;
+
+  /// No description provided for @ccWebWeldTension.
+  ///
+  /// In en, this message translates to:
+  /// **'Web weld near the tension bolts'**
+  String get ccWebWeldTension;
+
+  /// No description provided for @ccWebWeldShear.
+  ///
+  /// In en, this message translates to:
+  /// **'Web weld in shear'**
+  String get ccWebWeldShear;
+
+  /// No description provided for @ccColumnFlangeYielding.
+  ///
+  /// In en, this message translates to:
+  /// **'Column flange yielding'**
+  String get ccColumnFlangeYielding;
+
+  /// No description provided for @ccColumnWebYielding.
+  ///
+  /// In en, this message translates to:
+  /// **'Column web local yielding'**
+  String get ccColumnWebYielding;
+
+  /// No description provided for @ccColumnWebBuckling.
+  ///
+  /// In en, this message translates to:
+  /// **'Column web buckling'**
+  String get ccColumnWebBuckling;
+
+  /// No description provided for @ccColumnWebCrippling.
+  ///
+  /// In en, this message translates to:
+  /// **'Column web crippling'**
+  String get ccColumnWebCrippling;
+
+  /// No description provided for @ccPanelZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Panel zone shear'**
+  String get ccPanelZone;
+
+  /// No description provided for @ccPlateBendingCompression.
+  ///
+  /// In en, this message translates to:
+  /// **'Base plate bending (bearing)'**
+  String get ccPlateBendingCompression;
+
+  /// No description provided for @ccPlateBendingUplift.
+  ///
+  /// In en, this message translates to:
+  /// **'Base plate bending (uplift)'**
+  String get ccPlateBendingUplift;
+
+  /// No description provided for @ccAnchorSteelTension.
+  ///
+  /// In en, this message translates to:
+  /// **'Anchor steel in tension (ACI)'**
+  String get ccAnchorSteelTension;
+
+  /// No description provided for @ccAnchorBreakoutTension.
+  ///
+  /// In en, this message translates to:
+  /// **'Concrete breakout in tension'**
+  String get ccAnchorBreakoutTension;
+
+  /// No description provided for @ccAnchorPullout.
+  ///
+  /// In en, this message translates to:
+  /// **'Anchor pullout'**
+  String get ccAnchorPullout;
+
+  /// No description provided for @ccAnchorSideBlowout.
+  ///
+  /// In en, this message translates to:
+  /// **'Side-face blowout'**
+  String get ccAnchorSideBlowout;
+
+  /// No description provided for @ccAnchorSteelShear.
+  ///
+  /// In en, this message translates to:
+  /// **'Anchor steel in shear (ACI)'**
+  String get ccAnchorSteelShear;
+
+  /// No description provided for @ccAnchorBreakoutShear.
+  ///
+  /// In en, this message translates to:
+  /// **'Concrete breakout in shear'**
+  String get ccAnchorBreakoutShear;
+
+  /// No description provided for @ccAnchorPryout.
+  ///
+  /// In en, this message translates to:
+  /// **'Concrete pryout'**
+  String get ccAnchorPryout;
+
+  /// No description provided for @ccAnchorInteraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tension and shear interaction (ACI 17.8)'**
+  String get ccAnchorInteraction;
 }
 
 class _AppLocalizationsDelegate

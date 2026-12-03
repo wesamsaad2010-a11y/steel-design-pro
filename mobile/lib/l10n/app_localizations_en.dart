@@ -1274,11 +1274,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectionsSubtitle =>
-      'Shear tab, brace gusset and base plate, AISC 360-22 Chapter J';
+      'Shear tab, brace gusset, base plate and end plate';
 
   @override
   String get connectionsIntro =>
-      'Connection design to AISC 360-22 Chapter J. Enter the required forces from the analysis (factored for LRFD, service-level combinations for ASD). A limit state that is not implemented is listed as NOT IMPLEMENTED and the connection is marked INCOMPLETE.';
+      'Connection design to AISC 360-22 Chapter J, AISC Design Guides 1 and 4 and ACI 318-19 Chapter 17. Enter the required forces from the analysis (factored for LRFD, service-level combinations for ASD). A limit state that is not implemented is listed as NOT IMPLEMENTED and the connection is marked INCOMPLETE.';
 
   @override
   String get connShearTab => 'Shear tab';
@@ -1309,7 +1309,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get basePlateScope =>
-      'Pinned base (axial force and shear). Not checked yet: base plate bending (needs AISC Design Guide 1) and the anchorage of the rods in concrete (needs ACI 318 Chapter 17).';
+      'Pinned base of an I-section column (axial force and shear, no moment). Rods in two lines, one on each side of the web. Anchorage in concrete (ACI 318-19 Chapter 17) uses factored loads, so it is checked with LRFD only.';
 
   @override
   String get checkConnection => 'Check connection';
@@ -1507,4 +1507,209 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ccRodCombined => 'Anchor rod tension with shear';
+
+  @override
+  String get endPlateScope =>
+      'Extended end plate (AISC Design Guide 4, thick plate): rafter to column flange (knee) or rafter to rafter (splice). Moment and shear only; axial force in the rafter is not included.';
+
+  @override
+  String get connEndPlate => 'End plate';
+
+  @override
+  String get connBeam => 'Beam (rafter)';
+
+  @override
+  String get connColumn => 'Column';
+
+  @override
+  String get cfConfiguration => 'Configuration (4E, 4ES, 8ES)';
+
+  @override
+  String get cfMoment => 'Moment at the column face';
+
+  @override
+  String get cfBeamDepth => 'Beam depth d';
+
+  @override
+  String get cfBeamFlangeWidth => 'Beam flange width bf';
+
+  @override
+  String get cfBeamFlangeThickness => 'Beam flange thickness tf';
+
+  @override
+  String get cfEndPlateWidth => 'End plate width bp';
+
+  @override
+  String get cfPfOuter => 'Flange to outer bolt row pfo';
+
+  @override
+  String get cfPfInner => 'Flange to inner bolt row pfi';
+
+  @override
+  String get cfEdgeDe => 'Outer bolt row to plate edge de';
+
+  @override
+  String get cfPb => 'Spacing of bolt rows pb (8ES)';
+
+  @override
+  String get cfStiffenerThickness => 'End plate stiffener thickness (4ES, 8ES)';
+
+  @override
+  String get cfStiffenerMaterial => 'Stiffener material';
+
+  @override
+  String get cfFlangeWeld => 'Flange fillet weld (0 = full penetration)';
+
+  @override
+  String get cfWebWeld => 'Web fillet weld (both sides)';
+
+  @override
+  String get cfSplice => 'Splice to an identical end plate (no column)';
+
+  @override
+  String get cfColumnDepth => 'Column depth dc';
+
+  @override
+  String get cfColumnFlangeWidth => 'Column flange width bfc';
+
+  @override
+  String get cfColumnFlangeThickness => 'Column flange thickness tfc';
+
+  @override
+  String get cfColumnWeb => 'Column web thickness twc';
+
+  @override
+  String get cfColumnK => 'Column kc (flange face to web fillet / weld toe)';
+
+  @override
+  String get cfColumnMaterial => 'Column material';
+
+  @override
+  String get cfColumnStiffened => 'Column stiffeners (continuity plates)';
+
+  @override
+  String get cfColumnStiffenerThickness => 'Column stiffener thickness';
+
+  @override
+  String get cfNearColumnTop => 'Beam flange closer than dc to the column top';
+
+  @override
+  String get cfColumnAxial => 'Column axial force';
+
+  @override
+  String get cfColDepth => 'Column depth d';
+
+  @override
+  String get cfColFlangeWidth => 'Column flange width bf';
+
+  @override
+  String get cfColWeb => 'Column web thickness tw';
+
+  @override
+  String get cfRodGauge => 'Rod gauge across the web';
+
+  @override
+  String get cfRodPitch => 'Rod spacing along the web';
+
+  @override
+  String get cfEmbedment => 'Effective embedment hef';
+
+  @override
+  String get cfBearingArea => 'Net bearing area of nut / head Abrg';
+
+  @override
+  String get cfCracked => 'Cracked concrete at service loads';
+
+  @override
+  String get cfSupplementary => 'Supplementary reinforcement present';
+
+  @override
+  String get cfGroutPad => 'Built-up grout pad';
+
+  @override
+  String get cfConcreteDepth => 'Concrete depth ha';
+
+  @override
+  String get cfShearAlongN => 'Shear along the plate length N';
+
+  @override
+  String get ccBoltRupture => 'Bolt rupture without prying';
+
+  @override
+  String get ccEndPlateYielding => 'End plate yielding (thick plate)';
+
+  @override
+  String get ccExtShearYielding => 'Extension shear yielding';
+
+  @override
+  String get ccExtShearRupture => 'Extension shear rupture';
+
+  @override
+  String get ccStiffenerThickness => 'Stiffener thickness';
+
+  @override
+  String get ccStiffenerBuckling => 'Stiffener local buckling';
+
+  @override
+  String get ccBoltShear => 'Compression bolts in shear';
+
+  @override
+  String get ccPlateBearing => 'Bolt bearing on the end plate';
+
+  @override
+  String get ccColumnFlangeBearing => 'Bolt bearing on the column flange';
+
+  @override
+  String get ccFlangeWeld => 'Flange weld';
+
+  @override
+  String get ccWebWeldTension => 'Web weld near the tension bolts';
+
+  @override
+  String get ccWebWeldShear => 'Web weld in shear';
+
+  @override
+  String get ccColumnFlangeYielding => 'Column flange yielding';
+
+  @override
+  String get ccColumnWebYielding => 'Column web local yielding';
+
+  @override
+  String get ccColumnWebBuckling => 'Column web buckling';
+
+  @override
+  String get ccColumnWebCrippling => 'Column web crippling';
+
+  @override
+  String get ccPanelZone => 'Panel zone shear';
+
+  @override
+  String get ccPlateBendingCompression => 'Base plate bending (bearing)';
+
+  @override
+  String get ccPlateBendingUplift => 'Base plate bending (uplift)';
+
+  @override
+  String get ccAnchorSteelTension => 'Anchor steel in tension (ACI)';
+
+  @override
+  String get ccAnchorBreakoutTension => 'Concrete breakout in tension';
+
+  @override
+  String get ccAnchorPullout => 'Anchor pullout';
+
+  @override
+  String get ccAnchorSideBlowout => 'Side-face blowout';
+
+  @override
+  String get ccAnchorSteelShear => 'Anchor steel in shear (ACI)';
+
+  @override
+  String get ccAnchorBreakoutShear => 'Concrete breakout in shear';
+
+  @override
+  String get ccAnchorPryout => 'Concrete pryout';
+
+  @override
+  String get ccAnchorInteraction => 'Tension and shear interaction (ACI 17.8)';
 }

@@ -65,6 +65,18 @@ String momentUnit(String units) => isUs(units) ? 'kip·ft' : 'kN·m';
 double toDisplayMoment(double nmm, String units) =>
     nmm / (isUs(units) ? 4448.2216152605 * mmPerFoot : 1e6);
 
+double fromDisplayMoment(double value, String units) =>
+    value * (isUs(units) ? 4448.2216152605 * mmPerFoot : 1e6);
+
+/// Area: mm² (SI) or in² (US).
+String areaUnit(String units) => isUs(units) ? 'in²' : 'mm²';
+
+double toDisplayArea(double mm2, String units) =>
+    isUs(units) ? mm2 / (mmPerInch * mmPerInch) : mm2;
+
+double fromDisplayArea(double value, String units) =>
+    isUs(units) ? value * mmPerInch * mmPerInch : value;
+
 String stressUnit(String units) => isUs(units) ? 'ksi' : 'MPa';
 
 double toDisplayStress(double mpa, String units) =>

@@ -1,4 +1,5 @@
-"""Phase 6 endpoints: connection design to AISC 360-22 Chapter J."""
+"""Phase 6 endpoints: connection design to AISC 360-22 Chapter J, AISC Design
+Guides 1 and 4 and ACI 318-19 Chapter 17."""
 
 from __future__ import annotations
 
@@ -8,6 +9,7 @@ from fastapi import APIRouter, HTTPException
 from steel_engine.connections import chapter_j as j
 from steel_engine.connections.base_plate import ANCHOR_RODS, BasePlateInput, design_base_plate
 from steel_engine.connections.common import ConnectionError, ConnectionResult
+from steel_engine.connections.end_plate import EndPlateInput, design_end_plate
 from steel_engine.connections.gusset import GussetInput, design_gusset
 from steel_engine.connections.shear_tab import ShearTabInput, design_shear_tab
 
@@ -54,3 +56,8 @@ def gusset(body: GussetInput) -> ConnectionResult:
 @router.post("/base-plate", response_model=ConnectionResult)
 def base_plate(body: BasePlateInput) -> ConnectionResult:
     return _run(design_base_plate, body)
+
+
+@router.post("/end-plate", response_model=ConnectionResult)
+def end_plate(body: EndPlateInput) -> ConnectionResult:
+    return _run(design_end_plate, body)

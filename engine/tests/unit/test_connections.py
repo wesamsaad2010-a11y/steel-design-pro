@@ -167,12 +167,11 @@ def test_gusset_whitmore_and_block_shear():
     assert comp.details["Lc/r"] == pytest.approx(150 / (12 / math.sqrt(12)))
 
 
-def test_base_plate_is_incomplete_until_dg1_and_aci():
+def test_base_plate_rods_as_threaded_parts():
     r = design_base_plate(
         BasePlateInput(compression=500e3, tension=100e3, shear=40e3, plate_b=300, plate_n=400,
                        plate_thickness=20, pedestal_b=500, pedestal_n=600)
     )  # fmt: skip
-    assert r.status == "INCOMPLETE" and len(r.not_checked) == 2
     cb = next(c for c in r.checks if c.name == "concrete_bearing")
     a1 = 300 * 400
     k = min(500 / 300, 600 / 400)

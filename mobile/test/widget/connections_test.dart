@@ -59,6 +59,8 @@ void main() {
     final (type, body) = api.connectionRequests.single;
     expect(type, 'base-plate');
     expect(body['rod_grade'], 'F1554-36');
+    expect(body['embedment'], 300.0);
+    expect(body['cracked'], true);
     expect(find.textContaining('INCOMPLETE · 0.620'), findsOneWidget);
     expect(find.byKey(const Key('conn-not-checked')), findsOneWidget);
   });
@@ -71,5 +73,28 @@ void main() {
     expect(type, 'gusset');
     expect(body['shear_planes'], 1);
     expect(body['tension'], 300e3);
+  });
+
+  testWidgets('end plate: moment in kN·m, splice toggle sent as support', (
+    tester,
+  ) async {
+    final (api, _) = await _open(tester);
+    await _tap(tester, 'conn-type-end_plate');
+    expect(find.byKey(const Key('conn-scope')), findsOneWidget);
+    final moment = tester.widget<TextFormField>(
+      find.byKey(const Key('conn-moment')),
+    );
+    expect(moment.controller!.text, '250');
+    await _tap(tester, 'btn-run-connection');
+    var (type, body) = api.connectionRequests.single;
+    expect(type, 'end-plate');
+    expect(body['moment'], 250e6);
+    expect(body['support'], 'column');
+    expect(body.containsKey('splice'), isFalse);
+    expect(body['configuration'], '4E');
+    await _tap(tester, 'conn-splice');
+    await _tap(tester, 'btn-run-connection');
+    (type, body) = api.connectionRequests.last;
+    expect(body['support'], 'splice');
   });
 }
