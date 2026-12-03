@@ -21,7 +21,8 @@ def test_health_reports_codes_and_module_status(client):
     assert statuses["projects"] == "AVAILABLE"
     assert statuses["analysis"] == "AVAILABLE"
     assert statuses["design"] == "AVAILABLE"
-    assert statuses["connections"] == "NOT_IMPLEMENTED"
+    assert statuses["connections"] == "AVAILABLE"
+    assert statuses["drawings"] == "NOT_IMPLEMENTED"
 
 
 def test_create_and_get(client):
